@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-11-29",
+    "weekday": "周日",
+    "deepseek": true,
+    "items": 26,
+    "highlights": [
+      "中国电信星辰开源 Xing4.1-Preview：285B / 17B 激活，全程昇腾 910C 训练、零英伟达硬件",
+      "Qwen Code v0.29.0 发布（17 项变更）：编码 CLI 窗口内密集迭代",
+      "Copilot CLI 1.0.117 与 Crush 0.104.0（11-27）：权限收紧与跨客户端模型目录刷新"
+    ]
+  },
+  {
     "date": "2026-11-28",
     "weekday": "周六",
     "deepseek": true,
