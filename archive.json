@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-01",
+    "weekday": "周二",
+    "deepseek": true,
+    "items": 26,
+    "highlights": [
+      "阶跃星辰官宣 HungerG = Step 5 早期测试版；AA 已上线 II=40 评测",
+      "Google 官方回应封号误判：与 Gemini / Antigravity 无关，12 月 1 日起扩大短信验证",
+      "Antigravity 回退「自定义 agent 消耗四倍 Gemini 配额」改动，无需更新客户端"
+    ]
+  },
+  {
     "date": "2026-11-30",
     "weekday": "周一",
     "deepseek": true,
