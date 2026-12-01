@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-02",
+    "weekday": "周三",
+    "deepseek": true,
+    "items": 25,
+    "highlights": [
+      "Cursor 正式更名 Grok Build Desktop：Agent 窗口重写，响应速度 3 倍、支持数百 Agent 并行",
+      "Claude Code v2.1.333 发布：本地 /code-review 支持 REVIEW.md，Agent SDK 破坏性变更",
+      "Sonnet 4.5 退役与 Opus 4.8 Fast Mode 移除落地，Copilot JetBrains 定时任务预览"
+    ]
+  },
+  {
     "date": "2026-12-01",
     "weekday": "周二",
     "deepseek": true,
