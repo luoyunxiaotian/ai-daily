@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-03",
+    "weekday": "周四",
+    "deepseek": true,
+    "items": 25,
+    "highlights": [
+      "Claude Code v2.1.334：本地评审跟随文件夹级 REVIEW.md，模型列表加搜索框",
+      "Codex CLI v0.173.0：失败的 hook 检查可直接阻断工具，MCP 连接默认共享",
+      "GitHub 关闭定向 Copilot 模型规则，2027-01-12 迁移后移除"
+    ]
+  },
+  {
     "date": "2026-12-02",
     "weekday": "周三",
     "deepseek": true,
