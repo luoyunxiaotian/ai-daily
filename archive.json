@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-04",
+    "weekday": "周五",
+    "deepseek": true,
+    "items": 25,
+    "highlights": [
+      "Claude Code v2.1.335：远程 MCP 一键接入，新增旧模型脚手架审计",
+      "opencode 2.4.4：默认切到 models.dev 推荐 API，移除 recommended_api 标志",
+      "VS Code 1.149：Dev Container 里的 Agent 会话继承 Git 凭据，内置模型路由"
+    ]
+  },
+  {
     "date": "2026-12-03",
     "weekday": "周四",
     "deepseek": true,
