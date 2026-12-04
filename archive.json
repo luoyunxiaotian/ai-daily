@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-05",
+    "weekday": "周六",
+    "deepseek": true,
+    "items": 25,
+    "highlights": [
+      "Codex CLI 0.174.0：终端可直连云端会话，/status 变成实时用量面板",
+      "Qwen Code 0.29.4：30 天内 18 个版本，编码 agent 进入日更节奏",
+      "Qwen4-35B-A3B 开源：350 亿总参仅激活 30 亿，18GB 单卡可跑"
+    ]
+  },
+  {
     "date": "2026-12-04",
     "weekday": "周五",
     "deepseek": true,
