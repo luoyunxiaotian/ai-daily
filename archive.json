@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-06",
+    "weekday": "周日",
+    "deepseek": true,
+    "items": 25,
+    "highlights": [
+      "Anthropic 公开 pretraining loss 曲线：两款未发布模型低于 Fable 5.2，主张「卡预训练、慎卡 RL」",
+      "Claude Code 桌面应用大更新：应用内起草 CLAUDE.md，运行中 subagent 可收消息",
+      "GitHub Copilot Fusion 登顶 Coding Agent Index v2.1：60 分 / 每任务 $4.13"
+    ]
+  },
+  {
     "date": "2026-12-05",
     "weekday": "周六",
     "deepseek": true,
