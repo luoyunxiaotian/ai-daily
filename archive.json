@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-07",
+    "weekday": "周一",
+    "deepseek": true,
+    "items": 33,
+    "highlights": [
+      "Mistral 发布 Vibe：承接 Le Chat 的工作助手 + 大代码库编码智能体",
+      "Qwen Code nightly：会话级 JavaScript REPL + 跨会话搜索 + MCP 信任策略",
+      "T3 Code 0.1.14：跨机器移交活动会话，实验性 Labs MCP 网关统一工具配置"
+    ]
+  },
+  {
     "date": "2026-12-06",
     "weekday": "周日",
     "deepseek": true,
