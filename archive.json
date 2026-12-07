@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-08",
+    "weekday": "周二",
+    "deepseek": true,
+    "items": 33,
+    "highlights": [
+      "Cursor「Multiplayer Agents」：在 Slack / Teams / Linear / GitHub / Jira 中多人 steer 同一个云端智能体",
+      "Copilot CLI v1.0.122：2026 年第 163 个版本，组织级 allow-all 强制沙箱",
+      "编码 CLI 版本流：Gemini CLI 0.72.1、Qwen Code 0.29.5 同周日推进"
+    ]
+  },
+  {
     "date": "2026-12-07",
     "weekday": "周一",
     "deepseek": true,
