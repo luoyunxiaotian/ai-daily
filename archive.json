@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-09",
+    "weekday": "周三",
+    "deepseek": true,
+    "items": 33,
+    "highlights": [
+      "GitHub Copilot Fusion 正式 GA：编码智能体从「选模型」转向「按轮次调度算力」",
+      "Codex Capture 插件：把操作录屏直接附到 PR，评审不必自己 checkout 分支",
+      "Claude Code v2.1.339：Haiku 5.5 上云 + 跨账号会话确认"
+    ]
+  },
+  {
     "date": "2026-12-08",
     "weekday": "周二",
     "deepseek": true,
