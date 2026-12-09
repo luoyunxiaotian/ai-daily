@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-10",
+    "weekday": "周四",
+    "deepseek": true,
+    "items": 33,
+    "highlights": [
+      "Databricks Unity Gateway Smart Router：82% 会话在用最强模型，实测只有 12% 真需要",
+      "Codex v0.175.0：codex exec --cloud 让脚本可编排云端任务，/diff 覆盖整个工作树",
+      "Claude Code v2.1.340：组织级锁定推理力度，网关可拒绝未载入组织设置的客户端"
+    ]
+  },
+  {
     "date": "2026-12-09",
     "weekday": "周三",
     "deepseek": true,
