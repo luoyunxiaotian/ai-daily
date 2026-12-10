@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-11",
+    "weekday": "周五",
+    "deepseek": true,
+    "items": 33,
+    "highlights": [
+      "Proton 开源 Lumo Code + Lumo API：默认模型跑在瑞士 / 欧盟，会话可签名验证",
+      "Claude Code v2.1.341：customHeadersHelper 支持短时令牌，修复 auto 模式默认行为",
+      "OpenAI Codex v0.175.0 稳定版落地，v0.176 / v0.177 alpha 连续推送"
+    ]
+  },
+  {
     "date": "2026-12-10",
     "weekday": "周四",
     "deepseek": true,
