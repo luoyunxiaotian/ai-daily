@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-12",
+    "weekday": "周六",
+    "deepseek": true,
+    "items": 33,
+    "highlights": [
+      "OpenAI 发布 GPT-6.3 Astra：原生音视频 + 可运行超过一天的持久模式，API 不涨价",
+      "Claude Code v2.1.346：macOS 沙箱可新建仓库，OpenTelemetry 记录系统提示与失败轮次",
+      "Codex CLI v0.177.0 / v0.177.1：云端插件可搜索，会话切换不再丢状态"
+    ]
+  },
+  {
     "date": "2026-12-11",
     "weekday": "周五",
     "deepseek": true,
