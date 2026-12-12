@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-13",
+    "weekday": "周日",
+    "deepseek": true,
+    "items": 25,
+    "highlights": [
+      "DeepSeek Harness 0.3.0 首个候选版发布，Agent 工具链补上代码审阅与企业连接器",
+      "Codex v0.177.3 把 GPT-6.3 Astra 设为默认模型，Copilot 同日完成 GA",
+      "Copilot CLI v1.0.125 稳定版：会话可脚本化，仓库插件不再读取已存机密"
+    ]
+  },
+  {
     "date": "2026-12-12",
     "weekday": "周六",
     "deepseek": true,
