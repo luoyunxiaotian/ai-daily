@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-14",
+    "weekday": "周一",
+    "deepseek": true,
+    "items": 25,
+    "highlights": [
+      "MiniMax 把自部署 DeepSeek Flash 塞进 M Plan，跨模型调度把基础研发 Token 成本压低 72%",
+      "Qwen Code 0.30.0 当日发版，四个 AI 开发 / 评测工具同日更新",
+      "GitHub 日榜：ponytail 与 context-mode 冲高，编码 Agent 继续「少写代码 / 少喂上下文」"
+    ]
+  },
+  {
     "date": "2026-12-13",
     "weekday": "周日",
     "deepseek": true,
