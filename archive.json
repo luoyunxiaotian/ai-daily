@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-15",
+    "weekday": "周二",
+    "deepseek": true,
+    "items": 34,
+    "highlights": [
+      "DeepSeek V4.1-Flash-1214 发布，CUA 能力写入主流 Agent 框架",
+      "Claude Code v2.1.347 新增跨系统破坏性删除拦截 + /eval-builder beta",
+      "编码 CLI 与评测工具密集发版（Codex 0.177.4 / Qwen Code 0.30.0 / Promptfoo 0.128.0）"
+    ]
+  },
+  {
     "date": "2026-12-14",
     "weekday": "周一",
     "deepseek": true,
