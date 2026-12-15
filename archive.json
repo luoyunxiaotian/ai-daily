@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-16",
+    "weekday": "周三",
+    "deepseek": true,
+    "items": 34,
+    "highlights": [
+      "DeepSeek 昇腾联合训练深度解读 + 网页服务中断修复",
+      "Claude Code v2.1.348 发布，修复 2.1.347 回归",
+      "编码 CLI 与 Agent SDK 密集发版（Copilot CLI v1.0.127 / Antigravity CLI 1.5.31 / ADK Kotlin 2.0）"
+    ]
+  },
+  {
     "date": "2026-12-15",
     "weekday": "周二",
     "deepseek": true,
