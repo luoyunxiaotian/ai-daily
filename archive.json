@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-17",
+    "weekday": "周四",
+    "deepseek": true,
+    "items": 34,
+    "highlights": [
+      "Claude Code v2.1.349 / v2.1.349 双版本同日发布，MCP 事件订阅 + 内置文档插件 + 并发子代理翻倍",
+      "GitHub 平台侧 12-16 集中发布：PR Artifacts 公开预览 + Copilot 云端 computer use + Kimi K3.1 Pro 正式可用",
+      "GitHub Copilot CLI v1.0.128 发布：Agent Plugins 1.1 + GPT-6.3 Astra 音频附件 + 模型退役自动回退"
+    ]
+  },
+  {
     "date": "2026-12-16",
     "weekday": "周三",
     "deepseek": true,
