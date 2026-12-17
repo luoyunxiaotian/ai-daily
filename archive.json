@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-18",
+    "weekday": "周五",
+    "deepseek": true,
+    "items": 34,
+    "highlights": [
+      "Claude Code v2.1.349→352 四连发：stacked-branch review、MCP 工具参数级权限、并发子代理 20→64",
+      "GitHub Copilot 在 Xcode 27.3 正式 GA，MCP Apps 公开预览",
+      "GitHub Copilot CLI v1.0.129：跨 macOS / Windows 沙箱修复 + 会话恢复"
+    ]
+  },
+  {
     "date": "2026-12-17",
     "weekday": "周四",
     "deepseek": true,
