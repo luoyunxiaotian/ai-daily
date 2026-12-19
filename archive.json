@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-20",
+    "weekday": "周日",
+    "deepseek": true,
+    "items": 34,
+    "highlights": [
+      "OpenAI 发布 GPT-Live-1.2：原生全双工实时视频语音模型",
+      "OpenAI×Etched 用 AI 自动优化推理内核：DeepSeek-V3.1 解码最高提速 116%",
+      "Claude Code v2.1.353：MCP 服务器 Skills 正式 GA"
+    ]
+  },
+  {
     "date": "2026-12-19",
     "weekday": "周六",
     "deepseek": true,
