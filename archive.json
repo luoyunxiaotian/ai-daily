@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-21",
+    "weekday": "周一",
+    "deepseek": true,
+    "items": 33,
+    "highlights": [
+      "Qwen Code 连发 v0.30.9：托管智能体就绪交接从 780ms 降到 13.2ms",
+      "OpenCode v2.6.7：统一搜索对话框 + 89 项性能提交 + 远程插件作用域加固",
+      "Codex 额度「Back to 100%」：OpenAI 负责人一手官宣跨套餐重置"
+    ]
+  },
+  {
     "date": "2026-12-20",
     "weekday": "周日",
     "deepseek": true,
