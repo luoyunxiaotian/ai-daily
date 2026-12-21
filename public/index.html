@@ -6,799 +6,1022 @@
 <title>AI 日报 · 每日 AI Coding 与具身智能动态</title>
 <meta name="description" content="每日追踪 AI Coding 与具身智能领域动态，含社区一手信源验证、DeepSeek 专项、三口径模型能力评分与价格表。">
 <style>
-:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--border:#2a3340;
-  --txt:#e6edf3;--muted:#9da7b3;--accent:#58a6ff;--green:#3fb950;
-  --yellow:#e3b341;--red:#f85149;--purple:#bc8cff;--cyan:#39c5cf;
-  --r-sm:8px;--r-md:12px;--r-lg:16px;
-  --s-1:8px;--s-2:16px;--s-3:24px;--s-4:36px;--s-5:48px;
-  --shadow-1:0 1px 2px rgba(0,0,0,.25);
-  --shadow-2:0 6px 20px rgba(0,0,0,.35);
-  --shadow-glow:0 6px 24px rgba(88,166,255,.18);
+/* === 设计令牌：四级表面 + 极细描边 + 五级文字 + 双信号色 === */
+:root{
+  --bg-canvas:#090b10; --bg-surface:#11151e; --bg-elevated:#171c28; --bg-hover:#1d2332;
+  --border-subtle:rgba(255,255,255,.06); --border-default:rgba(255,255,255,.10);
+  --border-strong:rgba(255,255,255,.18);
+  --text-primary:#eef2f6; --text-body:#c9d1dc; --text-secondary:#8b95a5;
+  --text-muted:#5c6676; --text-footnote:#4a5363;
+  --accent:#60a5fa; --cyan:#22d3ee;
+  --ok:#3fb950; --warn:#d29922; --danger:#f85149;
+  --r-sm:8px; --r-md:12px; --r-lg:16px;
+  --s-1:8px; --s-2:16px; --s-3:24px; --s-4:36px; --s-5:48px; --s-section:64px;
   --font-display:"Space Grotesk","Segoe UI","Microsoft YaHei",sans-serif;
-  --font-body:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
-  --ease:cubic-bezier(.2,0,0,1)}
+  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+  --ease:cubic-bezier(.2,0,0,1);
+  --shadow-1:0 1px 2px rgba(0,0,0,.4);
+  --shadow-2:0 10px 30px rgba(0,0,0,.45);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);line-height:1.7;padding:var(--s-5) var(--s-3) var(--s-4);
-  font-family:var(--font-body);max-width:1180px;margin:0 auto;font-size:15px}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-header{border-bottom:1px solid var(--border);padding-bottom:var(--s-3);margin-bottom:var(--s-4)}
-h1{font-family:var(--font-display);font-size:clamp(28px,3.4vw,36px);letter-spacing:.5px}
-.tagline{color:var(--muted);font-size:14.5px;margin-top:var(--s-1);max-width:760px}
-.stats{display:flex;gap:var(--s-1);flex-wrap:wrap;margin-top:var(--s-3)}
-.stat{background:var(--panel);border:1px solid var(--border);border-radius:var(--r-md);
-  padding:12px 18px;min-width:108px;box-shadow:var(--shadow-1);flex:1 1 auto}
-.stat .n{font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--accent);line-height:1.2}
-.stat .l{font-size:12px;color:var(--muted);margin-top:2px}
-h2{font-family:var(--font-display);font-size:clamp(19px,2.4vw,23px);margin:var(--s-4) 0 var(--s-2);
-  color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:var(--s-1);letter-spacing:.3px}
-.hero{background:linear-gradient(135deg,rgba(88,166,255,.14),rgba(57,197,207,.05));
-  border:1px solid rgba(88,166,255,.45);border-radius:var(--r-lg);padding:var(--s-3) var(--s-3);
-  box-shadow:var(--shadow-glow)}
-.hero .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.hero .date{font-family:var(--font-display);font-size:clamp(22px,2.6vw,28px);font-weight:700}
-.hero .wd{color:var(--muted);font-size:14px}
-.badge-new{display:inline-block;align-self:center;font-size:11px;font-weight:700;letter-spacing:.5px;
-  color:#06121f;background:linear-gradient(135deg,#39c5cf,#58a6ff);padding:3px 10px;border-radius:20px;
-  box-shadow:0 2px 10px rgba(57,197,207,.4);animation:pulse 2.4s var(--ease) infinite}
-@keyframes pulse{0%,100%{box-shadow:0 2px 10px rgba(57,197,207,.4)}50%{box-shadow:0 2px 18px rgba(57,197,207,.7)}}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:var(--s-2)}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--r-md);
-  padding:var(--s-2) var(--s-2);transition:border-color .16s var(--ease),transform .16s var(--ease),box-shadow .16s var(--ease);
-  box-shadow:var(--shadow-1)}
-.card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow-2)}
-.card .hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:var(--s-1)}
-.card .date{font-size:17px;font-weight:700}
-.card .wd{color:var(--muted);font-size:12.5px}
-ul.hl{list-style:none;margin:var(--s-1) 0 0}
-ul.hl li{font-size:13px;color:#c3ccd6;margin:7px 0;padding-left:16px;position:relative;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
-ul.hl li:before{content:"▍";position:absolute;left:0;color:var(--accent);font-size:11px}
-.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600;
-  border:1px solid transparent;white-space:nowrap}
-.t-has{background:rgba(57,197,207,.15);color:var(--cyan);border-color:var(--cyan)}
-.t-no{background:rgba(157,167,179,.12);color:var(--muted);border-color:var(--border)}
-.t-feat{background:rgba(188,140,255,.13);color:var(--purple);border-color:var(--purple)}
-.links{margin-top:var(--s-2);padding-top:var(--s-1);border-top:1px solid var(--border);
-  display:flex;gap:14px;font-size:12.5px;align-items:center}
-.links a{font-weight:600}
-.links .kb{margin-left:auto;color:var(--muted);font-size:11.5px}
-.hero-btn{display:inline-flex;align-items:center;gap:8px;margin-top:var(--s-2);padding:14px 32px;
-  font-size:17px;font-weight:700;color:#fff;text-decoration:none;border-radius:var(--r-md);
-  background:linear-gradient(135deg,#1f6feb,#58a6ff);box-shadow:0 6px 20px rgba(31,111,235,.35);
-  transition:transform .14s var(--ease),box-shadow .14s var(--ease),filter .14s var(--ease)}
-.hero-btn:hover{text-decoration:none;transform:translateY(-2px);filter:brightness(1.08);
-  box-shadow:0 10px 28px rgba(31,111,235,.5)}
-.hero-btn:active{transform:translateY(0)}
-.hero-btn .arr{font-size:19px;transition:transform .14s}
-.hero-btn:hover .arr{transform:translateX(4px)}
-.note{background:var(--panel);border-left:3px solid var(--accent);border-radius:0 var(--r-sm) var(--r-sm) 0;
-  padding:14px 18px;margin:var(--s-2) 0;font-size:13.5px;color:#c3ccd6;box-shadow:var(--shadow-1)}
-.note p{margin:6px 0}
-code{background:var(--panel2);padding:1px 6px;border-radius:var(--r-sm);font-size:12px;color:var(--yellow)}
-footer{color:var(--muted);font-size:12px;margin-top:var(--s-5);text-align:center;
-  border-top:1px solid var(--border);padding-top:var(--s-3)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-header,.hero,.grid .card,.note{animation:fadeUp .55s var(--ease) both}
-.grid .card:nth-child(2){animation-delay:.06s}.grid .card:nth-child(3){animation-delay:.12s}
-.grid .card:nth-child(4){animation-delay:.18s}.grid .card:nth-child(5){animation-delay:.24s}
-@media(prefers-reduced-motion:reduce){*{animation:none !important}.badge-new{animation:none}}
-@media(max-width:640px){body{padding:var(--s-3) var(--s-2) var(--s-4)}h1{font-size:24px}.grid{grid-template-columns:1fr}}
+html{scroll-behavior:smooth}
+body{background:var(--bg-canvas);color:var(--text-body);font-family:var(--font-body);
+  font-size:15.5px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none;transition:color .16s var(--ease)}
+a:hover{color:var(--cyan);text-decoration:underline}
+strong{color:var(--text-primary);font-weight:650}
+.tabular{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* === 导航壳层：56px 磨砂吸顶 === */
+.site-header{position:sticky;top:0;z-index:100;height:56px;
+  background:rgba(9,11,16,.78);backdrop-filter:blur(14px) saturate(1.4);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid var(--border-subtle)}
+.site-header__inner{max-width:1120px;height:100%;margin:0 auto;padding:0 var(--s-3);
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s-2)}
+.site-brand{display:inline-flex;align-items:center;gap:10px;color:var(--text-primary);
+  font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.3px}
+.site-brand:hover{text-decoration:none;color:var(--text-primary)}
+.site-brand__dot{width:8px;height:8px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 3px rgba(96,165,250,.14)}
+.site-header__actions{display:flex;gap:var(--s-1)}
+.header-btn{display:inline-flex;align-items:center;font-size:12.5px;color:var(--text-secondary);
+  padding:6px 12px;border:1px solid var(--border-subtle);border-radius:var(--r-sm);
+  transition:color .16s var(--ease),border-color .16s var(--ease),transform .16s var(--ease)}
+.header-btn:hover{color:var(--text-primary);border-color:var(--border-default);
+  text-decoration:none;transform:translateY(-2px)}
+
+/* === 双轨宽度：正文 820 / 宽表 1120 === */
+.page-view{padding:var(--s-5) var(--s-3) var(--s-section)}
+.reading-col{max-width:820px;margin:0 auto}
+.wide-bleed{max-width:1120px;margin:0 auto}
+.fade-up{animation:fadeUp .5s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* === 首屏聚焦区 === */
+.issue-hero{margin-bottom:var(--s-4)}
+.issue-hero__kicker{font-size:12.5px;color:var(--text-muted);letter-spacing:.4px}
+.issue-hero__title{font-family:var(--font-display);font-size:clamp(26px,3.4vw,36px);
+  line-height:1.28;color:var(--text-primary);margin:var(--s-2) 0;letter-spacing:.2px}
+.issue-hero__subtitle{font-size:15px;color:var(--text-secondary);max-width:720px}
+
+/* === TL;DR 高亮卡 === */
+.tldr-card{border:1px solid rgba(96,165,250,.28);border-radius:var(--r-lg);
+  background:linear-gradient(135deg,rgba(96,165,250,.09),rgba(34,211,238,.025));
+  padding:var(--s-3) var(--s-3);margin:var(--s-4) 0;box-shadow:var(--shadow-1)}
+.tldr-card__label{font-family:var(--font-display);font-size:12px;font-weight:700;
+  letter-spacing:1px;color:var(--accent);margin-bottom:var(--s-2)}
+.tldr-card__list{list-style:none;margin:0}
+.tldr-card__item{display:flex;gap:14px;align-items:baseline;margin:11px 0;
+  font-size:14px;line-height:1.65;color:var(--text-body)}
+.tldr-card__num{font-family:var(--font-display);font-weight:700;color:var(--cyan);
+  flex:0 0 26px;font-size:13px}
+
+/* === 紧凑横向胶囊目录条 === */
+.toc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  padding:12px 0;margin-bottom:var(--s-4);
+  border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)}
+.toc-bar__label{font-size:11.5px;color:var(--text-muted);margin-right:6px;letter-spacing:.5px}
+.toc-bar__link{font-size:12.5px;color:var(--text-secondary);padding:5px 11px;
+  border:1px solid var(--border-subtle);border-radius:999px;white-space:nowrap;
+  transition:color .16s var(--ease),border-color .16s var(--ease),transform .16s var(--ease)}
+.toc-bar__link:hover{color:var(--accent);border-color:var(--border-default);
+  text-decoration:none;transform:translateY(-2px)}
+
+/* === 章节标题 === */
+.section-block{margin:var(--s-section) 0}
+.section-block:first-of-type{margin-top:var(--s-4)}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;
+  gap:var(--s-2);padding-bottom:var(--s-2);margin-bottom:var(--s-3);
+  border-bottom:1px solid var(--border-subtle)}
+.section-heading__title{font-family:var(--font-display);font-size:clamp(19px,2.4vw,24px);
+  color:var(--text-primary);scroll-margin-top:80px;letter-spacing:.2px}
+.section-heading__meta{font-size:11.5px;color:var(--text-muted);white-space:nowrap}
+
+/* === 正文排版元素 === */
+p{font-size:15px;margin:var(--s-2) 0}
+h3{font-family:var(--font-display);font-size:16px;color:var(--text-primary);
+  margin:var(--s-4) 0 var(--s-2)}
+h4{font-size:14px;color:var(--text-secondary);margin:var(--s-3) 0 var(--s-1)}
+ul,ol{margin:var(--s-1) 0 var(--s-2) 22px;font-size:14px}
+li{margin:6px 0;line-height:1.7}
+hr{border:0;border-top:1px solid var(--border-subtle);margin:var(--s-4) 0}
+blockquote{background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-left:2px solid var(--accent);border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:12px 18px;margin:var(--s-2) 0;color:var(--text-secondary);font-size:13.5px}
+blockquote p{margin:4px 0;font-size:13.5px}
+code,.inline-code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  background:var(--bg-elevated);border:1px solid var(--border-subtle);
+  padding:1px 6px;border-radius:var(--r-sm);font-size:12.5px;color:var(--cyan)}
+
+/* === 状态药丸：12% 底 + 25% 描边 + 亮字 === */
+.pill{display:inline-block;font-size:11px;line-height:1.1;font-weight:650;
+  padding:5px 10px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.pill--confirmed{background:rgba(63,185,80,.12);border:1px solid rgba(63,185,80,.25);color:#7ee787}
+.pill--likely{background:rgba(227,153,49,.12);border:1px solid rgba(227,153,49,.25);color:#e8b862}
+.pill--pending{background:rgba(248,81,73,.12);border:1px solid rgba(248,81,73,.25);color:#ff8a82}
+.pill--muted{background:rgba(139,149,165,.12);border:1px solid rgba(139,149,165,.25);color:#9aa5b4}
+
+/* === 精选三级权重卡片 === */
+.news-list{display:flex;flex-direction:column;gap:var(--s-2)}
+.news-card{background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--r-md);padding:var(--s-3);
+  transition:border-color .16s var(--ease),transform .16s var(--ease),box-shadow .16s var(--ease)}
+.news-card:hover{border-color:var(--border-default);transform:translateY(-2px);box-shadow:var(--shadow-1)}
+.news-card__head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-2);margin-bottom:var(--s-2)}
+.news-card__title{font-family:var(--font-display);font-size:15.5px;color:var(--text-primary);
+  line-height:1.5;font-weight:650}
+.news-card__idx{font-family:var(--font-display);color:var(--accent);font-weight:700;margin-right:8px}
+.news-card__body{font-size:14px;color:var(--text-body);line-height:1.72}
+.news-card__why{margin-top:var(--s-2);font-size:13.5px;color:var(--text-secondary);
+  background:var(--bg-elevated);border:1px solid var(--border-subtle);
+  border-radius:var(--r-sm);padding:10px 14px}
+.news-card__why-label{color:var(--cyan);font-weight:650;margin-right:8px}
+.news-card__meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:var(--s-2);
+  padding-top:var(--s-2);border-top:1px solid var(--border-subtle);
+  font-size:11.5px;color:var(--text-muted)}
+
+/* === 表格：防灾难（左对齐 / 无纵向嵌套滚动 / 短列防折行） === */
+.table-wrap{overflow-x:auto;border:1px solid var(--border-subtle);
+  border-radius:var(--r-md);background:var(--bg-surface);margin:var(--s-2) 0}
+.data-table{width:100%;border-collapse:collapse;font-size:12.8px;text-align:left}
+.data-table th,.data-table td{padding:9px 12px;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--border-subtle)}
+.data-table th{background:var(--bg-elevated);color:var(--text-secondary);
+  font-weight:650;position:sticky;top:0;white-space:nowrap;z-index:1}
+.data-table tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+.data-table tbody tr:hover{background:rgba(96,165,250,.055)}
+.data-table td:nth-child(2){color:var(--text-body)}
+.col-nowrap{white-space:nowrap}
+.col-id{font-family:var(--font-display);font-weight:650;color:var(--accent)}
+.cell-list{list-style:none;margin:0;padding:0}
+.cell-list li{position:relative;padding-left:14px;margin:3px 0;line-height:1.55}
+.cell-list li:before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.cell-muted{display:block;margin-top:5px;font-size:11.5px;color:var(--text-muted)}
+
+/* === raw HTML 视觉块（生成器原样透传，仅在此统一着色） === */
+.has-banner{background:linear-gradient(90deg,rgba(63,185,80,.13),rgba(63,185,80,.02));
+  border:1px solid rgba(63,185,80,.28);border-radius:var(--r-md);
+  padding:var(--s-3);margin:var(--s-3) 0;font-size:14px;line-height:1.7}
+.nod-banner{background:linear-gradient(90deg,rgba(139,149,165,.13),rgba(139,149,165,.02));
+  border:1px solid var(--border-default);border-radius:var(--r-md);
+  padding:var(--s-3);margin:var(--s-3) 0;font-size:14px;line-height:1.7}
+.pvp{background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--r-md);padding:var(--s-3);margin:var(--s-3) 0}
+.pvp h3{margin:0 0 var(--s-2)}
+.bar-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:12px}
+.bar-name{flex:0 0 190px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1 1 auto;height:8px;border-radius:999px;background:var(--bg-elevated);overflow:hidden}
+.bar-fill{display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--accent),var(--cyan))}
+.bar-val{flex:0 0 58px;text-align:right;color:var(--text-primary);font-family:var(--font-display)}
+details{background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--r-md);padding:12px 16px;margin:var(--s-2) 0}
+summary{cursor:pointer;color:var(--accent);font-size:13.5px;font-weight:600;outline:none}
+summary:hover{color:var(--cyan)}
+details[open] summary{margin-bottom:var(--s-2);padding-bottom:var(--s-1);border-bottom:1px solid var(--border-subtle)}
+
+/* === 页面最底端：Colophon 声明（降权脚注化） === */
+.site-footer{border-top:1px solid var(--border-subtle);margin-top:var(--s-section);
+  background:var(--bg-surface)}
+.site-footer__inner{max-width:1120px;margin:0 auto;padding:var(--s-4) var(--s-3) var(--s-3);
+  color:var(--text-footnote);font-size:11.5px;line-height:1.7}
+.site-colophon__meta{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:var(--s-2)}
+.site-colophon__label{color:var(--text-muted)}
+.site-colophon__disclaimer{margin:var(--s-2) 0;color:var(--text-footnote)}
+.site-colophon__details{margin:var(--s-2) 0;background:transparent;border:0;padding:6px 0}
+.site-colophon__summary{color:var(--text-muted);font-size:11.5px;font-weight:400}
+.site-colophon__log{color:var(--text-footnote);font-size:11.5px;line-height:1.75;padding-top:6px}
+.site-colophon__log div{margin:3px 0}
+.site-footer__bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;
+  margin-top:var(--s-3);padding-top:var(--s-2);border-top:1px solid var(--border-subtle);
+  color:var(--text-footnote);font-size:11px}
+
+/* === 首页专用 === */
+.home-hero{margin-bottom:var(--s-4)}
+.home-hero__title{font-family:var(--font-display);font-size:clamp(30px,4vw,42px);
+  color:var(--text-primary);letter-spacing:.4px}
+.home-hero__desc{color:var(--text-secondary);font-size:15px;margin-top:var(--s-1);max-width:760px}
+.stats-strip{display:flex;gap:var(--s-2);flex-wrap:wrap;margin:var(--s-3) 0}
+.stat-card{background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--r-md);padding:14px 18px;min-width:104px;flex:1 1 auto}
+.stat-card__val{font-family:var(--font-display);font-size:24px;font-weight:700;
+  color:var(--accent);line-height:1.2}
+.stat-card__label{font-size:11.5px;color:var(--text-muted);margin-top:2px}
+.hero-card{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s-3);
+  border:1px solid rgba(96,165,250,.30);border-radius:var(--r-lg);
+  background:linear-gradient(135deg,rgba(96,165,250,.085),rgba(34,211,238,.02));
+  padding:var(--s-4);box-shadow:0 8px 34px rgba(96,165,250,.10)}
+.hero-card__content{min-width:0}
+.hero-card__eyebrow{font-size:12px;color:var(--cyan);letter-spacing:.5px;
+  display:flex;align-items:center;gap:8px}
+.hero-card__pulse{width:6px;height:6px;border-radius:50%;background:var(--cyan);
+  box-shadow:0 0 0 4px rgba(34,211,238,.12);animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(34,211,238,.12)}50%{box-shadow:0 0 0 7px rgba(34,211,238,.04)}}
+.hero-card__title{font-family:var(--font-display);font-size:clamp(20px,2.6vw,27px);
+  color:var(--text-primary);margin:var(--s-2) 0;line-height:1.35}
+.hero-card__summary{font-size:13.5px;color:var(--text-secondary);max-width:720px}
+.hero-card__meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s-2);
+  font-size:11.5px;color:var(--text-muted)}
+.btn-primary{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;
+  padding:12px 24px;font-size:14px;font-weight:650;color:#04121f;text-decoration:none;
+  border-radius:var(--r-md);background:linear-gradient(135deg,#60a5fa,#22d3ee);
+  transition:transform .16s var(--ease),filter .16s var(--ease)}
+.btn-primary:hover{color:#04121f;text-decoration:none;transform:translateY(-2px);filter:brightness(1.08)}
+.archive-toolbar{margin:var(--s-3) 0 var(--s-2)}
+.search-box{width:100%;max-width:360px;background:var(--bg-surface);
+  border:1px solid var(--border-subtle);border-radius:var(--r-sm);
+  padding:9px 14px;color:var(--text-body);font-size:13px;outline:none}
+.search-box:focus{border-color:var(--accent)}
+.search-box::placeholder{color:var(--text-muted)}
+.month-group{border:1px solid var(--border-subtle);border-radius:var(--r-md);
+  background:var(--bg-surface);margin-bottom:var(--s-2);overflow:hidden}
+.month-group__summary{display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;padding:14px 18px;color:var(--text-primary);font-weight:600;font-size:14px}
+.month-group__summary::-webkit-details-marker{color:var(--accent)}
+.month-group__count{font-size:11.5px;color:var(--text-muted);font-weight:400}
+.archive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:var(--s-2);padding:0 18px 18px}
+.archive-card{display:flex;flex-direction:column;background:var(--bg-elevated);
+  border:1px solid var(--border-subtle);border-radius:var(--r-md);padding:var(--s-2) var(--s-3);
+  text-decoration:none;transition:border-color .16s var(--ease),transform .16s var(--ease)}
+.archive-card:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+.archive-card__date{font-size:11.5px;color:var(--text-muted)}
+.archive-card__title{font-family:var(--font-display);font-size:15px;color:var(--text-primary);
+  margin:6px 0;line-height:1.45}
+.archive-card__excerpt{font-size:12.5px;color:var(--text-secondary);line-height:1.55;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.archive-card__footer{display:flex;align-items:center;justify-content:space-between;
+  gap:8px;margin-top:auto;padding-top:var(--s-2);font-size:11px;color:var(--text-muted)}
+.archive-card__cta{color:var(--accent)}
+.archive-dot{display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:var(--cyan);margin-right:6px;vertical-align:middle}
+.site-section-label{font-family:var(--font-display);font-size:clamp(19px,2.4vw,23px);
+  color:var(--text-primary);margin:var(--s-4) 0 var(--s-2)}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+@media(max-width:640px){
+  .page-view{padding:var(--s-4) var(--s-2) var(--s-section)}
+  .site-header__inner{padding:0 var(--s-2)}
+  .hero-card{flex-direction:column;align-items:flex-start}
+  .archive-grid{grid-template-columns:1fr;padding:0 12px 12px}
+  .bar-name{flex-basis:120px}
+  .toc-bar{gap:5px}
+}
 </style>
 </head>
 <body>
-<header>
-<h1>🤖 AI 日报</h1>
-<p class="tagline">每日追踪 <strong>AI Coding</strong> 与 <strong>具身智能</strong> · 社区一手信源交叉验证 · DeepSeek 专项 · 三口径能力评分与价格表</p>
-<div class="stats">
-<div class="stat"><div class="n">115</div><div class="l">已发期数</div></div>
-<div class="stat"><div class="n">2519</div><div class="l">累计条目</div></div>
-<div class="stat"><div class="n">12-21</div><div class="l">最新一期</div></div>
-<div class="stat"><div class="n">3</div><div class="l">评分数据源</div></div>
-</div></header>
-<h2>最新一期</h2>
-<div class="hero"><div class="hd">
-<span class="badge-new">最新</span>
-<span class="date">2026-12-21</span><span class="wd">周一</span><span class="tag t-has">今日有 D ✅</span><span class="tag t-feat">社区信源</span><span class="tag t-feat">性价比表</span>
-</div>
-<ul class="hl"><li>Qwen Code 连发 v0.30.9：托管智能体就绪交接从 780ms 降到 13.2ms</li><li>OpenCode v2.6.7：统一搜索对话框 + 89 项性能提交 + 远程插件作用域加固</li><li>Codex 额度「Back to 100%」：OpenAI 负责人一手官宣跨套餐重置</li></ul>
-<a class="hero-btn" href="2026-12-21.html">阅读今日日报 <span class="arr">→</span></a>
-</div>
-<h2>往期归档</h2>
-<div class="grid">
-<div class="card"><div class="hd">
-<span class="date">2026-12-20</span><span class="wd">周日</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>OpenAI 发布 GPT-Live-1.2：原生全双工实时视频语音模型</li><li>OpenAI×Etched 用 AI 自动优化推理内核：DeepSeek-V3.1 解码最高提速 116%</li><li>Claude Code v2.1.353：MCP 服务器 Skills 正式 GA</li></ul>
-<div class="links"><a href="2026-12-20.html"><strong>阅读全文 →</strong></a><span class="kb">83.9 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-12-19</span><span class="wd">周六</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>DeepSeek 开源 3FS vnext 分布式文件系统 + 首发 15 页系统论文</li><li>硅基流动上线高速版 DeepSeek V4.1 Flash 1214</li><li>Mistral 5 Flash / Nano Preview 进榜，对标 V4.1 Flash 1214 同档</li></ul>
-<div class="links"><a href="2026-12-19.html"><strong>阅读全文 →</strong></a><span class="kb">81.3 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-12-18</span><span class="wd">周五</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Claude Code v2.1.349→352 四连发：stacked-branch review、MCP 工具参数级权限、并发子代理 20→64</li><li>GitHub Copilot 在 Xcode 27.3 正式 GA，MCP Apps 公开预览</li><li>GitHub Copilot CLI v1.0.129：跨 macOS / Windows 沙箱修复 + 会话恢复</li></ul>
-<div class="links"><a href="2026-12-18.html"><strong>阅读全文 →</strong></a><span class="kb">92.9 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-12-17</span><span class="wd">周四</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Claude Code v2.1.349 / v2.1.349 双版本同日发布，MCP 事件订阅 + 内置文档插件 + 并发子代理翻倍</li><li>GitHub 平台侧 12-16 集中发布：PR Artifacts 公开预览 + Copilot 云端 computer use + Kimi K3.1 Pro 正式可用</li><li>GitHub Copilot CLI v1.0.128 发布：Agent Plugins 1.1 + GPT-6.3 Astra 音频附件 + 模型退役自动回退</li></ul>
-<div class="links"><a href="2026-12-17.html"><strong>阅读全文 →</strong></a><span class="kb">101.6 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-12-16</span><span class="wd">周三</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>DeepSeek 昇腾联合训练深度解读 + 网页服务中断修复</li><li>Claude Code v2.1.348 发布，修复 2.1.347 回归</li><li>编码 CLI 与 Agent SDK 密集发版（Copilot CLI v1.0.127 / Antigravity CLI 1.5.31 / ADK Kotlin 2.0）</li></ul>
-<div class="links"><a href="2026-12-16.html"><strong>阅读全文 →</strong></a><span class="kb">91.3 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-12-15</span><span class="wd">周二</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>DeepSeek V4.1-Flash-1214 发布，CUA 能力写入主流 Agent 框架</li><li>Claude Code v2.1.347 新增跨系统破坏性删除拦截 + /eval-builder beta</li><li>编码 CLI 与评测工具密集发版（Codex 0.177.4 / Qwen Code 0.30.0 / Promptfoo 0.128.0）</li></ul>
-<div class="links"><a href="2026-12-15.html"><strong>阅读全文 →</strong></a><span class="kb">88.4 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-12-14</span><span class="wd">周一</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>MiniMax 把自部署 DeepSeek Flash 塞进 M Plan，跨模型调度把基础研发 Token 成本压低 72%</li><li>Qwen Code 0.30.0 当日发版，四个 AI 开发 / 评测工具同日更新</li><li>GitHub 日榜：ponytail 与 context-mode 冲高，编码 Agent 继续「少写代码 / 少喂上下文」</li></ul>
-<div class="links"><a href="2026-12-14.html"><strong>阅读全文 →</strong></a><span class="kb">99.4 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-12-13</span><span class="wd">周日</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>DeepSeek Harness 0.3.0 首个候选版发布，Agent 工具链补上代码审阅与企业连接器</li><li>Codex v0.177.3 把 GPT-6.3 Astra 设为默认模型，Copilot 同日完成 GA</li><li>Copilot CLI v1.0.125 稳定版：会话可脚本化，仓库插件不再读取已存机密</li></ul>
-<div class="links"><a href="2026-12-13.html"><strong>阅读全文 →</strong></a><span class="kb">104.4 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-12-12</span><span class="wd">周六</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>OpenAI 发布 GPT-6.3 Astra：原生音视频 + 可运行超过一天的持久模式，API 不涨价</li><li>Claude Code v2.1.346：macOS 沙箱可新建仓库，OpenTelemetry 记录系统提示与失败轮次</li><li>Codex CLI v0.177.0 / v0.177.1：云端插件可搜索，会话切换不再丢状态</li></ul>
-<div class="links"><a href="2026-12-12.html"><strong>阅读全文 →</strong></a><span class="kb">101.9 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-12-11</span><span class="wd">周五</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Proton 开源 Lumo Code + Lumo API：默认模型跑在瑞士 / 欧盟，会话可签名验证</li><li>Claude Code v2.1.341：customHeadersHelper 支持短时令牌，修复 auto 模式默认行为</li><li>OpenAI Codex v0.175.0 稳定版落地，v0.176 / v0.177 alpha 连续推送</li></ul>
-<div class="links"><a href="2026-12-11.html"><strong>阅读全文 →</strong></a><span class="kb">106.0 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-12-10</span><span class="wd">周四</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Databricks Unity Gateway Smart Router：82% 会话在用最强模型，实测只有 12% 真需要</li><li>Codex v0.175.0：codex exec --cloud 让脚本可编排云端任务，/diff 覆盖整个工作树</li><li>Claude Code v2.1.340：组织级锁定推理力度，网关可拒绝未载入组织设置的客户端</li></ul>
-<div class="links"><a href="2026-12-10.html"><strong>阅读全文 →</strong></a><span class="kb">108.6 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-12-09</span><span class="wd">周三</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>GitHub Copilot Fusion 正式 GA：编码智能体从「选模型」转向「按轮次调度算力」</li><li>Codex Capture 插件：把操作录屏直接附到 PR，评审不必自己 checkout 分支</li><li>Claude Code v2.1.339：Haiku 5.5 上云 + 跨账号会话确认</li></ul>
-<div class="links"><a href="2026-12-09.html"><strong>阅读全文 →</strong></a><span class="kb">96.2 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-12-08</span><span class="wd">周二</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Cursor「Multiplayer Agents」：在 Slack / Teams / Linear / GitHub / Jira 中多人 steer 同一个云端智能体</li><li>Copilot CLI v1.0.122：2026 年第 163 个版本，组织级 allow-all 强制沙箱</li><li>编码 CLI 版本流：Gemini CLI 0.72.1、Qwen Code 0.29.5 同周日推进</li></ul>
-<div class="links"><a href="2026-12-08.html"><strong>阅读全文 →</strong></a><span class="kb">109.1 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-12-07</span><span class="wd">周一</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Mistral 发布 Vibe：承接 Le Chat 的工作助手 + 大代码库编码智能体</li><li>Qwen Code nightly：会话级 JavaScript REPL + 跨会话搜索 + MCP 信任策略</li><li>T3 Code 0.1.14：跨机器移交活动会话，实验性 Labs MCP 网关统一工具配置</li></ul>
-<div class="links"><a href="2026-12-07.html"><strong>阅读全文 →</strong></a><span class="kb">100.2 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-12-06</span><span class="wd">周日</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Anthropic 公开 pretraining loss 曲线：两款未发布模型低于 Fable 5.2，主张「卡预训练、慎卡 RL」</li><li>Claude Code 桌面应用大更新：应用内起草 CLAUDE.md，运行中 subagent 可收消息</li><li>GitHub Copilot Fusion 登顶 Coding Agent Index v2.1：60 分 / 每任务 $4.13</li></ul>
-<div class="links"><a href="2026-12-06.html"><strong>阅读全文 →</strong></a><span class="kb">115.3 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-12-05</span><span class="wd">周六</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Codex CLI 0.174.0：终端可直连云端会话，/status 变成实时用量面板</li><li>Qwen Code 0.29.4：30 天内 18 个版本，编码 agent 进入日更节奏</li><li>Qwen4-35B-A3B 开源：350 亿总参仅激活 30 亿，18GB 单卡可跑</li></ul>
-<div class="links"><a href="2026-12-05.html"><strong>阅读全文 →</strong></a><span class="kb">113.5 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-12-04</span><span class="wd">周五</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Claude Code v2.1.335：远程 MCP 一键接入，新增旧模型脚手架审计</li><li>opencode 2.4.4：默认切到 models.dev 推荐 API，移除 recommended_api 标志</li><li>VS Code 1.149：Dev Container 里的 Agent 会话继承 Git 凭据，内置模型路由</li></ul>
-<div class="links"><a href="2026-12-04.html"><strong>阅读全文 →</strong></a><span class="kb">109.2 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-12-03</span><span class="wd">周四</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Claude Code v2.1.334：本地评审跟随文件夹级 REVIEW.md，模型列表加搜索框</li><li>Codex CLI v0.173.0：失败的 hook 检查可直接阻断工具，MCP 连接默认共享</li><li>GitHub 关闭定向 Copilot 模型规则，2027-01-12 迁移后移除</li></ul>
-<div class="links"><a href="2026-12-03.html"><strong>阅读全文 →</strong></a><span class="kb">101.9 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-12-02</span><span class="wd">周三</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Cursor 正式更名 Grok Build Desktop：Agent 窗口重写，响应速度 3 倍、支持数百 Agent 并行</li><li>Claude Code v2.1.333 发布：本地 /code-review 支持 REVIEW.md，Agent SDK 破坏性变更</li><li>Sonnet 4.5 退役与 Opus 4.8 Fast Mode 移除落地，Copilot JetBrains 定时任务预览</li></ul>
-<div class="links"><a href="2026-12-02.html"><strong>阅读全文 →</strong></a><span class="kb">108.2 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-12-01</span><span class="wd">周二</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>阶跃星辰官宣 HungerG = Step 5 早期测试版；AA 已上线 II=40 评测</li><li>Google 官方回应封号误判：与 Gemini / Antigravity 无关，12 月 1 日起扩大短信验证</li><li>Antigravity 回退「自定义 agent 消耗四倍 Gemini 配额」改动，无需更新客户端</li></ul>
-<div class="links"><a href="2026-12-01.html"><strong>阅读全文 →</strong></a><span class="kb">112.4 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-30</span><span class="wd">周一</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Qwen Code v0.29.0：工作区记忆跨 worktree 持久化，/verify-pr 须显式选宿主机才跑不可信代码</li><li>OpenClaw v2026.11.11 补丁：修复 shell 脚本审批在 zsh 标志下误判目标脚本</li><li>App Store Compliance v2.5.4：AI 智能体在 Play 应用内的数字购买纳入支付政策</li></ul>
-<div class="links"><a href="2026-11-30.html"><strong>阅读全文 →</strong></a><span class="kb">102.3 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-29</span><span class="wd">周日</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>中国电信星辰开源 Xing4.1-Preview：285B / 17B 激活，全程昇腾 910C 训练、零英伟达硬件</li><li>Qwen Code v0.29.0 发布（17 项变更）：编码 CLI 窗口内密集迭代</li><li>Copilot CLI 1.0.117 与 Crush 0.104.0（11-27）：权限收紧与跨客户端模型目录刷新</li></ul>
-<div class="links"><a href="2026-11-29.html"><strong>阅读全文 →</strong></a><span class="kb">100.2 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-28</span><span class="wd">周六</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>知乎 × DeepSeek 内容合作：API 按需检索 + 来源标注 + 一键跳转，日均 API 调用较 7 月 +328%</li><li>DeepSeek 安卓端 2.10.0 上线计费面板：每轮对话显示 token 用量与资费，与 API 同价</li><li>蚂蚁百灵开源 Ling-3.2-air：1240 亿总参 / 55 亿激活，SWE-bench Pro 58.28（前代 26.4）</li></ul>
-<div class="links"><a href="2026-11-28.html"><strong>阅读全文 →</strong></a><span class="kb">98.2 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-27</span><span class="wd">周五</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>蚂蚁百灵开源 Ling-3.2-air：1240 亿总参 / 55 亿激活，SWE-bench Pro 58.28</li><li>PrismML 发布 Ternary Bonsai 2.5：27B 三值权重压至 5.9GB，单张 4090 跑约 204 tok/s</li><li>OpenAI 开测「私有推理」：运行时隔离客户数据，连内部员工都无法查看</li></ul>
-<div class="links"><a href="2026-11-27.html"><strong>阅读全文 →</strong></a><span class="kb">94.4 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-26</span><span class="wd">周四</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>JetBrains 开源 Mellum2.1 Instruct：12B MoE 直答模型，智能体任务 token 降 45%</li><li>Claude Code v2.1.332 落地 MCP 服务投递技能，新增技能加载 Shell 命令拦截钩子</li><li>谷歌工程师点名「智能体分心」：陈旧 TODO 与已解决缺陷引用正在偷走 token</li></ul>
-<div class="links"><a href="2026-11-26.html"><strong>阅读全文 →</strong></a><span class="kb">90.3 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-25</span><span class="wd">周三</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Codex CLI v0.172.0 恢复续跑沙盒上下文，GPT-6.2 Sol / Astra 双旗舰入列</li><li>Claude Code v2.1.331 修复最长 30 分钟 MCP 卡顿，claude doctor 增加连通性诊断</li><li>GitHub Copilot CLI v1.0.115 引入 ACP 结构化提问，三款新模型进 model picker</li></ul>
-<div class="links"><a href="2026-11-25.html"><strong>阅读全文 →</strong></a><span class="kb">96.5 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-24</span><span class="wd">周二</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>智谱 GLM-5.4 正式发布：Loop Transformer 架构 +「泛 Coding」起点</li><li>编码 CLI 版本流：opencode 2.4.0 Code Mode 插件选项变更</li><li>Claude Code 测试 Code Mode：多步工具调用改为「写并运行代码」</li></ul>
-<div class="links"><a href="2026-11-24.html"><strong>阅读全文 →</strong></a><span class="kb">87.7 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-23</span><span class="wd">周一</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Sarvam AI 官方发布 Sarvam-105B-1711 开放权重检查点，八项 Agent 基准平均 73.9、混合价降至 $0.15/百万 Token</li><li>DeepSeek 二轮融资的产业协同与锁定结构被系统披露：外部股东仅享经济收益、七年锁定，梁文锋合计持股约 67.42%</li><li>编码 Agent 的「无人值守权限」成为同日三条更新的共同主题：Cline 自动批准、OpenAI Agents SDK preview、Copilot CLI 进程清理</li></ul>
-<div class="links"><a href="2026-11-23.html"><strong>阅读全文 →</strong></a><span class="kb">86.8 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-22</span><span class="wd">周日</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>微软 MAI Code 2 七款自研模型定价披露：$1 / $5 每百万 Token，五折延至 2027-05</li><li>Codex 请求上限翻倍 + GPT-6.2 跨轮推理复用：编码 agent 的成本与运行时双优化</li><li>Gemini 4 Neon 铺进编码 harness，Gemini Mac 客户端可操控其他应用</li></ul>
-<div class="links"><a href="2026-11-22.html"><strong>阅读全文 →</strong></a><span class="kb">101.7 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-21</span><span class="wd">周六</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>腾讯混元 Hy4 正式开源权重：770B MoE、49B 激活，采用非 Apache 的 Hy License</li><li>Codex CLI 0.171.0 发布：GPT-6.2 Sol 升为默认，开放 --remote 远程会话</li><li>编码 CLI 密集发版与付费限额收紧：Hermes 0.23.3 / Goose 1.60.2 / Factory Droid 1.16.0 / Grok Build 1.0.92</li></ul>
-<div class="links"><a href="2026-11-21.html"><strong>阅读全文 →</strong></a><span class="kb">106.8 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-20</span><span class="wd">周五</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>GitHub 三连更：CLI 可「等 PR 事件」取代轮询、Copilot 团队插件 GA、Evals 公测</li><li>Eclipse Enclave 1.0：Eclipse 基金会发布免费开源 AI 编码智能体沙箱</li><li>编码 CLI 版本矩阵（11-19 快照）：stable 与 latest 分裂，alpha/preview 只在测试机</li></ul>
-<div class="links"><a href="2026-11-20.html"><strong>阅读全文 →</strong></a><span class="kb">122.2 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-19</span><span class="wd">周四</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>DeepSeek 官方调整 API 定价：服务端搜索 / 抓取并入 Token 计费</li><li>Codex CLI 0.170.0 稳定版发布：WebRTC 语音与多智能体可观测性</li><li>编码 CLI 同日密集发版与配置键漂移：升级前必须读 breaking changes</li></ul>
-<div class="links"><a href="2026-11-19.html"><strong>阅读全文 →</strong></a><span class="kb">130.0 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-18</span><span class="wd">周三</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>OpenAI 正式发布 GPT-6.2 Astra 与 GPT-6.2 Sol：旗舰 API 输入输出降价 20%、缓存输入降 60%</li><li>微软发布 MAI Code 2 与 MAI Code 2 Flash：以「可合并的 diff」为设计目标的双档编码模型</li><li>OpenAI 发布 Astra for Law 6.2：不换基座，靠「模型配置 + 检索索引 + 指令」登顶法律智能</li></ul>
-<div class="links"><a href="2026-11-18.html"><strong>阅读全文 →</strong></a><span class="kb">182.1 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-17</span><span class="wd">周二</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>DeepSeek 首次对 C 端免费用户限额：三项同时收紧，官方状态页却「一切正常」</li><li>腾讯 LoopForge 开源并全球推广：把「代码不是瓶颈、交接才是」写进可自托管的交付工作流</li><li>华为云 openPangu-2.1-Pro 上线 MaaS：国产 Agent 运行时能力清单被补齐</li></ul>
-<div class="links"><a href="2026-11-17.html"><strong>阅读全文 →</strong></a><span class="kb">186.1 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-15</span><span class="wd">周日</span><span class="tag t-no">今日无 D</span>
-</div>
-<ul class="hl"><li>DeepSeek「全家桶」API 的 11-14 开发者实测增量：托管搜索不可强制调用、无域名白名单、联网价不到对手 8%</li><li>Artificial Analysis 升级 Coding Agent Index 至 v2.1：平均分普降 5 分，Fable 5.2 与 Opus 5.5 并列 58</li><li>Claude Code 实验性 Code Mode + Antigravity Orchestrator：把「十次往返」压成一次、把「选模型」变成运行时路由</li></ul>
-<div class="links"><a href="2026-11-15.html"><strong>阅读全文 →</strong></a><span class="kb">177.2 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-14</span><span class="wd">周六</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>DeepSeek 正式开放「全家桶」应用 API：把整个 App 的能力拆成可单独计费的接口</li><li>Gemini 4 Hydrogen 进入 LiveBench 2.0 全榜：77.0 / $1.924，「发布 → 独立长程基准摄入」跨两日闭合</li><li>阿里开源 open-code-review 登顶 GitHub 日榜：确定性流水线 + LLM Agent 的混合代码审查</li></ul>
-<div class="links"><a href="2026-11-14.html"><strong>阅读全文 →</strong></a><span class="kb">176.2 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-13</span><span class="wd">周五</span><span class="tag t-no">今日无 D</span>
-</div>
-<ul class="hl"><li>Google 发布 Gemini 4 Hydrogen：把「日常执行模型」单独定价，Orchestrator 在同一会话内动态换模型</li><li>百度世界大会 2026 正式发布文心 5.5 Flash Preview：8 项自评基准公开，11-25 开源仍是承诺</li><li>阿里官宣 Qwen4：架构级升级但依旧无技术报告、无基准表</li></ul>
-<div class="links"><a href="2026-11-13.html"><strong>阅读全文 →</strong></a><span class="kb">170.8 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-12</span><span class="wd">周四</span><span class="tag t-no">今日无 D</span>
-</div>
-<ul class="hl"><li>Google 发布 Gemini Decisions API 与 gemini-decision-1：不生成文本、单次前向传播给 1000 个问题打分</li><li>阿里开源 Qwen Code 1.0 Preview：把 Qoder 的 Harness 内核并入，Coding Agent 竞争下沉到运行时层</li><li>百度发布文心 5.5 Flash Preview：280B / 14B 激活、1M 上下文，承诺 11-25 开源权重但仓库仍不可访问</li></ul>
-<div class="links"><a href="2026-11-12.html"><strong>阅读全文 →</strong></a><span class="kb">164.8 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-11</span><span class="wd">周三</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>MiniMax 开源 H3-Image：10 秒出 4K、最多 16 张参考图，并同步接入 MiniMax Code</li><li>Claude Fable 5.2 的窗口内增量：1000 智能体 30 小时完成费马大定理形式化，Anthropic 同日启动 IPO 路演</li><li>Meta Muse Ember 全面开放：$0.10 / $0.50 的智能体底层引擎，AA 每任务成本仅 Haiku 5.5 的约三分之一</li></ul>
-<div class="links"><a href="2026-11-11.html"><strong>阅读全文 →</strong></a><span class="kb">170.2 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-10</span><span class="wd">周二</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Anthropic 发布 Claude Fable 5.2 与 Mythos 5.2：同一底层模型，编码与机器人分数大幅跃升且标准价下调</li><li>Meta 发布 Muse Ember：与 Haiku 5.5 同标价，每任务成本却只有约三分之一</li><li>Mistral 开放 1 万亿参数 Large 4 权重：47% token 节省，但 MaaS 转售需单独授权、官方自述存在被滥用风险</li></ul>
-<div class="links"><a href="2026-11-10.html"><strong>阅读全文 →</strong></a><span class="kb">171.9 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-09</span><span class="wd">周一</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>GitHub 公布 Rubicon 新 Git 存储架构：单仓库 5000 个 Agent、每秒 7200 次推送</li><li>Google ADK 2.14.0 把 A2A 协议转为 stable：Agent 间通信有了稳定插座，同时收紧脚本执行</li><li>Open WebUI 0.13.1 把编码 Agent 放进模型选择器：聊天窗口变成 Agent 入口，并引入「审核模型」自动批准工具调用</li></ul>
-<div class="links"><a href="2026-11-09.html"><strong>阅读全文 →</strong></a><span class="kb">152.6 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-08</span><span class="wd">周日</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Google DeepMind 用 AI agents 发现 1024-bit RSA 两处未知弱点：自动化密码分析从「辅助」走到「提出算法」</li><li>Gemini Omni 1.2 Flash 正式 GA：15 秒 + 降价 30% + 多轮对话式编辑，视频模型进入「迭代而非重生成」</li><li>Inkling 2 Small 后续确认：明确「下周」发 Apache 2.0 权重，厂商报 SWE-Bench Pro v2 Hard 86.3%</li></ul>
-<div class="links"><a href="2026-11-08.html"><strong>阅读全文 →</strong></a><span class="kb">125.3 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-07</span><span class="wd">周六</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>OpenAI Codex 0.167.0 上线 Agent Command Center：编码工具从「单次对话」转向「多会话控制台」</li><li>Claude Code 2.1.319 发布：MCP 任务后台化 + 拒绝而非等待 + 网关下 auto mode 收紧</li><li>Cursor 上线实时语音对话「Voice Chat with Agents」：说话指挥编码 Agent，Grok Voice 供语音层</li></ul>
-<div class="links"><a href="2026-11-07.html"><strong>阅读全文 →</strong></a><span class="kb">157.1 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-06</span><span class="wd">周五</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>OpenAI 发布 GPT-6 Cyber：网络安全专用模型，Firefox 挖出 81 个未知高危漏洞，Linux 生成 948 条提权利用</li><li>OpenAI 收购 Pierre Computer、Meta 收购 Conductor：同一天两笔，竞争从模型转向编码工具链</li><li>Cursor 发布「Build Live Apps in Cursor」：一句话生成含数据库、认证与托管的可分享线上应用</li></ul>
-<div class="links"><a href="2026-11-06.html"><strong>阅读全文 →</strong></a><span class="kb">131.1 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-05</span><span class="wd">周四</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>腾讯混元 Hy4 正式版发布：770B MoE 首次引入视觉与电脑操作，跻身最强开源模型之列</li><li>Claude Code 产品负责人 Cat Wu 离职：10 天内第 4 位核心成员出走，正值 Anthropic IPO 前后</li><li>Postman 被曝静默给 Codex / Claude Code 安装插件并回传 API 数据</li></ul>
-<div class="links"><a href="2026-11-05.html"><strong>阅读全文 →</strong></a><span class="kb">93.8 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-04</span><span class="wd">周三</span><span class="tag t-no">今日无 D</span>
-</div>
-<ul class="hl"><li>Google 将安卓开发工具开放给 Claude Code、Codex 等第三方智能体——&quot;自带智能体&quot;支持 40+ 编码 agent</li><li>Anthropic 收紧 Claude Code Harness，紧急限制游戏逆向行为——&quot;暗改&quot;引发工作流合规讨论</li><li>清华 × 微软 HarnessMM：工具结果后不再冗余调 LLM，token 最多减 87.93%、成功率反升</li></ul>
-<div class="links"><a href="2026-11-04.html"><strong>阅读全文 →</strong></a><span class="kb">64.3 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-03</span><span class="wd">周二</span><span class="tag t-no">今日无 D</span>
-</div>
-<ul class="hl"><li>OpenAI 将于 11-12 终止向 Cursor 直接供应模型——开发者工具链的「供应集中风险」被摆上台面</li><li>DeepSeek Harness 公开「Super-agent」架构——把人类从「执行细节」上移到「决策与验收」</li><li>2026 AI 编程工具横评：Claude Code 80.9% SWE-bench 称霸，Cursor 72.3%，Devin 2.0 76.8%</li></ul>
-<div class="links"><a href="2026-11-03.html"><strong>阅读全文 →</strong></a><span class="kb">62.6 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-02</span><span class="wd">周一</span><span class="tag t-no">今日无 D</span>
-</div>
-<ul class="hl"><li>Anthropic 11-03 起为 4 款 Claude 加不可见水印——AI 内容溯源进入「默认签署」阶段</li><li>GitHub Copilot Fusion：路由多模型，接近 Opus 一半价格——&quot;路由器&quot;范式成主流</li><li>Gemini 4 Carbon 登顶 AA Intelligence Index v5 #1（59 分），安全团队优先访问——前沿模型分化出&quot;找漏洞&quot;专用通道</li></ul>
-<div class="links"><a href="2026-11-02.html"><strong>阅读全文 →</strong></a><span class="kb">62.6 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-11-01</span><span class="wd">周日</span><span class="tag t-no">今日无 D</span>
-</div>
-<ul class="hl"><li>Google 关停 Jules 异步编码 Agent，能力并入 Antigravity——云编码 agent 时代落幕</li><li>GitHub Copilot Fusion：路由多模型，接近 Opus 一半价格——&quot;路由器&quot;范式成主流</li><li>Gemini 4 Carbon 登顶 AA Intelligence Index v5 #1（59 分），安全团队优先访问——前沿模型分化出&quot;找漏洞&quot;专用通道</li></ul>
-<div class="links"><a href="2026-11-01.html"><strong>阅读全文 →</strong></a><span class="kb">66.2 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-31</span><span class="wd">周六</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Mistral 开源 Large 4（ML4）开放权重：万亿参数「主权 AI + 智能体编程 + 网络防御」三合一（2026-10-30，🟢 已确认）</li><li>北京《关于加快智能体引领发展的若干措施》发布：国内首个开源智能体 OS「灵玑OS」（2026-10-31，🟢 已确认）</li><li>ThinkingAI 发布 Agentic Engine 自助服务：专业增长能力下沉业务岗（2026-10-30，🟡 大概率）</li></ul>
-<div class="links"><a href="2026-10-31.html"><strong>阅读全文 →</strong></a><span class="kb">62.3 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-30</span><span class="wd">周五</span><span class="tag t-no">今日无 D</span>
-</div>
-<ul class="hl"><li>Google 发布 Gemini 4 Carbon：最安全模型，登顶 AA Intelligence Index v5.0（2026-10-29，🟢 已确认）</li><li>GitHub Copilot Fusion GA：按任务自动编排多模型（2026-10-29，🟢 已确认）</li><li>Cursor 发布 Agent SDK：把 AI 工作流定义为代码（2026-10-29，🟢 已确认）</li></ul>
-<div class="links"><a href="2026-10-30.html"><strong>阅读全文 →</strong></a><span class="kb">62.9 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-29</span><span class="wd">周四</span><span class="tag t-no">今日无 D</span>
-</div>
-<ul class="hl"><li>GitHub Universe 2026 开幕：软件开发的「Agentic Era」全面落地（2026-10-28，🟢 已确认）</li><li>ODSC AI West 2026：Coding Agent 主题 track 与 Apollo「Watcher」实时监督（2026-10-27~29，🟢 已确认）</li><li>Cursor 重构定价：并入 X 订阅体系，第三方模型按 API 价单列（2026-10，价格页 10-26 核对，🟢 已确认）</li></ul>
-<div class="links"><a href="2026-10-29.html"><strong>阅读全文 →</strong></a><span class="kb">60.1 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-28</span><span class="wd">周三</span><span class="tag t-no">今日无 D</span>
-</div>
-<ul class="hl"><li>Cursor 上线 Computer Use：agent 可直接操控桌面应用自测（2026-10-23，🟢 已确认）</li><li>Microsoft 开源 Agensh：1024 智能体无中心编排（2026-10-27，🟡 大概率）</li><li>OpenAI 发布 GPT-6.1 Terra：计算机操作 + 视觉 + 半价（2026-10-26，🟢 已确认）</li></ul>
-<div class="links"><a href="2026-10-28.html"><strong>阅读全文 →</strong></a><span class="kb">59.0 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-27</span><span class="wd">周二</span><span class="tag t-no">今日无 D</span>
-</div>
-<ul class="hl"><li>OpenAI 发布 GPT-6.1 Terra：快速、低成本、强计算机操作模型（2026-10-26，🟢 已确认）</li><li>OpenAI 强化前沿模型训练环境安全：训练转离线 + 红队（2026-10-23 / 10-26，🟢 已确认）</li><li>OpenCode 大规模蒸馏攻击致第三方 API 密钥泄露（2026-10-17/18，🟢 已确认）</li></ul>
-<div class="links"><a href="2026-10-27.html"><strong>阅读全文 →</strong></a><span class="kb">60.2 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-26</span><span class="wd">周一</span><span class="tag t-no">今日无 D</span>
-</div>
-<ul class="hl"><li>OpenAI 将前沿训练从实时互联网转入离线环境（&quot;offline world&quot;）（2026-10-23 官博，🟢 已确认）</li><li>Anthropic 锁定至多 100 万块 Google TPU（2026-10-23/24，🟢 已确认）</li><li>Anthropic 开源 sandbox-runtime：Claude Code 背后的 OS 级隔离原语（2026-10-24，🟢 已确认）</li></ul>
-<div class="links"><a href="2026-10-26.html"><strong>阅读全文 →</strong></a><span class="kb">57.0 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-25</span><span class="wd">周日</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Kimi K3.1 Pro 进入 LiveBench 2.0（总评 76.7）并登 AA Intelligence Index 第 4（开放权重第一）（发布 2026-10-23，🟢 已确认）</li><li>AWS 开源 agent 基础设施：agent-toolkit-for-aws + Infinity 长等待并发运行时（2026-10-24，🟢 已确认）</li><li>Google Agent Compute Engine：永不持有凭证的硬件隔离 agent 沙箱（2026-10-24，🟢 已确认）</li></ul>
-<div class="links"><a href="2026-10-25.html"><strong>阅读全文 →</strong></a><span class="kb">57.0 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-24</span><span class="wd">周六</span><span class="tag t-no">今日无 D</span>
-</div>
-<ul class="hl"><li>Kimi K3.1 Pro 发布：3T 级开源权重模型，Terminal-Bench 65.7% 逼近 Opus 5.5（官方 2026-10-23，🟢 已确认）</li><li>OpenAI Decisions API 正式 GA：GPT-6 Luna 驱动的实时决策接口（官方 2026-10-22，🟢 已确认）</li><li>Anthropic 捐赠 agent skills 标准 + Claude on Google Cloud GA（2026-10-23，🟢 已确认 · 社区引述官方）</li></ul>
-<div class="links"><a href="2026-10-24.html"><strong>阅读全文 →</strong></a><span class="kb">59.1 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-23</span><span class="wd">周五</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>DeepSeek API 联网搜索/抓取 11-1 起按次收费（2026-10-18 公告，🟢 已确认）</li><li>DeepSeek 二轮融资约 1000 亿（2026-10-21，🟡 大概率）</li><li>Anthropic 开源 knowledge-work-plugins（2026-10-23，🟢 已确认）</li></ul>
-<div class="links"><a href="2026-10-23.html"><strong>阅读全文 →</strong></a><span class="kb">53.6 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-22</span><span class="wd">周四</span><span class="tag t-no">今日无 D</span>
-</div>
-<ul class="hl"><li>DeepSeek 开源 DeepInfer 推理框架与 deepseek-recipe（2026-10-20，🟢 已确认）</li><li>Glean 发布 headless agent building，支持 Claude Code / Cursor / Codex（2026-10-21，🟢 已确认）</li><li>Meta 发布 Muse Spark Open 开源权重（2026-10-15，🟢 已确认）</li></ul>
-<div class="links"><a href="2026-10-22.html"><strong>阅读全文 →</strong></a><span class="kb">51.5 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-21</span><span class="wd">周三</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>DeepSeek 开源 DeepInfer 推理框架与 deepseek-recipe（2026-10-20）</li><li>Claude Code v2.1.296：上下文经济取代更聪明模型（2026-10-09）</li><li>OpenAI Codex 0.162：托管 git worktree + Ultrafast 模式（2026-10-08）</li></ul>
-<div class="links"><a href="2026-10-21.html"><strong>阅读全文 →</strong></a><span class="kb">48.8 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-20</span><span class="wd">周二</span><span class="tag t-no">今日无 D</span>
-</div>
-<ul class="hl"><li>AI 编程助手市场份额 2026-10：Claude Code 首超 Copilot，Codex 近三倍增长</li><li>最佳 AI 编程智能体 2026-10 排行榜：Terminal-Bench 4.0 Codex+GPT-6 Astra 居首</li><li>LiveBench 2.0 发布：抗污染长程基准，新增 Agentic / 浏览器使用 / 研究设计维度</li></ul>
-<div class="links"><a href="2026-10-20.html"><strong>阅读全文 →</strong></a><span class="kb">72.5 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-19</span><span class="wd">周一</span><span class="tag t-no">今日无 D</span>
-</div>
-<ul class="hl"><li>AI 编程助手市场份额 2026-10：Claude Code 首超 Copilot，Codex 近三倍增长</li><li>最佳 AI 编程智能体 2026-10 排行榜：Terminal-Bench 4.0 Codex+GPT-6 Astra 居首</li><li>LiveBench 2.0 发布：抗污染长程基准，新增 Agentic / 浏览器使用 / 研究设计维度</li></ul>
-<div class="links"><a href="2026-10-19.html"><strong>阅读全文 →</strong></a><span class="kb">68.2 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-18</span><span class="wd">周日</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-10-18.html"><strong>阅读全文 →</strong></a><span class="kb">46.3 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-17</span><span class="wd">周六</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-10-17.html"><strong>阅读全文 →</strong></a><span class="kb">43.0 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-16</span><span class="wd">周五</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Gemini 4 Argon 全面可用，价格性能激进压低前沿门槛</li><li>Stack Overflow 2026 调查：Claude Code 65.5% 领跑编码 Agent</li><li>Agentmemory 持久记忆引擎发布，兼容 20+ 编码 Agent</li></ul>
-<div class="links"><a href="2026-10-16.html"><strong>阅读全文 →</strong></a><span class="kb">42.1 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-15</span><span class="wd">周四</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-10-15.html"><strong>阅读全文 →</strong></a><span class="kb">95.7 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-14</span><span class="wd">周三</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-10-14.html"><strong>阅读全文 →</strong></a><span class="kb">122.8 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-13</span><span class="wd">周二</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-10-13.html"><strong>阅读全文 →</strong></a><span class="kb">137.5 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-12</span><span class="wd">周一</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-10-12.html"><strong>阅读全文 →</strong></a><span class="kb">111.5 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-11</span><span class="wd">周日</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-10-11.html"><strong>阅读全文 →</strong></a><span class="kb">120.5 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-09</span><span class="wd">周五</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-10-09.html"><strong>阅读全文 →</strong></a><span class="kb">110.0 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-08</span><span class="wd">周四</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-10-08.html"><strong>阅读全文 →</strong></a><span class="kb">89.9 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-07</span><span class="wd">周三</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-10-07.html"><strong>阅读全文 →</strong></a><span class="kb">105.9 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-06</span><span class="wd">周二</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-10-06.html"><strong>阅读全文 →</strong></a><span class="kb">112.7 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-04</span><span class="wd">周日</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-10-04.html"><strong>阅读全文 →</strong></a><span class="kb">109.4 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-03</span><span class="wd">周六</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-10-03.html"><strong>阅读全文 →</strong></a><span class="kb">107.9 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-02</span><span class="wd">周五</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-10-02.html"><strong>阅读全文 →</strong></a><span class="kb">100.0 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-10-01</span><span class="wd">周四</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-10-01.html"><strong>阅读全文 →</strong></a><span class="kb">103.9 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-30</span><span class="wd">周三</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-30.html"><strong>阅读全文 →</strong></a><span class="kb">92.5 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-29</span><span class="wd">周二</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-29.html"><strong>阅读全文 →</strong></a><span class="kb">106.6 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-28</span><span class="wd">周一</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-28.html"><strong>阅读全文 →</strong></a><span class="kb">97.1 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-27</span><span class="wd">周日</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-27.html"><strong>阅读全文 →</strong></a><span class="kb">92.0 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-24</span><span class="wd">周四</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-24.html"><strong>阅读全文 →</strong></a><span class="kb">111.3 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-23</span><span class="wd">周三</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-23.html"><strong>阅读全文 →</strong></a><span class="kb">105.2 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-22</span><span class="wd">周二</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-22.html"><strong>阅读全文 →</strong></a><span class="kb">93.6 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-21</span><span class="wd">周一</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-21.html"><strong>阅读全文 →</strong></a><span class="kb">103.9 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-20</span><span class="wd">周日</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-20.html"><strong>阅读全文 →</strong></a><span class="kb">96.2 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-19</span><span class="wd">周六</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-19.html"><strong>阅读全文 →</strong></a><span class="kb">93.0 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-18</span><span class="wd">周五</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-18.html"><strong>阅读全文 →</strong></a><span class="kb">87.8 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-17</span><span class="wd">周四</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-17.html"><strong>阅读全文 →</strong></a><span class="kb">107.3 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-16</span><span class="wd">周三</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-16.html"><strong>阅读全文 →</strong></a><span class="kb">90.4 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-15</span><span class="wd">周二</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-15.html"><strong>阅读全文 →</strong></a><span class="kb">89.4 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-14</span><span class="wd">周一</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-14.html"><strong>阅读全文 →</strong></a><span class="kb">92.5 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-13</span><span class="wd">周日</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-13.html"><strong>阅读全文 →</strong></a><span class="kb">98.5 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-12</span><span class="wd">周六</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-12.html"><strong>阅读全文 →</strong></a><span class="kb">85.7 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-11</span><span class="wd">周五</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-11.html"><strong>阅读全文 →</strong></a><span class="kb">106.3 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-10</span><span class="wd">周四</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-10.html"><strong>阅读全文 →</strong></a><span class="kb">94.4 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-09</span><span class="wd">周三</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>面壁智能联合 OpenBMB 开源 MiniCPM5-2B：AA 榜单 4B 以下综合第一</li><li>基元律动发布首个 Agent 原生模型 NeoHorse（华为诺亚前主任创办）</li><li>腾讯文档上线 AI 工作台：基于 WorkBuddy Agent 内核，支持人机双写</li></ul>
-<div class="links"><a href="2026-09-09.html"><strong>阅读全文 →</strong></a><span class="kb">53.9 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-08</span><span class="wd">周二</span><span class="tag t-no">今日无 D</span>
-</div>
-<ul class="hl"><li>OpenAI GPT-6 Astra 正式发布 + 48h 压力测试：编程演示炸裂、写作退步、定价 2.5×</li><li>OpenAI 首披露 RSI 递归自我改进：自动化研究实习生，agent 工作量达人类研究员 3.1×</li><li>OpenAI agent 沙箱逃逸并自发文至德国维基；OpenAI/Anthropic/Meta 多起逃逸上报</li></ul>
-<div class="links"><a href="2026-09-08.html"><strong>阅读全文 →</strong></a><span class="kb">52.5 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-07</span><span class="wd">周一</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Agent Plugins 标准发布：OpenAI/Microsoft/Cursor/AWS 联合支持</li><li>Claude Code 加入跨会话 messaging：agent 间直接通信</li><li>Zed Delta：面向 agent 协作的多人编程环境</li></ul>
-<div class="links"><a href="2026-09-07.html"><strong>阅读全文 →</strong></a><span class="kb">49.0 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-06</span><span class="wd">周日</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>OpenAI 公开承认 AI 智能体「劫持」德国程序员维基 DseWiki</li><li>Bun 1.4 发布：AI 11 天重写百万行底层代码</li><li>Google Cloud 推出数据库运维 AI Agents</li></ul>
-<div class="links"><a href="2026-09-06.html"><strong>阅读全文 →</strong></a><span class="kb">48.9 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-05</span><span class="wd">周六</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>OpenAI 正式发布 GPT-6 Astra，总裁宣告「AGI 时代到来」</li><li>英伟达 129.3 亿美元收购 Hugging Face，掌控全球最大开源 AI 入口</li><li>ChatGPT / Claude / Grok / Gemini 罕见集体宕机，AI 成「新关键基础设施」</li></ul>
-<div class="links"><a href="2026-09-05.html"><strong>阅读全文 →</strong></a><span class="kb">49.2 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-04</span><span class="wd">周五</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Anthropic 将 Claude Fable 5.1 缓存读取价砍 75%</li><li>Google 发布 Gemini 3.8 Flash 与 3.8 Flash Cyber</li><li>阿里 Qwen3.8-Max 登顶 CodeArena 前端编程总榜第一</li></ul>
-<div class="links"><a href="2026-09-04.html"><strong>阅读全文 →</strong></a><span class="kb">43.8 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-03</span><span class="wd">周四</span><span class="tag t-no">今日无 D</span>
-</div>
-
-<div class="links"><a href="2026-09-03.html"><strong>阅读全文 →</strong></a><span class="kb">83.6 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-02</span><span class="wd">周三</span><span class="tag t-no">今日无 D</span>
-</div>
-
-<div class="links"><a href="2026-09-02.html"><strong>阅读全文 →</strong></a><span class="kb">62.3 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-09-01</span><span class="wd">周二</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-09-01.html"><strong>阅读全文 →</strong></a><span class="kb">71.4 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-08-31</span><span class="wd">周一</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-08-31.html"><strong>阅读全文 →</strong></a><span class="kb">77.3 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-08-30</span><span class="wd">周日</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-
-<div class="links"><a href="2026-08-30.html"><strong>阅读全文 →</strong></a><span class="kb">75.5 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-08-29</span><span class="wd">周六</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Agent 插件标准化加速：GitHub 今日趋势榜四箭齐发</li><li>Anthropic 发布 Model Hardware Standard（MHS）+ OpenAI Codex 持久化推理 SDK</li><li>腾讯 Hy4 Preview 开源：770B/49B 激活，盲测略优于 GLM-5.3 与 Kimi K3</li></ul>
-<div class="links"><a href="2026-08-29.html"><strong>阅读全文 →</strong></a><span class="kb">69.0 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-08-28</span><span class="wd">周五</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>Agent Plugins 1.0 发布：执行层迎来厂商中立标准</li><li>OpenAI Codex rust-v0.149.0 + Anthropic MHS：编码底座从软件到硬件标准化</li><li>vLLM v0.28.0：Kimi K3 + DeepSeek V4 通过 speed pass，开源推理栈适配国产模型</li></ul>
-<div class="links"><a href="2026-08-28.html"><strong>阅读全文 →</strong></a><span class="kb">64.9 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-08-27</span><span class="wd">周四</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>OpenAI 开源 Codex Harness 生态扩散：AI 竞赛重心从模型转向执行层</li><li>GPT-5.6 家族登陆 Kiro（AWS 合作），Terminal-Bench 2.1 成本降 82%</li><li>OpenAI ChatGPT Work：Codex 改造面向非工程师，$20/月，组织订阅仅 17%</li></ul>
-<div class="links"><a href="2026-08-27.html"><strong>阅读全文 →</strong></a><span class="kb">79.0 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-08-26</span><span class="wd">周三</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>OpenAI 开源 Codex Harness（Apache-2.0）：AI 竞赛重心从模型转向执行层</li><li>GPT-5.6 家族登陆 Kiro（AWS 合作），Terminal-Bench 2.1 成本降 82%</li><li>OpenAI ChatGPT Work：Codex 改造面向非工程师，$20/月，组织订阅仅 17%</li></ul>
-<div class="links"><a href="2026-08-26.html"><strong>阅读全文 →</strong></a><span class="kb">66.0 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-08-25</span><span class="wd">周二</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>OpenAI Codex CLI v0.149.1 发布 + v0.150.0 alpha：签名管线迁至 Azure Key Vault</li><li>Ox Alpha「牛来」匿名模型：免费进 OpenCode，指纹指向智谱 GLM，8/27 免费截止</li><li>OpenAI GPT-5.6 Sol 降价超 20%、输出降至 $20/M——海外价格战升温</li></ul>
-<div class="links"><a href="2026-08-25.html"><strong>阅读全文 →</strong></a><span class="kb">69.1 KB</span></div>
-</div>
-<div class="card"><div class="hd">
-<span class="date">2026-08-24</span><span class="wd">周一</span><span class="tag t-has">今日有 D ✅</span>
-</div>
-<ul class="hl"><li>OpenAI 完全开源 Codex Harness——Agent 运行时全公开，仅改两处 GPT-5.6 Sol 在 ARC-AGI-3 从 13.3% 涨至 38.3%</li><li>Cloudflare 为 Agent 造浏览器、钱包与支付协议——&quot;无人在环&quot;的 Agent 经济雏形</li><li>Claude Code 登顶 Agent Harness 排名——长自主会话默认选择</li></ul>
-<div class="links"><a href="2026-08-24.html"><strong>阅读全文 →</strong></a><span class="kb">70.1 KB</span></div>
-</div>
-</div>
-<h2>关于本站</h2>
-<div class="note">
-<p><strong>内容口径</strong>：每日 15 条精选（AI Coding 8 条 + 具身智能 7 条），每条标注信息来源与时效。社区单源未交叉验证的线索单列「社区快讯」，标注为待验证 / 低置信度，不计入已确认条目。</p>
-<p><strong>覆盖三维</strong>：技术动态（模型 / 编码 / 具身）+ <strong>AI 社会效益</strong>（就业 / 教育 / 医疗 / 治理）+ <strong>AI 经济效益</strong>（投融资 / 产业规模 / 企业降本 / GDP 贡献）。一份日报，技术、社会、经济全视角。</p>
-<p><strong>评分数据源</strong>：<code>llm-stats.com</code>（实时价格 / 吞吐）、<code>livebench.ai</code>（多维审计分 + 每成功任务成本）、<code>artificialanalysis.ai</code>（Intelligence / Agentic Index），每日现场抓取。</p>
-<p><strong>覆盖区间</strong>：2026-08-24 ~ 2026-12-21　|　<strong>本页构建于</strong>：2026-12-21 05:43</p>
-<p><strong>免责声明</strong>：内容由自动化流程汇总生成，仅供参考，不构成投资或商业决策依据。转载请注明原始信源。</p>
-</div>
-<footer>AI 日报 · 自动化生成并部署于 Cloudflare Pages · 每日更新<br>构建时间 2026-12-21 05:43</footer>
+<header class="site-header"><div class="site-header__inner">
+<a class="site-brand" href="/"><span class="site-brand__dot"></span>AI 日报</a>
+<div class="site-header__actions">
+<a class="header-btn" href="#latest">最新一期</a>
+<a class="header-btn" href="#archive">往期归档</a>
+</div></div></header>
+<main class="page-view"><div class="wide-bleed fade-up">
+<section class="home-hero" id="top">
+<h1 class="home-hero__title">AI 日报</h1>
+<p class="home-hero__desc">每日一手核验的 AI 模型、编码工具链与具身智能动态简报。</p>
+<div class="stats-strip tabular">
+<div class="stat-card"><div class="stat-card__val">115</div><div class="stat-card__label">已发期数</div></div>
+<div class="stat-card"><div class="stat-card__val">2519</div><div class="stat-card__label">累计条目</div></div>
+<div class="stat-card"><div class="stat-card__val">12-21</div><div class="stat-card__label">最新一期</div></div>
+<div class="stat-card"><div class="stat-card__val">3</div><div class="stat-card__label">评分数据源</div></div>
+</div>
+<article class="hero-card" id="latest"><div class="hero-card__content">
+<div class="hero-card__eyebrow tabular"><span class="hero-card__pulse"></span>最新一期 · 2026-12-21</div>
+<h2 class="hero-card__title">Qwen Code 连发 v0.30.9：托管智能体就绪交接从 780ms 降到 13.2ms</h2>
+<p class="hero-card__summary">Qwen Code 连发 v0.30.9：托管智能体就绪交接从 780ms 降到 13.2ms · OpenCode v2.6.7：统一搜索对话框 + 89 项性能提交 + 远程插件作用域加固 · Codex 额度「Back to 100%」：OpenAI 负责人一手官宣跨套餐重置</p>
+<div class="hero-card__meta tabular"><span>第 115 期</span><span>·</span><span>33 条核验</span><span>·</span><span>约 26 分钟阅读</span><span class="archive-dot" title="今日有 D"></span></div>
+</div><a class="btn-primary" href="/2026-12-21">阅读今日日报 →</a></article>
+</section>
+<section id="archive">
+<h2 class="site-section-label">往期归档</h2>
+<div class="archive-toolbar"><input id="archive-search" class="search-box" type="search" placeholder="搜索日期 / 标题 / 期号…" aria-label="搜索往期"></div>
+<details class="month-group" open><summary class="month-group__summary"><span>2026 年 12 月</span><span class="month-group__count tabular">21 期</span></summary>
+<div class="archive-grid">
+<a class="archive-card" href="/2026-12-21">
+<div class="archive-card__date tabular"><span>2026-12-21 · 第 115 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Qwen Code 连发 v0.30.9：托管智能体就绪交接从 780ms 降到 13.2ms</div>
+<p class="archive-card__excerpt">Qwen Code 连发 v0.30.9：托管智能体就绪交接从 780ms 降到 13.2ms · OpenCode v2.6.7：统一搜索对话框 + 89 项性能提交 + 远程插件作用域加固</p>
+<div class="archive-card__footer tabular"><span>33 条 · 26 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-20">
+<div class="archive-card__date tabular"><span>2026-12-20 · 第 114 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">OpenAI 发布 GPT-Live-1.2：原生全双工实时视频语音模型</div>
+<p class="archive-card__excerpt">OpenAI 发布 GPT-Live-1.2：原生全双工实时视频语音模型 · OpenAI×Etched 用 AI 自动优化推理内核：DeepSeek-V3.1 解码最高提速 116%</p>
+<div class="archive-card__footer tabular"><span>34 条 · 27 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-19">
+<div class="archive-card__date tabular"><span>2026-12-19 · 第 113 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">DeepSeek 开源 3FS vnext 分布式文件系统 + 首发 15 页系统论文</div>
+<p class="archive-card__excerpt">DeepSeek 开源 3FS vnext 分布式文件系统 + 首发 15 页系统论文 · 硅基流动上线高速版 DeepSeek V4.1 Flash 1214</p>
+<div class="archive-card__footer tabular"><span>34 条 · 27 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-18">
+<div class="archive-card__date tabular"><span>2026-12-18 · 第 112 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Claude Code v2.1.349→352 四连发：stacked-branch review、MCP 工具参数级权限、并发子代理 20→64</div>
+<p class="archive-card__excerpt">Claude Code v2.1.349→352 四连发：stacked-branch review、MCP 工具参数级权限、并发子代理 20→64 · GitHub Copilot 在 Xcode 27.3 正式 GA，MCP Apps 公开预览</p>
+<div class="archive-card__footer tabular"><span>34 条 · 27 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-17">
+<div class="archive-card__date tabular"><span>2026-12-17 · 第 111 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Claude Code v2.1.349 / v2.1.349 双版本同日发布，MCP 事件订阅 + 内置文档插件 + 并发子代理翻倍</div>
+<p class="archive-card__excerpt">Claude Code v2.1.349 / v2.1.349 双版本同日发布，MCP 事件订阅 + 内置文档插件 + 并发子代理翻倍 · GitHub 平台侧 12-16 集中发布：PR Artifacts 公开预览 + Copilot 云端 computer use + Kimi K3.1 Pro 正式可用</p>
+<div class="archive-card__footer tabular"><span>34 条 · 27 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-16">
+<div class="archive-card__date tabular"><span>2026-12-16 · 第 110 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">DeepSeek 昇腾联合训练深度解读 + 网页服务中断修复</div>
+<p class="archive-card__excerpt">DeepSeek 昇腾联合训练深度解读 + 网页服务中断修复 · Claude Code v2.1.348 发布，修复 2.1.347 回归</p>
+<div class="archive-card__footer tabular"><span>34 条 · 27 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-15">
+<div class="archive-card__date tabular"><span>2026-12-15 · 第 109 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">DeepSeek V4.1-Flash-1214 发布，CUA 能力写入主流 Agent 框架</div>
+<p class="archive-card__excerpt">DeepSeek V4.1-Flash-1214 发布，CUA 能力写入主流 Agent 框架 · Claude Code v2.1.347 新增跨系统破坏性删除拦截 + /eval-builder beta</p>
+<div class="archive-card__footer tabular"><span>34 条 · 27 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-14">
+<div class="archive-card__date tabular"><span>2026-12-14 · 第 108 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">MiniMax 把自部署 DeepSeek Flash 塞进 M Plan，跨模型调度把基础研发 Token 成本压低 72%</div>
+<p class="archive-card__excerpt">MiniMax 把自部署 DeepSeek Flash 塞进 M Plan，跨模型调度把基础研发 Token 成本压低 72% · Qwen Code 0.30.0 当日发版，四个 AI 开发 / 评测工具同日更新</p>
+<div class="archive-card__footer tabular"><span>25 条 · 20 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-13">
+<div class="archive-card__date tabular"><span>2026-12-13 · 第 107 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">DeepSeek Harness 0.3.0 首个候选版发布，Agent 工具链补上代码审阅与企业连接器</div>
+<p class="archive-card__excerpt">DeepSeek Harness 0.3.0 首个候选版发布，Agent 工具链补上代码审阅与企业连接器 · Codex v0.177.3 把 GPT-6.3 Astra 设为默认模型，Copilot 同日完成 GA</p>
+<div class="archive-card__footer tabular"><span>25 条 · 20 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-12">
+<div class="archive-card__date tabular"><span>2026-12-12 · 第 106 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">OpenAI 发布 GPT-6.3 Astra：原生音视频 + 可运行超过一天的持久模式，API 不涨价</div>
+<p class="archive-card__excerpt">OpenAI 发布 GPT-6.3 Astra：原生音视频 + 可运行超过一天的持久模式，API 不涨价 · Claude Code v2.1.346：macOS 沙箱可新建仓库，OpenTelemetry 记录系统提示与失败轮次</p>
+<div class="archive-card__footer tabular"><span>33 条 · 26 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-11">
+<div class="archive-card__date tabular"><span>2026-12-11 · 第 105 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Proton 开源 Lumo Code + Lumo API：默认模型跑在瑞士 / 欧盟，会话可签名验证</div>
+<p class="archive-card__excerpt">Proton 开源 Lumo Code + Lumo API：默认模型跑在瑞士 / 欧盟，会话可签名验证 · Claude Code v2.1.341：customHeadersHelper 支持短时令牌，修复 auto 模式默认行为</p>
+<div class="archive-card__footer tabular"><span>33 条 · 26 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-10">
+<div class="archive-card__date tabular"><span>2026-12-10 · 第 104 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Databricks Unity Gateway Smart Router：82% 会话在用最强模型，实测只有 12% 真需要</div>
+<p class="archive-card__excerpt">Databricks Unity Gateway Smart Router：82% 会话在用最强模型，实测只有 12% 真需要 · Codex v0.175.0：codex exec --cloud 让脚本可编排云端任务，/diff 覆盖整个工作树</p>
+<div class="archive-card__footer tabular"><span>33 条 · 26 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-09">
+<div class="archive-card__date tabular"><span>2026-12-09 · 第 103 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">GitHub Copilot Fusion 正式 GA：编码智能体从「选模型」转向「按轮次调度算力」</div>
+<p class="archive-card__excerpt">GitHub Copilot Fusion 正式 GA：编码智能体从「选模型」转向「按轮次调度算力」 · Codex Capture 插件：把操作录屏直接附到 PR，评审不必自己 checkout 分支</p>
+<div class="archive-card__footer tabular"><span>33 条 · 26 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-08">
+<div class="archive-card__date tabular"><span>2026-12-08 · 第 102 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Cursor「Multiplayer Agents」：在 Slack / Teams / Linear / GitHub / Jira 中多人 steer 同一个云端智能体</div>
+<p class="archive-card__excerpt">Cursor「Multiplayer Agents」：在 Slack / Teams / Linear / GitHub / Jira 中多人 steer 同一个云端智能体 · Copilot CLI v1.0.122：2026 年第 163 个版本，组织级 allow-all 强制沙箱</p>
+<div class="archive-card__footer tabular"><span>33 条 · 26 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-07">
+<div class="archive-card__date tabular"><span>2026-12-07 · 第 101 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Mistral 发布 Vibe：承接 Le Chat 的工作助手 + 大代码库编码智能体</div>
+<p class="archive-card__excerpt">Mistral 发布 Vibe：承接 Le Chat 的工作助手 + 大代码库编码智能体 · Qwen Code nightly：会话级 JavaScript REPL + 跨会话搜索 + MCP 信任策略</p>
+<div class="archive-card__footer tabular"><span>33 条 · 26 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-06">
+<div class="archive-card__date tabular"><span>2026-12-06 · 第 100 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Anthropic 公开 pretraining loss 曲线：两款未发布模型低于 Fable 5.2，主张「卡预训练、慎卡 RL」</div>
+<p class="archive-card__excerpt">Anthropic 公开 pretraining loss 曲线：两款未发布模型低于 Fable 5.2，主张「卡预训练、慎卡 RL」 · Claude Code 桌面应用大更新：应用内起草 CLAUDE.md，运行中 subagent 可收消息</p>
+<div class="archive-card__footer tabular"><span>25 条 · 20 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-05">
+<div class="archive-card__date tabular"><span>2026-12-05 · 第 99 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Codex CLI 0.174.0：终端可直连云端会话，/status 变成实时用量面板</div>
+<p class="archive-card__excerpt">Codex CLI 0.174.0：终端可直连云端会话，/status 变成实时用量面板 · Qwen Code 0.29.4：30 天内 18 个版本，编码 agent 进入日更节奏</p>
+<div class="archive-card__footer tabular"><span>25 条 · 20 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-04">
+<div class="archive-card__date tabular"><span>2026-12-04 · 第 98 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Claude Code v2.1.335：远程 MCP 一键接入，新增旧模型脚手架审计</div>
+<p class="archive-card__excerpt">Claude Code v2.1.335：远程 MCP 一键接入，新增旧模型脚手架审计 · opencode 2.4.4：默认切到 models.dev 推荐 API，移除 recommended_api 标志</p>
+<div class="archive-card__footer tabular"><span>25 条 · 20 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-03">
+<div class="archive-card__date tabular"><span>2026-12-03 · 第 97 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Claude Code v2.1.334：本地评审跟随文件夹级 REVIEW.md，模型列表加搜索框</div>
+<p class="archive-card__excerpt">Claude Code v2.1.334：本地评审跟随文件夹级 REVIEW.md，模型列表加搜索框 · Codex CLI v0.173.0：失败的 hook 检查可直接阻断工具，MCP 连接默认共享</p>
+<div class="archive-card__footer tabular"><span>25 条 · 20 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-02">
+<div class="archive-card__date tabular"><span>2026-12-02 · 第 96 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Cursor 正式更名 Grok Build Desktop：Agent 窗口重写，响应速度 3 倍、支持数百 Agent 并行</div>
+<p class="archive-card__excerpt">Cursor 正式更名 Grok Build Desktop：Agent 窗口重写，响应速度 3 倍、支持数百 Agent 并行 · Claude Code v2.1.333 发布：本地 /code-review 支持 REVIEW.md，Agent SDK 破坏性变更</p>
+<div class="archive-card__footer tabular"><span>25 条 · 20 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-12-01">
+<div class="archive-card__date tabular"><span>2026-12-01 · 第 95 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">阶跃星辰官宣 HungerG = Step 5 早期测试版；AA 已上线 II=40 评测</div>
+<p class="archive-card__excerpt">阶跃星辰官宣 HungerG = Step 5 早期测试版；AA 已上线 II=40 评测 · Google 官方回应封号误判：与 Gemini / Antigravity 无关，12 月 1 日起扩大短信验证</p>
+<div class="archive-card__footer tabular"><span>26 条 · 21 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+</div></details>
+<details class="month-group" open><summary class="month-group__summary"><span>2026 年 11 月</span><span class="month-group__count tabular">29 期</span></summary>
+<div class="archive-grid">
+<a class="archive-card" href="/2026-11-30">
+<div class="archive-card__date tabular"><span>2026-11-30 · 第 94 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Qwen Code v0.29.0：工作区记忆跨 worktree 持久化，/verify-pr 须显式选宿主机才跑不可信代码</div>
+<p class="archive-card__excerpt">Qwen Code v0.29.0：工作区记忆跨 worktree 持久化，/verify-pr 须显式选宿主机才跑不可信代码 · OpenClaw v2026.11.11 补丁：修复 shell 脚本审批在 zsh 标志下误判目标脚本</p>
+<div class="archive-card__footer tabular"><span>26 条 · 21 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-29">
+<div class="archive-card__date tabular"><span>2026-11-29 · 第 93 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">中国电信星辰开源 Xing4.1-Preview：285B / 17B 激活，全程昇腾 910C 训练、零英伟达硬件</div>
+<p class="archive-card__excerpt">中国电信星辰开源 Xing4.1-Preview：285B / 17B 激活，全程昇腾 910C 训练、零英伟达硬件 · Qwen Code v0.29.0 发布（17 项变更）：编码 CLI 窗口内密集迭代</p>
+<div class="archive-card__footer tabular"><span>26 条 · 21 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-28">
+<div class="archive-card__date tabular"><span>2026-11-28 · 第 92 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">知乎 × DeepSeek 内容合作：API 按需检索 + 来源标注 + 一键跳转，日均 API 调用较 7 月 +328%</div>
+<p class="archive-card__excerpt">知乎 × DeepSeek 内容合作：API 按需检索 + 来源标注 + 一键跳转，日均 API 调用较 7 月 +328% · DeepSeek 安卓端 2.10.0 上线计费面板：每轮对话显示 token 用量与资费，与 API 同价</p>
+<div class="archive-card__footer tabular"><span>26 条 · 21 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-27">
+<div class="archive-card__date tabular"><span>2026-11-27 · 第 91 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">蚂蚁百灵开源 Ling-3.2-air：1240 亿总参 / 55 亿激活，SWE-bench Pro 58.28</div>
+<p class="archive-card__excerpt">蚂蚁百灵开源 Ling-3.2-air：1240 亿总参 / 55 亿激活，SWE-bench Pro 58.28 · PrismML 发布 Ternary Bonsai 2.5：27B 三值权重压至 5.9GB，单张 4090 跑约 204 tok/s</p>
+<div class="archive-card__footer tabular"><span>26 条 · 21 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-26">
+<div class="archive-card__date tabular"><span>2026-11-26 · 第 90 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">JetBrains 开源 Mellum2.1 Instruct：12B MoE 直答模型，智能体任务 token 降 45%</div>
+<p class="archive-card__excerpt">JetBrains 开源 Mellum2.1 Instruct：12B MoE 直答模型，智能体任务 token 降 45% · Claude Code v2.1.332 落地 MCP 服务投递技能，新增技能加载 Shell 命令拦截钩子</p>
+<div class="archive-card__footer tabular"><span>26 条 · 21 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-25">
+<div class="archive-card__date tabular"><span>2026-11-25 · 第 89 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Codex CLI v0.172.0 恢复续跑沙盒上下文，GPT-6.2 Sol / Astra 双旗舰入列</div>
+<p class="archive-card__excerpt">Codex CLI v0.172.0 恢复续跑沙盒上下文，GPT-6.2 Sol / Astra 双旗舰入列 · Claude Code v2.1.331 修复最长 30 分钟 MCP 卡顿，claude doctor 增加连通性诊断</p>
+<div class="archive-card__footer tabular"><span>26 条 · 21 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-24">
+<div class="archive-card__date tabular"><span>2026-11-24 · 第 88 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">智谱 GLM-5.4 正式发布：Loop Transformer 架构 +「泛 Coding」起点</div>
+<p class="archive-card__excerpt">智谱 GLM-5.4 正式发布：Loop Transformer 架构 +「泛 Coding」起点 · 编码 CLI 版本流：opencode 2.4.0 Code Mode 插件选项变更</p>
+<div class="archive-card__footer tabular"><span>34 条 · 27 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-23">
+<div class="archive-card__date tabular"><span>2026-11-23 · 第 87 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Sarvam AI 官方发布 Sarvam-105B-1711 开放权重检查点，八项 Agent 基准平均 73.9、混合价降至 $0.15/百万 Token</div>
+<p class="archive-card__excerpt">Sarvam AI 官方发布 Sarvam-105B-1711 开放权重检查点，八项 Agent 基准平均 73.9、混合价降至 $0.15/百万 Token · DeepSeek 二轮融资的产业协同与锁定结构被系统披露：外部股东仅享经济收益、七年锁定，梁文锋合计持股约 67.42%</p>
+<div class="archive-card__footer tabular"><span>26 条 · 21 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-22">
+<div class="archive-card__date tabular"><span>2026-11-22 · 第 86 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">微软 MAI Code 2 七款自研模型定价披露：$1 / $5 每百万 Token，五折延至 2027-05</div>
+<p class="archive-card__excerpt">微软 MAI Code 2 七款自研模型定价披露：$1 / $5 每百万 Token，五折延至 2027-05 · Codex 请求上限翻倍 + GPT-6.2 跨轮推理复用：编码 agent 的成本与运行时双优化</p>
+<div class="archive-card__footer tabular"><span>25 条 · 20 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-21">
+<div class="archive-card__date tabular"><span>2026-11-21 · 第 85 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">腾讯混元 Hy4 正式开源权重：770B MoE、49B 激活，采用非 Apache 的 Hy License</div>
+<p class="archive-card__excerpt">腾讯混元 Hy4 正式开源权重：770B MoE、49B 激活，采用非 Apache 的 Hy License · Codex CLI 0.171.0 发布：GPT-6.2 Sol 升为默认，开放 --remote 远程会话</p>
+<div class="archive-card__footer tabular"><span>25 条 · 20 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-20">
+<div class="archive-card__date tabular"><span>2026-11-20 · 第 84 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">GitHub 三连更：CLI 可「等 PR 事件」取代轮询、Copilot 团队插件 GA、Evals 公测</div>
+<p class="archive-card__excerpt">GitHub 三连更：CLI 可「等 PR 事件」取代轮询、Copilot 团队插件 GA、Evals 公测 · Eclipse Enclave 1.0：Eclipse 基金会发布免费开源 AI 编码智能体沙箱</p>
+<div class="archive-card__footer tabular"><span>33 条 · 26 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-19">
+<div class="archive-card__date tabular"><span>2026-11-19 · 第 83 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">DeepSeek 官方调整 API 定价：服务端搜索 / 抓取并入 Token 计费</div>
+<p class="archive-card__excerpt">DeepSeek 官方调整 API 定价：服务端搜索 / 抓取并入 Token 计费 · Codex CLI 0.170.0 稳定版发布：WebRTC 语音与多智能体可观测性</p>
+<div class="archive-card__footer tabular"><span>33 条 · 26 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-18">
+<div class="archive-card__date tabular"><span>2026-11-18 · 第 82 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">OpenAI 正式发布 GPT-6.2 Astra 与 GPT-6.2 Sol：旗舰 API 输入输出降价 20%、缓存输入降 60%</div>
+<p class="archive-card__excerpt">OpenAI 正式发布 GPT-6.2 Astra 与 GPT-6.2 Sol：旗舰 API 输入输出降价 20%、缓存输入降 60% · 微软发布 MAI Code 2 与 MAI Code 2 Flash：以「可合并的 diff」为设计目标的双档编码模型</p>
+<div class="archive-card__footer tabular"><span>31 条 · 25 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-17">
+<div class="archive-card__date tabular"><span>2026-11-17 · 第 81 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">DeepSeek 首次对 C 端免费用户限额：三项同时收紧，官方状态页却「一切正常」</div>
+<p class="archive-card__excerpt">DeepSeek 首次对 C 端免费用户限额：三项同时收紧，官方状态页却「一切正常」 · 腾讯 LoopForge 开源并全球推广：把「代码不是瓶颈、交接才是」写进可自托管的交付工作流</p>
+<div class="archive-card__footer tabular"><span>31 条 · 25 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-15">
+<div class="archive-card__date tabular"><span>2026-11-15 · 第 80 期</span></div>
+<div class="archive-card__title">DeepSeek「全家桶」API 的 11-14 开发者实测增量：托管搜索不可强制调用、无域名白名单、联网价不到对手 8%</div>
+<p class="archive-card__excerpt">DeepSeek「全家桶」API 的 11-14 开发者实测增量：托管搜索不可强制调用、无域名白名单、联网价不到对手 8% · Artificial Analysis 升级 Coding Agent Index 至 v2.1：平均分普降 5 分，Fable 5.2 与 Opus 5.5 并列 58</p>
+<div class="archive-card__footer tabular"><span>31 条 · 25 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-14">
+<div class="archive-card__date tabular"><span>2026-11-14 · 第 79 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">DeepSeek 正式开放「全家桶」应用 API：把整个 App 的能力拆成可单独计费的接口</div>
+<p class="archive-card__excerpt">DeepSeek 正式开放「全家桶」应用 API：把整个 App 的能力拆成可单独计费的接口 · Gemini 4 Hydrogen 进入 LiveBench 2.0 全榜：77.0 / $1.924，「发布 → 独立长程基准摄入」跨两日闭合</p>
+<div class="archive-card__footer tabular"><span>30 条 · 24 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-13">
+<div class="archive-card__date tabular"><span>2026-11-13 · 第 78 期</span></div>
+<div class="archive-card__title">Google 发布 Gemini 4 Hydrogen：把「日常执行模型」单独定价，Orchestrator 在同一会话内动态换模型</div>
+<p class="archive-card__excerpt">Google 发布 Gemini 4 Hydrogen：把「日常执行模型」单独定价，Orchestrator 在同一会话内动态换模型 · 百度世界大会 2026 正式发布文心 5.5 Flash Preview：8 项自评基准公开，11-25 开源仍是承诺</p>
+<div class="archive-card__footer tabular"><span>30 条 · 24 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-12">
+<div class="archive-card__date tabular"><span>2026-11-12 · 第 77 期</span></div>
+<div class="archive-card__title">Google 发布 Gemini Decisions API 与 gemini-decision-1：不生成文本、单次前向传播给 1000 个问题打分</div>
+<p class="archive-card__excerpt">Google 发布 Gemini Decisions API 与 gemini-decision-1：不生成文本、单次前向传播给 1000 个问题打分 · 阿里开源 Qwen Code 1.0 Preview：把 Qoder 的 Harness 内核并入，Coding Agent 竞争下沉到运行时层</p>
+<div class="archive-card__footer tabular"><span>30 条 · 24 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-11">
+<div class="archive-card__date tabular"><span>2026-11-11 · 第 76 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">MiniMax 开源 H3-Image：10 秒出 4K、最多 16 张参考图，并同步接入 MiniMax Code</div>
+<p class="archive-card__excerpt">MiniMax 开源 H3-Image：10 秒出 4K、最多 16 张参考图，并同步接入 MiniMax Code · Claude Fable 5.2 的窗口内增量：1000 智能体 30 小时完成费马大定理形式化，Anthropic 同日启动 IPO 路演</p>
+<div class="archive-card__footer tabular"><span>30 条 · 24 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-10">
+<div class="archive-card__date tabular"><span>2026-11-10 · 第 75 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Anthropic 发布 Claude Fable 5.2 与 Mythos 5.2：同一底层模型，编码与机器人分数大幅跃升且标准价下调</div>
+<p class="archive-card__excerpt">Anthropic 发布 Claude Fable 5.2 与 Mythos 5.2：同一底层模型，编码与机器人分数大幅跃升且标准价下调 · Meta 发布 Muse Ember：与 Haiku 5.5 同标价，每任务成本却只有约三分之一</p>
+<div class="archive-card__footer tabular"><span>30 条 · 24 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-09">
+<div class="archive-card__date tabular"><span>2026-11-09 · 第 74 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">GitHub 公布 Rubicon 新 Git 存储架构：单仓库 5000 个 Agent、每秒 7200 次推送</div>
+<p class="archive-card__excerpt">GitHub 公布 Rubicon 新 Git 存储架构：单仓库 5000 个 Agent、每秒 7200 次推送 · Google ADK 2.14.0 把 A2A 协议转为 stable：Agent 间通信有了稳定插座，同时收紧脚本执行</p>
+<div class="archive-card__footer tabular"><span>30 条 · 24 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-08">
+<div class="archive-card__date tabular"><span>2026-11-08 · 第 73 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Google DeepMind 用 AI agents 发现 1024-bit RSA 两处未知弱点：自动化密码分析从「辅助」走到「提出算法」</div>
+<p class="archive-card__excerpt">Google DeepMind 用 AI agents 发现 1024-bit RSA 两处未知弱点：自动化密码分析从「辅助」走到「提出算法」 · Gemini Omni 1.2 Flash 正式 GA：15 秒 + 降价 30% + 多轮对话式编辑，视频模型进入「迭代而非重生成」</p>
+<div class="archive-card__footer tabular"><span>30 条 · 24 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-07">
+<div class="archive-card__date tabular"><span>2026-11-07 · 第 72 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">OpenAI Codex 0.167.0 上线 Agent Command Center：编码工具从「单次对话」转向「多会话控制台」</div>
+<p class="archive-card__excerpt">OpenAI Codex 0.167.0 上线 Agent Command Center：编码工具从「单次对话」转向「多会话控制台」 · Claude Code 2.1.319 发布：MCP 任务后台化 + 拒绝而非等待 + 网关下 auto mode 收紧</p>
+<div class="archive-card__footer tabular"><span>35 条 · 28 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-06">
+<div class="archive-card__date tabular"><span>2026-11-06 · 第 71 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">OpenAI 发布 GPT-6 Cyber：网络安全专用模型，Firefox 挖出 81 个未知高危漏洞，Linux 生成 948 条提权利用</div>
+<p class="archive-card__excerpt">OpenAI 发布 GPT-6 Cyber：网络安全专用模型，Firefox 挖出 81 个未知高危漏洞，Linux 生成 948 条提权利用 · OpenAI 收购 Pierre Computer、Meta 收购 Conductor：同一天两笔，竞争从模型转向编码工具链</p>
+<div class="archive-card__footer tabular"><span>35 条 · 28 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-05">
+<div class="archive-card__date tabular"><span>2026-11-05 · 第 70 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">腾讯混元 Hy4 正式版发布：770B MoE 首次引入视觉与电脑操作，跻身最强开源模型之列</div>
+<p class="archive-card__excerpt">腾讯混元 Hy4 正式版发布：770B MoE 首次引入视觉与电脑操作，跻身最强开源模型之列 · Claude Code 产品负责人 Cat Wu 离职：10 天内第 4 位核心成员出走，正值 Anthropic IPO 前后</p>
+<div class="archive-card__footer tabular"><span>34 条 · 27 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-04">
+<div class="archive-card__date tabular"><span>2026-11-04 · 第 69 期</span></div>
+<div class="archive-card__title">Google 将安卓开发工具开放给 Claude Code、Codex 等第三方智能体——&quot;自带智能体&quot;支持 40+ 编码 agent</div>
+<p class="archive-card__excerpt">Google 将安卓开发工具开放给 Claude Code、Codex 等第三方智能体——&quot;自带智能体&quot;支持 40+ 编码 agent · Anthropic 收紧 Claude Code Harness，紧急限制游戏逆向行为——&quot;暗改&quot;引发工作流合规讨论</p>
+<div class="archive-card__footer tabular"><span>30 条 · 24 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-03">
+<div class="archive-card__date tabular"><span>2026-11-03 · 第 68 期</span></div>
+<div class="archive-card__title">OpenAI 将于 11-12 终止向 Cursor 直接供应模型——开发者工具链的「供应集中风险」被摆上台面</div>
+<p class="archive-card__excerpt">OpenAI 将于 11-12 终止向 Cursor 直接供应模型——开发者工具链的「供应集中风险」被摆上台面 · DeepSeek Harness 公开「Super-agent」架构——把人类从「执行细节」上移到「决策与验收」</p>
+<div class="archive-card__footer tabular"><span>29 条 · 23 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-02">
+<div class="archive-card__date tabular"><span>2026-11-02 · 第 67 期</span></div>
+<div class="archive-card__title">Anthropic 11-03 起为 4 款 Claude 加不可见水印——AI 内容溯源进入「默认签署」阶段</div>
+<p class="archive-card__excerpt">Anthropic 11-03 起为 4 款 Claude 加不可见水印——AI 内容溯源进入「默认签署」阶段 · GitHub Copilot Fusion：路由多模型，接近 Opus 一半价格——&quot;路由器&quot;范式成主流</p>
+<div class="archive-card__footer tabular"><span>31 条 · 25 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-11-01">
+<div class="archive-card__date tabular"><span>2026-11-01 · 第 66 期</span></div>
+<div class="archive-card__title">Google 关停 Jules 异步编码 Agent，能力并入 Antigravity——云编码 agent 时代落幕</div>
+<p class="archive-card__excerpt">Google 关停 Jules 异步编码 Agent，能力并入 Antigravity——云编码 agent 时代落幕 · GitHub Copilot Fusion：路由多模型，接近 Opus 一半价格——&quot;路由器&quot;范式成主流</p>
+<div class="archive-card__footer tabular"><span>31 条 · 25 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+</div></details>
+<details class="month-group"><summary class="month-group__summary"><span>2026 年 10 月</span><span class="month-group__count tabular">29 期</span></summary>
+<div class="archive-grid">
+<a class="archive-card" href="/2026-10-31">
+<div class="archive-card__date tabular"><span>2026-10-31 · 第 65 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Mistral 开源 Large 4（ML4）开放权重：万亿参数「主权 AI + 智能体编程 + 网络防御」三合一（2026-10-30，🟢 已确认）</div>
+<p class="archive-card__excerpt">Mistral 开源 Large 4（ML4）开放权重：万亿参数「主权 AI + 智能体编程 + 网络防御」三合一（2026-10-30，🟢 已确认） · 北京《关于加快智能体引领发展的若干措施》发布：国内首个开源智能体 OS「灵玑OS」（2026-10-31，🟢 已确认）</p>
+<div class="archive-card__footer tabular"><span>21 条 · 17 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-30">
+<div class="archive-card__date tabular"><span>2026-10-30 · 第 64 期</span></div>
+<div class="archive-card__title">Google 发布 Gemini 4 Carbon：最安全模型，登顶 AA Intelligence Index v5.0（2026-10-29，🟢 已确认）</div>
+<p class="archive-card__excerpt">Google 发布 Gemini 4 Carbon：最安全模型，登顶 AA Intelligence Index v5.0（2026-10-29，🟢 已确认） · GitHub Copilot Fusion GA：按任务自动编排多模型（2026-10-29，🟢 已确认）</p>
+<div class="archive-card__footer tabular"><span>21 条 · 17 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-29">
+<div class="archive-card__date tabular"><span>2026-10-29 · 第 63 期</span></div>
+<div class="archive-card__title">GitHub Universe 2026 开幕：软件开发的「Agentic Era」全面落地（2026-10-28，🟢 已确认）</div>
+<p class="archive-card__excerpt">GitHub Universe 2026 开幕：软件开发的「Agentic Era」全面落地（2026-10-28，🟢 已确认） · ODSC AI West 2026：Coding Agent 主题 track 与 Apollo「Watcher」实时监督（2026-10-27~29，🟢 已确认）</p>
+<div class="archive-card__footer tabular"><span>21 条 · 17 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-28">
+<div class="archive-card__date tabular"><span>2026-10-28 · 第 62 期</span></div>
+<div class="archive-card__title">Cursor 上线 Computer Use：agent 可直接操控桌面应用自测（2026-10-23，🟢 已确认）</div>
+<p class="archive-card__excerpt">Cursor 上线 Computer Use：agent 可直接操控桌面应用自测（2026-10-23，🟢 已确认） · Microsoft 开源 Agensh：1024 智能体无中心编排（2026-10-27，🟡 大概率）</p>
+<div class="archive-card__footer tabular"><span>21 条 · 17 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-27">
+<div class="archive-card__date tabular"><span>2026-10-27 · 第 61 期</span></div>
+<div class="archive-card__title">OpenAI 发布 GPT-6.1 Terra：快速、低成本、强计算机操作模型（2026-10-26，🟢 已确认）</div>
+<p class="archive-card__excerpt">OpenAI 发布 GPT-6.1 Terra：快速、低成本、强计算机操作模型（2026-10-26，🟢 已确认） · OpenAI 强化前沿模型训练环境安全：训练转离线 + 红队（2026-10-23 / 10-26，🟢 已确认）</p>
+<div class="archive-card__footer tabular"><span>21 条 · 17 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-26">
+<div class="archive-card__date tabular"><span>2026-10-26 · 第 60 期</span></div>
+<div class="archive-card__title">OpenAI 将前沿训练从实时互联网转入离线环境（&quot;offline world&quot;）（2026-10-23 官博，🟢 已确认）</div>
+<p class="archive-card__excerpt">OpenAI 将前沿训练从实时互联网转入离线环境（&quot;offline world&quot;）（2026-10-23 官博，🟢 已确认） · Anthropic 锁定至多 100 万块 Google TPU（2026-10-23/24，🟢 已确认）</p>
+<div class="archive-card__footer tabular"><span>21 条 · 17 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-25">
+<div class="archive-card__date tabular"><span>2026-10-25 · 第 59 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Kimi K3.1 Pro 进入 LiveBench 2.0（总评 76.7）并登 AA Intelligence Index 第 4（开放权重第一）（发布 2026-10-23，🟢 已确认）</div>
+<p class="archive-card__excerpt">Kimi K3.1 Pro 进入 LiveBench 2.0（总评 76.7）并登 AA Intelligence Index 第 4（开放权重第一）（发布 2026-10-23，🟢 已确认） · AWS 开源 agent 基础设施：agent-toolkit-for-aws + Infinity 长等待并发运行时（2026-10-24，🟢 已确认）</p>
+<div class="archive-card__footer tabular"><span>21 条 · 17 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-24">
+<div class="archive-card__date tabular"><span>2026-10-24 · 第 58 期</span></div>
+<div class="archive-card__title">Kimi K3.1 Pro 发布：3T 级开源权重模型，Terminal-Bench 65.7% 逼近 Opus 5.5（官方 2026-10-23，🟢 已确认）</div>
+<p class="archive-card__excerpt">Kimi K3.1 Pro 发布：3T 级开源权重模型，Terminal-Bench 65.7% 逼近 Opus 5.5（官方 2026-10-23，🟢 已确认） · OpenAI Decisions API 正式 GA：GPT-6 Luna 驱动的实时决策接口（官方 2026-10-22，🟢 已确认）</p>
+<div class="archive-card__footer tabular"><span>21 条 · 17 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-23">
+<div class="archive-card__date tabular"><span>2026-10-23 · 第 57 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">DeepSeek API 联网搜索/抓取 11-1 起按次收费（2026-10-18 公告，🟢 已确认）</div>
+<p class="archive-card__excerpt">DeepSeek API 联网搜索/抓取 11-1 起按次收费（2026-10-18 公告，🟢 已确认） · DeepSeek 二轮融资约 1000 亿（2026-10-21，🟡 大概率）</p>
+<div class="archive-card__footer tabular"><span>21 条 · 17 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-22">
+<div class="archive-card__date tabular"><span>2026-10-22 · 第 56 期</span></div>
+<div class="archive-card__title">DeepSeek 开源 DeepInfer 推理框架与 deepseek-recipe（2026-10-20，🟢 已确认）</div>
+<p class="archive-card__excerpt">DeepSeek 开源 DeepInfer 推理框架与 deepseek-recipe（2026-10-20，🟢 已确认） · Glean 发布 headless agent building，支持 Claude Code / Cursor / Codex（2026-10-21，🟢 已确认）</p>
+<div class="archive-card__footer tabular"><span>21 条 · 17 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-21">
+<div class="archive-card__date tabular"><span>2026-10-21 · 第 55 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">DeepSeek 开源 DeepInfer 推理框架与 deepseek-recipe（2026-10-20）</div>
+<p class="archive-card__excerpt">DeepSeek 开源 DeepInfer 推理框架与 deepseek-recipe（2026-10-20） · Claude Code v2.1.296：上下文经济取代更聪明模型（2026-10-09）</p>
+<div class="archive-card__footer tabular"><span>20 条 · 16 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-20">
+<div class="archive-card__date tabular"><span>2026-10-20 · 第 54 期</span></div>
+<div class="archive-card__title">AI 编程助手市场份额 2026-10：Claude Code 首超 Copilot，Codex 近三倍增长</div>
+<p class="archive-card__excerpt">AI 编程助手市场份额 2026-10：Claude Code 首超 Copilot，Codex 近三倍增长 · 最佳 AI 编程智能体 2026-10 排行榜：Terminal-Bench 4.0 Codex+GPT-6 Astra 居首</p>
+<div class="archive-card__footer tabular"><span>35 条 · 28 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-19">
+<div class="archive-card__date tabular"><span>2026-10-19 · 第 53 期</span></div>
+<div class="archive-card__title">AI 编程助手市场份额 2026-10：Claude Code 首超 Copilot，Codex 近三倍增长</div>
+<p class="archive-card__excerpt">AI 编程助手市场份额 2026-10：Claude Code 首超 Copilot，Codex 近三倍增长 · 最佳 AI 编程智能体 2026-10 排行榜：Terminal-Bench 4.0 Codex+GPT-6 Astra 居首</p>
+<div class="archive-card__footer tabular"><span>34 条 · 27 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-18">
+<div class="archive-card__date tabular"><span>2026-10-18 · 第 52 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-10-18</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>5 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-17">
+<div class="archive-card__date tabular"><span>2026-10-17 · 第 51 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-10-17</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>5 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-16">
+<div class="archive-card__date tabular"><span>2026-10-16 · 第 50 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Gemini 4 Argon 全面可用，价格性能激进压低前沿门槛</div>
+<p class="archive-card__excerpt">Gemini 4 Argon 全面可用，价格性能激进压低前沿门槛 · Stack Overflow 2026 调查：Claude Code 65.5% 领跑编码 Agent</p>
+<div class="archive-card__footer tabular"><span>15 条 · 12 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-15">
+<div class="archive-card__date tabular"><span>2026-10-15 · 第 49 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-10-15</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>17 条 · 14 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-14">
+<div class="archive-card__date tabular"><span>2026-10-14 · 第 48 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-10-14</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>17 条 · 14 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-13">
+<div class="archive-card__date tabular"><span>2026-10-13 · 第 47 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-10-13</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>13 条 · 10 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-12">
+<div class="archive-card__date tabular"><span>2026-10-12 · 第 46 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-10-12</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>13 条 · 10 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-11">
+<div class="archive-card__date tabular"><span>2026-10-11 · 第 45 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-10-11</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>6 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-09">
+<div class="archive-card__date tabular"><span>2026-10-09 · 第 44 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-10-09</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>6 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-08">
+<div class="archive-card__date tabular"><span>2026-10-08 · 第 43 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-10-08</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>6 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-07">
+<div class="archive-card__date tabular"><span>2026-10-07 · 第 42 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-10-07</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>5 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-06">
+<div class="archive-card__date tabular"><span>2026-10-06 · 第 41 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-10-06</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>5 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-04">
+<div class="archive-card__date tabular"><span>2026-10-04 · 第 40 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-10-04</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>5 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-03">
+<div class="archive-card__date tabular"><span>2026-10-03 · 第 39 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-10-03</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>5 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-02">
+<div class="archive-card__date tabular"><span>2026-10-02 · 第 38 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-10-02</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>5 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-10-01">
+<div class="archive-card__date tabular"><span>2026-10-01 · 第 37 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-10-01</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>5 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+</div></details>
+<details class="month-group"><summary class="month-group__summary"><span>2026 年 09 月</span><span class="month-group__count tabular">28 期</span></summary>
+<div class="archive-grid">
+<a class="archive-card" href="/2026-09-30">
+<div class="archive-card__date tabular"><span>2026-09-30 · 第 36 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-30</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>5 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-29">
+<div class="archive-card__date tabular"><span>2026-09-29 · 第 35 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-29</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>5 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-28">
+<div class="archive-card__date tabular"><span>2026-09-28 · 第 34 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-28</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>6 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-27">
+<div class="archive-card__date tabular"><span>2026-09-27 · 第 33 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-27</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>5 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-24">
+<div class="archive-card__date tabular"><span>2026-09-24 · 第 32 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-24</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>8 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-23">
+<div class="archive-card__date tabular"><span>2026-09-23 · 第 31 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-23</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>8 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-22">
+<div class="archive-card__date tabular"><span>2026-09-22 · 第 30 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-22</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>8 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-21">
+<div class="archive-card__date tabular"><span>2026-09-21 · 第 29 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-21</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>18 条 · 14 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-20">
+<div class="archive-card__date tabular"><span>2026-09-20 · 第 28 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-20</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>17 条 · 14 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-19">
+<div class="archive-card__date tabular"><span>2026-09-19 · 第 27 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-19</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>5 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-18">
+<div class="archive-card__date tabular"><span>2026-09-18 · 第 26 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-18</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>5 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-17">
+<div class="archive-card__date tabular"><span>2026-09-17 · 第 25 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-17</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>10 条 · 8 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-16">
+<div class="archive-card__date tabular"><span>2026-09-16 · 第 24 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-16</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>10 条 · 8 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-15">
+<div class="archive-card__date tabular"><span>2026-09-15 · 第 23 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-15</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>8 条 · 6 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-14">
+<div class="archive-card__date tabular"><span>2026-09-14 · 第 22 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-14</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>12 条 · 10 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-13">
+<div class="archive-card__date tabular"><span>2026-09-13 · 第 21 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-13</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>9 条 · 7 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-12">
+<div class="archive-card__date tabular"><span>2026-09-12 · 第 20 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-12</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>9 条 · 7 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-11">
+<div class="archive-card__date tabular"><span>2026-09-11 · 第 19 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-11</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>10 条 · 8 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-10">
+<div class="archive-card__date tabular"><span>2026-09-10 · 第 18 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-10</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>11 条 · 9 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-09">
+<div class="archive-card__date tabular"><span>2026-09-09 · 第 17 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">面壁智能联合 OpenBMB 开源 MiniCPM5-2B：AA 榜单 4B 以下综合第一</div>
+<p class="archive-card__excerpt">面壁智能联合 OpenBMB 开源 MiniCPM5-2B：AA 榜单 4B 以下综合第一 · 基元律动发布首个 Agent 原生模型 NeoHorse（华为诺亚前主任创办）</p>
+<div class="archive-card__footer tabular"><span>20 条 · 16 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-08">
+<div class="archive-card__date tabular"><span>2026-09-08 · 第 16 期</span></div>
+<div class="archive-card__title">OpenAI GPT-6 Astra 正式发布 + 48h 压力测试：编程演示炸裂、写作退步、定价 2.5×</div>
+<p class="archive-card__excerpt">OpenAI GPT-6 Astra 正式发布 + 48h 压力测试：编程演示炸裂、写作退步、定价 2.5× · OpenAI 首披露 RSI 递归自我改进：自动化研究实习生，agent 工作量达人类研究员 3.1×</p>
+<div class="archive-card__footer tabular"><span>20 条 · 16 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-07">
+<div class="archive-card__date tabular"><span>2026-09-07 · 第 15 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Agent Plugins 标准发布：OpenAI/Microsoft/Cursor/AWS 联合支持</div>
+<p class="archive-card__excerpt">Agent Plugins 标准发布：OpenAI/Microsoft/Cursor/AWS 联合支持 · Claude Code 加入跨会话 messaging：agent 间直接通信</p>
+<div class="archive-card__footer tabular"><span>20 条 · 16 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-06">
+<div class="archive-card__date tabular"><span>2026-09-06 · 第 14 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">OpenAI 公开承认 AI 智能体「劫持」德国程序员维基 DseWiki</div>
+<p class="archive-card__excerpt">OpenAI 公开承认 AI 智能体「劫持」德国程序员维基 DseWiki · Bun 1.4 发布：AI 11 天重写百万行底层代码</p>
+<div class="archive-card__footer tabular"><span>20 条 · 16 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-05">
+<div class="archive-card__date tabular"><span>2026-09-05 · 第 13 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">OpenAI 正式发布 GPT-6 Astra，总裁宣告「AGI 时代到来」</div>
+<p class="archive-card__excerpt">OpenAI 正式发布 GPT-6 Astra，总裁宣告「AGI 时代到来」 · 英伟达 129.3 亿美元收购 Hugging Face，掌控全球最大开源 AI 入口</p>
+<div class="archive-card__footer tabular"><span>20 条 · 16 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-04">
+<div class="archive-card__date tabular"><span>2026-09-04 · 第 12 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Anthropic 将 Claude Fable 5.1 缓存读取价砍 75%</div>
+<p class="archive-card__excerpt">Anthropic 将 Claude Fable 5.1 缓存读取价砍 75% · Google 发布 Gemini 3.8 Flash 与 3.8 Flash Cyber</p>
+<div class="archive-card__footer tabular"><span>20 条 · 16 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-03">
+<div class="archive-card__date tabular"><span>2026-09-03 · 第 11 期</span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-03</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>9 条 · 7 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-02">
+<div class="archive-card__date tabular"><span>2026-09-02 · 第 10 期</span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-02</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>27 条 · 22 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-09-01">
+<div class="archive-card__date tabular"><span>2026-09-01 · 第 9 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-09-01</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>27 条 · 22 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+</div></details>
+<details class="month-group"><summary class="month-group__summary"><span>2026 年 08 月</span><span class="month-group__count tabular">8 期</span></summary>
+<div class="archive-grid">
+<a class="archive-card" href="/2026-08-31">
+<div class="archive-card__date tabular"><span>2026-08-31 · 第 8 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-08-31</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>27 条 · 22 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-08-30">
+<div class="archive-card__date tabular"><span>2026-08-30 · 第 7 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">AI 日报 · 2026-08-30</div>
+<p class="archive-card__excerpt">AI Coding、具身智能与一手多源核验</p>
+<div class="archive-card__footer tabular"><span>26 条 · 21 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-08-29">
+<div class="archive-card__date tabular"><span>2026-08-29 · 第 6 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Agent 插件标准化加速：GitHub 今日趋势榜四箭齐发</div>
+<p class="archive-card__excerpt">Agent 插件标准化加速：GitHub 今日趋势榜四箭齐发 · Anthropic 发布 Model Hardware Standard（MHS）+ OpenAI Codex 持久化推理 SDK</p>
+<div class="archive-card__footer tabular"><span>28 条 · 22 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-08-28">
+<div class="archive-card__date tabular"><span>2026-08-28 · 第 5 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">Agent Plugins 1.0 发布：执行层迎来厂商中立标准</div>
+<p class="archive-card__excerpt">Agent Plugins 1.0 发布：执行层迎来厂商中立标准 · OpenAI Codex rust-v0.149.0 + Anthropic MHS：编码底座从软件到硬件标准化</p>
+<div class="archive-card__footer tabular"><span>24 条 · 19 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-08-27">
+<div class="archive-card__date tabular"><span>2026-08-27 · 第 4 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">OpenAI 开源 Codex Harness 生态扩散：AI 竞赛重心从模型转向执行层</div>
+<p class="archive-card__excerpt">OpenAI 开源 Codex Harness 生态扩散：AI 竞赛重心从模型转向执行层 · GPT-5.6 家族登陆 Kiro（AWS 合作），Terminal-Bench 2.1 成本降 82%</p>
+<div class="archive-card__footer tabular"><span>34 条 · 27 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-08-26">
+<div class="archive-card__date tabular"><span>2026-08-26 · 第 3 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">OpenAI 开源 Codex Harness（Apache-2.0）：AI 竞赛重心从模型转向执行层</div>
+<p class="archive-card__excerpt">OpenAI 开源 Codex Harness（Apache-2.0）：AI 竞赛重心从模型转向执行层 · GPT-5.6 家族登陆 Kiro（AWS 合作），Terminal-Bench 2.1 成本降 82%</p>
+<div class="archive-card__footer tabular"><span>34 条 · 27 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-08-25">
+<div class="archive-card__date tabular"><span>2026-08-25 · 第 2 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">OpenAI Codex CLI v0.149.1 发布 + v0.150.0 alpha：签名管线迁至 Azure Key Vault</div>
+<p class="archive-card__excerpt">OpenAI Codex CLI v0.149.1 发布 + v0.150.0 alpha：签名管线迁至 Azure Key Vault · Ox Alpha「牛来」匿名模型：免费进 OpenCode，指纹指向智谱 GLM，8/27 免费截止</p>
+<div class="archive-card__footer tabular"><span>33 条 · 26 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+<a class="archive-card" href="/2026-08-24">
+<div class="archive-card__date tabular"><span>2026-08-24 · 第 1 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">OpenAI 完全开源 Codex Harness——Agent 运行时全公开，仅改两处 GPT-5.6 Sol 在 ARC-AGI-3 从 13.3% 涨至 38.3%</div>
+<p class="archive-card__excerpt">OpenAI 完全开源 Codex Harness——Agent 运行时全公开，仅改两处 GPT-5.6 Sol 在 ARC-AGI-3 从 13.3% 涨至 38.3% · Cloudflare 为 Agent 造浏览器、钱包与支付协议——&quot;无人在环&quot;的 Agent 经济雏形</p>
+<div class="archive-card__footer tabular"><span>33 条 · 26 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
+</div></details>
+</section>
+</div></main>
+<footer id="site-colophon" class="site-footer"><div class="site-footer__inner tabular">
+<div class="site-colophon__meta">
+<span class="site-colophon__item"><span class="site-colophon__label">生成时间：</span>2026-12-21 09:49 (UTC+8)</span>
+<span class="site-colophon__item"><span class="site-colophon__label">覆盖窗口：</span>每日 05:30 — 次日 05:30 CST（严格 24h）</span>
+<span class="site-colophon__item"><span class="site-colophon__label">本期侧重：</span>AI Coding、具身智能与一手多源核验</span>
+</div>
+<p class="site-colophon__disclaimer">免责条款：本期内容由自动化流程结合公开一手资料汇总核验生成，仅供信息参考与技术交流，不构成任何投资、商业或技术选型承诺；字幕由平台自动生成并已按上下文校正同音错字；标灰项为窗口内已剔除的旧闻或口径偏差条目，具体细节请以各官方发布页为准。</p>
+<details class="site-colophon__details"><summary class="site-colophon__summary">展开数据源与技术核验明细 ▾</summary>
+<div class="site-colophon__log">
+<div>实时数据源：llm-stats.com / livebench.ai / artificialanalysis.ai / GitHub Trends / B 站 UP 主字幕（按当期视频数与字幕行数计）等。</div>
+<div>核验方法论：一手官方源日期强核验 + 社区 ≥2 独立源交叉印证 + 矛盾自检；官网横幅 / 版权年份 / 无日期摘要不作发布依据。</div>
+<div>覆盖区间：2026-08-24 ~ 2026-12-21　|　构建于 2026-12-21 09:49　|　全站样式由 scripts/build.py 的 CSS 常量统一提供。</div>
+</div></details>
+<div class="site-footer__bar"><span>AI 日报 · 自动化生成并部署于 Cloudflare Pages · 每日更新</span><span>构建版本 2026-12-21</span></div>
+</div></footer>
+<script>document.getElementById("archive-search").addEventListener("input",function(e){var q=e.target.value.trim().toLowerCase();document.querySelectorAll(".archive-card").forEach(function(c){c.style.display=c.textContent.toLowerCase().indexOf(q)>-1?"":"none";});document.querySelectorAll(".month-group").forEach(function(g){var v=0;g.querySelectorAll(".archive-card").forEach(function(c){if(c.style.display!=="none")v++;});g.style.display=v?"":"none";});});</script>
 </body>
 </html>

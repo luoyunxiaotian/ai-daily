@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-AI 日报站点构建脚本
+AI 日报站点构建脚本（v2 设计系统）
 --------------------------------------------------
 从上级工作区目录读取 AI日报_YYYY-MM-DD.md / .html，
-拷贝进 public/ 与 md/，并重建深色卡片风格索引首页 public/index.html。
+拷贝进 public/ 与 md/，并重建 v2 设计语言的索引首页 public/index.html。
+
+样式真源：本文件的 CSS 常量为全站唯一样式来源。所有单期 .html 在拷贝进
+public/ 时，其 <style>...</style> 会被统一替换为该 CSS（单期不写内联覆盖）。
 
 用法：
     python scripts/build.py              # 从默认源目录（仓库上一级）构建
@@ -112,122 +115,298 @@ def collect(src):
     return out
 
 
-# ---------------------------------------------------------------- 首页渲染
+def inject_canonical_css(html_text):
+    """把单期日报的 <style> 统一替换为 CSS 真源（不做其他结构改动）。"""
+    if "<style>" in html_text and "</style>" in html_text:
+        return re.sub(r"<style>.*?</style>", "<style>" + CSS + "</style>",
+                      html_text, count=1, flags=re.S)
+    # 无 style 块：在 </head> 前插入
+    return html_text.replace("</head>", "<style>" + CSS + "</style>\n</head>", 1)
 
-CSS = """
-:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--border:#2a3340;
-  --txt:#e6edf3;--muted:#9da7b3;--accent:#58a6ff;--green:#3fb950;
-  --yellow:#e3b341;--red:#f85149;--purple:#bc8cff;--cyan:#39c5cf;
-  --r-sm:8px;--r-md:12px;--r-lg:16px;
-  --s-1:8px;--s-2:16px;--s-3:24px;--s-4:36px;--s-5:48px;
-  --shadow-1:0 1px 2px rgba(0,0,0,.25);
-  --shadow-2:0 6px 20px rgba(0,0,0,.35);
-  --shadow-glow:0 6px 24px rgba(88,166,255,.18);
+
+# ---------------------------------------------------------------- v2 设计系统（唯一样式真源）
+
+CSS = r"""
+/* === 设计令牌：四级表面 + 极细描边 + 五级文字 + 双信号色 === */
+:root{
+  --bg-canvas:#090b10; --bg-surface:#11151e; --bg-elevated:#171c28; --bg-hover:#1d2332;
+  --border-subtle:rgba(255,255,255,.06); --border-default:rgba(255,255,255,.10);
+  --border-strong:rgba(255,255,255,.18);
+  --text-primary:#eef2f6; --text-body:#c9d1dc; --text-secondary:#8b95a5;
+  --text-muted:#5c6676; --text-footnote:#4a5363;
+  --accent:#60a5fa; --cyan:#22d3ee;
+  --ok:#3fb950; --warn:#d29922; --danger:#f85149;
+  --r-sm:8px; --r-md:12px; --r-lg:16px;
+  --s-1:8px; --s-2:16px; --s-3:24px; --s-4:36px; --s-5:48px; --s-section:64px;
   --font-display:"Space Grotesk","Segoe UI","Microsoft YaHei",sans-serif;
-  --font-body:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
-  --ease:cubic-bezier(.2,0,0,1)}
+  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+  --ease:cubic-bezier(.2,0,0,1);
+  --shadow-1:0 1px 2px rgba(0,0,0,.4);
+  --shadow-2:0 10px 30px rgba(0,0,0,.45);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);line-height:1.7;padding:var(--s-5) var(--s-3) var(--s-4);
-  font-family:var(--font-body);max-width:1180px;margin:0 auto;font-size:15px}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-header{border-bottom:1px solid var(--border);padding-bottom:var(--s-3);margin-bottom:var(--s-4)}
-h1{font-family:var(--font-display);font-size:clamp(28px,3.4vw,36px);letter-spacing:.5px}
-.tagline{color:var(--muted);font-size:14.5px;margin-top:var(--s-1);max-width:760px}
-.stats{display:flex;gap:var(--s-1);flex-wrap:wrap;margin-top:var(--s-3)}
-.stat{background:var(--panel);border:1px solid var(--border);border-radius:var(--r-md);
-  padding:12px 18px;min-width:108px;box-shadow:var(--shadow-1);flex:1 1 auto}
-.stat .n{font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--accent);line-height:1.2}
-.stat .l{font-size:12px;color:var(--muted);margin-top:2px}
-h2{font-family:var(--font-display);font-size:clamp(19px,2.4vw,23px);margin:var(--s-4) 0 var(--s-2);
-  color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:var(--s-1);letter-spacing:.3px}
-.hero{background:linear-gradient(135deg,rgba(88,166,255,.14),rgba(57,197,207,.05));
-  border:1px solid rgba(88,166,255,.45);border-radius:var(--r-lg);padding:var(--s-3) var(--s-3);
-  box-shadow:var(--shadow-glow)}
-.hero .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.hero .date{font-family:var(--font-display);font-size:clamp(22px,2.6vw,28px);font-weight:700}
-.hero .wd{color:var(--muted);font-size:14px}
-.badge-new{display:inline-block;align-self:center;font-size:11px;font-weight:700;letter-spacing:.5px;
-  color:#06121f;background:linear-gradient(135deg,#39c5cf,#58a6ff);padding:3px 10px;border-radius:20px;
-  box-shadow:0 2px 10px rgba(57,197,207,.4);animation:pulse 2.4s var(--ease) infinite}
-@keyframes pulse{0%,100%{box-shadow:0 2px 10px rgba(57,197,207,.4)}50%{box-shadow:0 2px 18px rgba(57,197,207,.7)}}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:var(--s-2)}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--r-md);
-  padding:var(--s-2) var(--s-2);transition:border-color .16s var(--ease),transform .16s var(--ease),box-shadow .16s var(--ease);
-  box-shadow:var(--shadow-1)}
-.card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow-2)}
-.card .hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:var(--s-1)}
-.card .date{font-size:17px;font-weight:700}
-.card .wd{color:var(--muted);font-size:12.5px}
-ul.hl{list-style:none;margin:var(--s-1) 0 0}
-ul.hl li{font-size:13px;color:#c3ccd6;margin:7px 0;padding-left:16px;position:relative;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
-ul.hl li:before{content:"▍";position:absolute;left:0;color:var(--accent);font-size:11px}
-.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600;
-  border:1px solid transparent;white-space:nowrap}
-.t-has{background:rgba(57,197,207,.15);color:var(--cyan);border-color:var(--cyan)}
-.t-no{background:rgba(157,167,179,.12);color:var(--muted);border-color:var(--border)}
-.t-feat{background:rgba(188,140,255,.13);color:var(--purple);border-color:var(--purple)}
-.links{margin-top:var(--s-2);padding-top:var(--s-1);border-top:1px solid var(--border);
-  display:flex;gap:14px;font-size:12.5px;align-items:center}
-.links a{font-weight:600}
-.links .kb{margin-left:auto;color:var(--muted);font-size:11.5px}
-.hero-btn{display:inline-flex;align-items:center;gap:8px;margin-top:var(--s-2);padding:14px 32px;
-  font-size:17px;font-weight:700;color:#fff;text-decoration:none;border-radius:var(--r-md);
-  background:linear-gradient(135deg,#1f6feb,#58a6ff);box-shadow:0 6px 20px rgba(31,111,235,.35);
-  transition:transform .14s var(--ease),box-shadow .14s var(--ease),filter .14s var(--ease)}
-.hero-btn:hover{text-decoration:none;transform:translateY(-2px);filter:brightness(1.08);
-  box-shadow:0 10px 28px rgba(31,111,235,.5)}
-.hero-btn:active{transform:translateY(0)}
-.hero-btn .arr{font-size:19px;transition:transform .14s}
-.hero-btn:hover .arr{transform:translateX(4px)}
-.note{background:var(--panel);border-left:3px solid var(--accent);border-radius:0 var(--r-sm) var(--r-sm) 0;
-  padding:14px 18px;margin:var(--s-2) 0;font-size:13.5px;color:#c3ccd6;box-shadow:var(--shadow-1)}
-.note p{margin:6px 0}
-code{background:var(--panel2);padding:1px 6px;border-radius:var(--r-sm);font-size:12px;color:var(--yellow)}
-footer{color:var(--muted);font-size:12px;margin-top:var(--s-5);text-align:center;
-  border-top:1px solid var(--border);padding-top:var(--s-3)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-header,.hero,.grid .card,.note{animation:fadeUp .55s var(--ease) both}
-.grid .card:nth-child(2){animation-delay:.06s}.grid .card:nth-child(3){animation-delay:.12s}
-.grid .card:nth-child(4){animation-delay:.18s}.grid .card:nth-child(5){animation-delay:.24s}
-@media(prefers-reduced-motion:reduce){*{animation:none !important}.badge-new{animation:none}}
-@media(max-width:640px){body{padding:var(--s-3) var(--s-2) var(--s-4)}h1{font-size:24px}.grid{grid-template-columns:1fr}}
+html{scroll-behavior:smooth}
+body{background:var(--bg-canvas);color:var(--text-body);font-family:var(--font-body);
+  font-size:15.5px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none;transition:color .16s var(--ease)}
+a:hover{color:var(--cyan);text-decoration:underline}
+strong{color:var(--text-primary);font-weight:650}
+.tabular{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* === 导航壳层：56px 磨砂吸顶 === */
+.site-header{position:sticky;top:0;z-index:100;height:56px;
+  background:rgba(9,11,16,.78);backdrop-filter:blur(14px) saturate(1.4);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid var(--border-subtle)}
+.site-header__inner{max-width:1120px;height:100%;margin:0 auto;padding:0 var(--s-3);
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s-2)}
+.site-brand{display:inline-flex;align-items:center;gap:10px;color:var(--text-primary);
+  font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.3px}
+.site-brand:hover{text-decoration:none;color:var(--text-primary)}
+.site-brand__dot{width:8px;height:8px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 3px rgba(96,165,250,.14)}
+.site-header__actions{display:flex;gap:var(--s-1)}
+.header-btn{display:inline-flex;align-items:center;font-size:12.5px;color:var(--text-secondary);
+  padding:6px 12px;border:1px solid var(--border-subtle);border-radius:var(--r-sm);
+  transition:color .16s var(--ease),border-color .16s var(--ease),transform .16s var(--ease)}
+.header-btn:hover{color:var(--text-primary);border-color:var(--border-default);
+  text-decoration:none;transform:translateY(-2px)}
+
+/* === 双轨宽度：正文 820 / 宽表 1120 === */
+.page-view{padding:var(--s-5) var(--s-3) var(--s-section)}
+.reading-col{max-width:820px;margin:0 auto}
+.wide-bleed{max-width:1120px;margin:0 auto}
+.fade-up{animation:fadeUp .5s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* === 首屏聚焦区 === */
+.issue-hero{margin-bottom:var(--s-4)}
+.issue-hero__kicker{font-size:12.5px;color:var(--text-muted);letter-spacing:.4px}
+.issue-hero__title{font-family:var(--font-display);font-size:clamp(26px,3.4vw,36px);
+  line-height:1.28;color:var(--text-primary);margin:var(--s-2) 0;letter-spacing:.2px}
+.issue-hero__subtitle{font-size:15px;color:var(--text-secondary);max-width:720px}
+
+/* === TL;DR 高亮卡 === */
+.tldr-card{border:1px solid rgba(96,165,250,.28);border-radius:var(--r-lg);
+  background:linear-gradient(135deg,rgba(96,165,250,.09),rgba(34,211,238,.025));
+  padding:var(--s-3) var(--s-3);margin:var(--s-4) 0;box-shadow:var(--shadow-1)}
+.tldr-card__label{font-family:var(--font-display);font-size:12px;font-weight:700;
+  letter-spacing:1px;color:var(--accent);margin-bottom:var(--s-2)}
+.tldr-card__list{list-style:none;margin:0}
+.tldr-card__item{display:flex;gap:14px;align-items:baseline;margin:11px 0;
+  font-size:14px;line-height:1.65;color:var(--text-body)}
+.tldr-card__num{font-family:var(--font-display);font-weight:700;color:var(--cyan);
+  flex:0 0 26px;font-size:13px}
+
+/* === 紧凑横向胶囊目录条 === */
+.toc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  padding:12px 0;margin-bottom:var(--s-4);
+  border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)}
+.toc-bar__label{font-size:11.5px;color:var(--text-muted);margin-right:6px;letter-spacing:.5px}
+.toc-bar__link{font-size:12.5px;color:var(--text-secondary);padding:5px 11px;
+  border:1px solid var(--border-subtle);border-radius:999px;white-space:nowrap;
+  transition:color .16s var(--ease),border-color .16s var(--ease),transform .16s var(--ease)}
+.toc-bar__link:hover{color:var(--accent);border-color:var(--border-default);
+  text-decoration:none;transform:translateY(-2px)}
+
+/* === 章节标题 === */
+.section-block{margin:var(--s-section) 0}
+.section-block:first-of-type{margin-top:var(--s-4)}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;
+  gap:var(--s-2);padding-bottom:var(--s-2);margin-bottom:var(--s-3);
+  border-bottom:1px solid var(--border-subtle)}
+.section-heading__title{font-family:var(--font-display);font-size:clamp(19px,2.4vw,24px);
+  color:var(--text-primary);scroll-margin-top:80px;letter-spacing:.2px}
+.section-heading__meta{font-size:11.5px;color:var(--text-muted);white-space:nowrap}
+
+/* === 正文排版元素 === */
+p{font-size:15px;margin:var(--s-2) 0}
+h3{font-family:var(--font-display);font-size:16px;color:var(--text-primary);
+  margin:var(--s-4) 0 var(--s-2)}
+h4{font-size:14px;color:var(--text-secondary);margin:var(--s-3) 0 var(--s-1)}
+ul,ol{margin:var(--s-1) 0 var(--s-2) 22px;font-size:14px}
+li{margin:6px 0;line-height:1.7}
+hr{border:0;border-top:1px solid var(--border-subtle);margin:var(--s-4) 0}
+blockquote{background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-left:2px solid var(--accent);border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:12px 18px;margin:var(--s-2) 0;color:var(--text-secondary);font-size:13.5px}
+blockquote p{margin:4px 0;font-size:13.5px}
+code,.inline-code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  background:var(--bg-elevated);border:1px solid var(--border-subtle);
+  padding:1px 6px;border-radius:var(--r-sm);font-size:12.5px;color:var(--cyan)}
+
+/* === 状态药丸：12% 底 + 25% 描边 + 亮字 === */
+.pill{display:inline-block;font-size:11px;line-height:1.1;font-weight:650;
+  padding:5px 10px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.pill--confirmed{background:rgba(63,185,80,.12);border:1px solid rgba(63,185,80,.25);color:#7ee787}
+.pill--likely{background:rgba(227,153,49,.12);border:1px solid rgba(227,153,49,.25);color:#e8b862}
+.pill--pending{background:rgba(248,81,73,.12);border:1px solid rgba(248,81,73,.25);color:#ff8a82}
+.pill--muted{background:rgba(139,149,165,.12);border:1px solid rgba(139,149,165,.25);color:#9aa5b4}
+
+/* === 精选三级权重卡片 === */
+.news-list{display:flex;flex-direction:column;gap:var(--s-2)}
+.news-card{background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--r-md);padding:var(--s-3);
+  transition:border-color .16s var(--ease),transform .16s var(--ease),box-shadow .16s var(--ease)}
+.news-card:hover{border-color:var(--border-default);transform:translateY(-2px);box-shadow:var(--shadow-1)}
+.news-card__head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-2);margin-bottom:var(--s-2)}
+.news-card__title{font-family:var(--font-display);font-size:15.5px;color:var(--text-primary);
+  line-height:1.5;font-weight:650}
+.news-card__idx{font-family:var(--font-display);color:var(--accent);font-weight:700;margin-right:8px}
+.news-card__body{font-size:14px;color:var(--text-body);line-height:1.72}
+.news-card__why{margin-top:var(--s-2);font-size:13.5px;color:var(--text-secondary);
+  background:var(--bg-elevated);border:1px solid var(--border-subtle);
+  border-radius:var(--r-sm);padding:10px 14px}
+.news-card__why-label{color:var(--cyan);font-weight:650;margin-right:8px}
+.news-card__meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:var(--s-2);
+  padding-top:var(--s-2);border-top:1px solid var(--border-subtle);
+  font-size:11.5px;color:var(--text-muted)}
+
+/* === 表格：防灾难（左对齐 / 无纵向嵌套滚动 / 短列防折行） === */
+.table-wrap{overflow-x:auto;border:1px solid var(--border-subtle);
+  border-radius:var(--r-md);background:var(--bg-surface);margin:var(--s-2) 0}
+.data-table{width:100%;border-collapse:collapse;font-size:12.8px;text-align:left}
+.data-table th,.data-table td{padding:9px 12px;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--border-subtle)}
+.data-table th{background:var(--bg-elevated);color:var(--text-secondary);
+  font-weight:650;position:sticky;top:0;white-space:nowrap;z-index:1}
+.data-table tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+.data-table tbody tr:hover{background:rgba(96,165,250,.055)}
+.data-table td:nth-child(2){color:var(--text-body)}
+.col-nowrap{white-space:nowrap}
+.col-id{font-family:var(--font-display);font-weight:650;color:var(--accent)}
+.cell-list{list-style:none;margin:0;padding:0}
+.cell-list li{position:relative;padding-left:14px;margin:3px 0;line-height:1.55}
+.cell-list li:before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.cell-muted{display:block;margin-top:5px;font-size:11.5px;color:var(--text-muted)}
+
+/* === raw HTML 视觉块（生成器原样透传，仅在此统一着色） === */
+.has-banner{background:linear-gradient(90deg,rgba(63,185,80,.13),rgba(63,185,80,.02));
+  border:1px solid rgba(63,185,80,.28);border-radius:var(--r-md);
+  padding:var(--s-3);margin:var(--s-3) 0;font-size:14px;line-height:1.7}
+.nod-banner{background:linear-gradient(90deg,rgba(139,149,165,.13),rgba(139,149,165,.02));
+  border:1px solid var(--border-default);border-radius:var(--r-md);
+  padding:var(--s-3);margin:var(--s-3) 0;font-size:14px;line-height:1.7}
+.pvp{background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--r-md);padding:var(--s-3);margin:var(--s-3) 0}
+.pvp h3{margin:0 0 var(--s-2)}
+.bar-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:12px}
+.bar-name{flex:0 0 190px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1 1 auto;height:8px;border-radius:999px;background:var(--bg-elevated);overflow:hidden}
+.bar-fill{display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--accent),var(--cyan))}
+.bar-val{flex:0 0 58px;text-align:right;color:var(--text-primary);font-family:var(--font-display)}
+details{background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--r-md);padding:12px 16px;margin:var(--s-2) 0}
+summary{cursor:pointer;color:var(--accent);font-size:13.5px;font-weight:600;outline:none}
+summary:hover{color:var(--cyan)}
+details[open] summary{margin-bottom:var(--s-2);padding-bottom:var(--s-1);border-bottom:1px solid var(--border-subtle)}
+
+/* === 页面最底端：Colophon 声明（降权脚注化） === */
+.site-footer{border-top:1px solid var(--border-subtle);margin-top:var(--s-section);
+  background:var(--bg-surface)}
+.site-footer__inner{max-width:1120px;margin:0 auto;padding:var(--s-4) var(--s-3) var(--s-3);
+  color:var(--text-footnote);font-size:11.5px;line-height:1.7}
+.site-colophon__meta{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:var(--s-2)}
+.site-colophon__label{color:var(--text-muted)}
+.site-colophon__disclaimer{margin:var(--s-2) 0;color:var(--text-footnote)}
+.site-colophon__details{margin:var(--s-2) 0;background:transparent;border:0;padding:6px 0}
+.site-colophon__summary{color:var(--text-muted);font-size:11.5px;font-weight:400}
+.site-colophon__log{color:var(--text-footnote);font-size:11.5px;line-height:1.75;padding-top:6px}
+.site-colophon__log div{margin:3px 0}
+.site-footer__bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;
+  margin-top:var(--s-3);padding-top:var(--s-2);border-top:1px solid var(--border-subtle);
+  color:var(--text-footnote);font-size:11px}
+
+/* === 首页专用 === */
+.home-hero{margin-bottom:var(--s-4)}
+.home-hero__title{font-family:var(--font-display);font-size:clamp(30px,4vw,42px);
+  color:var(--text-primary);letter-spacing:.4px}
+.home-hero__desc{color:var(--text-secondary);font-size:15px;margin-top:var(--s-1);max-width:760px}
+.stats-strip{display:flex;gap:var(--s-2);flex-wrap:wrap;margin:var(--s-3) 0}
+.stat-card{background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--r-md);padding:14px 18px;min-width:104px;flex:1 1 auto}
+.stat-card__val{font-family:var(--font-display);font-size:24px;font-weight:700;
+  color:var(--accent);line-height:1.2}
+.stat-card__label{font-size:11.5px;color:var(--text-muted);margin-top:2px}
+.hero-card{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s-3);
+  border:1px solid rgba(96,165,250,.30);border-radius:var(--r-lg);
+  background:linear-gradient(135deg,rgba(96,165,250,.085),rgba(34,211,238,.02));
+  padding:var(--s-4);box-shadow:0 8px 34px rgba(96,165,250,.10)}
+.hero-card__content{min-width:0}
+.hero-card__eyebrow{font-size:12px;color:var(--cyan);letter-spacing:.5px;
+  display:flex;align-items:center;gap:8px}
+.hero-card__pulse{width:6px;height:6px;border-radius:50%;background:var(--cyan);
+  box-shadow:0 0 0 4px rgba(34,211,238,.12);animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(34,211,238,.12)}50%{box-shadow:0 0 0 7px rgba(34,211,238,.04)}}
+.hero-card__title{font-family:var(--font-display);font-size:clamp(20px,2.6vw,27px);
+  color:var(--text-primary);margin:var(--s-2) 0;line-height:1.35}
+.hero-card__summary{font-size:13.5px;color:var(--text-secondary);max-width:720px}
+.hero-card__meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s-2);
+  font-size:11.5px;color:var(--text-muted)}
+.btn-primary{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;
+  padding:12px 24px;font-size:14px;font-weight:650;color:#04121f;text-decoration:none;
+  border-radius:var(--r-md);background:linear-gradient(135deg,#60a5fa,#22d3ee);
+  transition:transform .16s var(--ease),filter .16s var(--ease)}
+.btn-primary:hover{color:#04121f;text-decoration:none;transform:translateY(-2px);filter:brightness(1.08)}
+.archive-toolbar{margin:var(--s-3) 0 var(--s-2)}
+.search-box{width:100%;max-width:360px;background:var(--bg-surface);
+  border:1px solid var(--border-subtle);border-radius:var(--r-sm);
+  padding:9px 14px;color:var(--text-body);font-size:13px;outline:none}
+.search-box:focus{border-color:var(--accent)}
+.search-box::placeholder{color:var(--text-muted)}
+.month-group{border:1px solid var(--border-subtle);border-radius:var(--r-md);
+  background:var(--bg-surface);margin-bottom:var(--s-2);overflow:hidden}
+.month-group__summary{display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;padding:14px 18px;color:var(--text-primary);font-weight:600;font-size:14px}
+.month-group__summary::-webkit-details-marker{color:var(--accent)}
+.month-group__count{font-size:11.5px;color:var(--text-muted);font-weight:400}
+.archive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:var(--s-2);padding:0 18px 18px}
+.archive-card{display:flex;flex-direction:column;background:var(--bg-elevated);
+  border:1px solid var(--border-subtle);border-radius:var(--r-md);padding:var(--s-2) var(--s-3);
+  text-decoration:none;transition:border-color .16s var(--ease),transform .16s var(--ease)}
+.archive-card:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+.archive-card__date{font-size:11.5px;color:var(--text-muted)}
+.archive-card__title{font-family:var(--font-display);font-size:15px;color:var(--text-primary);
+  margin:6px 0;line-height:1.45}
+.archive-card__excerpt{font-size:12.5px;color:var(--text-secondary);line-height:1.55;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.archive-card__footer{display:flex;align-items:center;justify-content:space-between;
+  gap:8px;margin-top:auto;padding-top:var(--s-2);font-size:11px;color:var(--text-muted)}
+.archive-card__cta{color:var(--accent)}
+.archive-dot{display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:var(--cyan);margin-right:6px;vertical-align:middle}
+.site-section-label{font-family:var(--font-display);font-size:clamp(19px,2.4vw,23px);
+  color:var(--text-primary);margin:var(--s-4) 0 var(--s-2)}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+@media(max-width:640px){
+  .page-view{padding:var(--s-4) var(--s-2) var(--s-section)}
+  .site-header__inner{padding:0 var(--s-2)}
+  .hero-card{flex-direction:column;align-items:flex-start}
+  .archive-grid{grid-template-columns:1fr;padding:0 12px 12px}
+  .bar-name{flex-basis:120px}
+  .toc-bar{gap:5px}
+}
 """
 
 
-def ds_tag(flag):
+def ds_dot(flag):
+    """常态状态（今日有 D）用极简 6px 色点，不用高亮大徽章。"""
     if flag is True:
-        return '<span class="tag t-has">今日有 D ✅</span>'
-    if flag is False:
-        return '<span class="tag t-no">今日无 D</span>'
+        return '<span class="archive-dot" title="今日有 D"></span>'
     return ""
 
 
-def feat_tags(meta):
-    out = []
-    if meta.get("has_community"):
-        out.append('<span class="tag t-feat">社区信源</span>')
-    if meta.get("has_pvp"):
-        out.append('<span class="tag t-feat">性价比表</span>')
-    return "".join(out)
-
-
-def render_hl(meta):
-    hl = meta.get("highlights") or []
+def render_hl(meta, limit=3):
+    hl = (meta.get("highlights") or [])[:limit]
     if not hl:
         return ""
-    lis = "".join("<li>%s</li>" % html.escape(t) for t in hl)
-    return '<ul class="hl">%s</ul>' % lis
-
-
-def render_links(rec, hero=False):
-    date = rec["date"]
-    if hero:
-        return ('<a class="hero-btn" href="%s.html">阅读今日日报 <span class="arr">→</span></a>'
-                % date)
-    return ('<div class="links"><a href="%s.html"><strong>%s</strong></a>'
-            '<span class="kb">%s KB</span></div>' % (date, "阅读全文 →", rec["size_kb"]))
+    return "".join("<li>%s</li>" % html.escape(t) for t in hl)
 
 
 def build_index(days, out_path):
@@ -242,63 +421,111 @@ def build_index(days, out_path):
     p.append('<title>AI 日报 · 每日 AI Coding 与具身智能动态</title>')
     p.append('<meta name="description" content="每日追踪 AI Coding 与具身智能领域动态，'
              '含社区一手信源验证、DeepSeek 专项、三口径模型能力评分与价格表。">')
-    p.append('<style>%s</style>\n</head>\n<body>' % CSS)
+    p.append("<style>%s</style>\n</head>\n<body>" % CSS)
 
-    p.append('<header>')
-    p.append('<h1>🤖 AI 日报</h1>')
-    p.append('<p class="tagline">每日追踪 <strong>AI Coding</strong> 与 <strong>具身智能</strong>'
-             ' · 社区一手信源交叉验证 · DeepSeek 专项 · 三口径能力评分与价格表</p>')
-    p.append('<div class="stats">')
-    p.append('<div class="stat"><div class="n">%d</div><div class="l">已发期数</div></div>' % len(days))
-    p.append('<div class="stat"><div class="n">%d</div><div class="l">累计条目</div></div>' % total_items)
-    p.append('<div class="stat"><div class="n">%s</div><div class="l">最新一期</div></div>'
+    # 顶栏
+    p.append('<header class="site-header"><div class="site-header__inner">')
+    p.append('<a class="site-brand" href="/"><span class="site-brand__dot"></span>AI 日报</a>')
+    p.append('<div class="site-header__actions">')
+    p.append('<a class="header-btn" href="#latest">最新一期</a>')
+    p.append('<a class="header-btn" href="#archive">往期归档</a>')
+    p.append('</div></div></header>')
+
+    p.append('<main class="page-view"><div class="wide-bleed fade-up">')
+
+    # 首页 Hero
+    p.append('<section class="home-hero" id="top">')
+    p.append('<h1 class="home-hero__title">AI 日报</h1>')
+    p.append('<p class="home-hero__desc">每日一手核验的 AI 模型、编码工具链与具身智能动态简报。</p>')
+    p.append('<div class="stats-strip tabular">')
+    p.append('<div class="stat-card"><div class="stat-card__val">%d</div><div class="stat-card__label">已发期数</div></div>' % len(days))
+    p.append('<div class="stat-card"><div class="stat-card__val">%d</div><div class="stat-card__label">累计条目</div></div>' % total_items)
+    p.append('<div class="stat-card"><div class="stat-card__val">%s</div><div class="stat-card__label">最新一期</div></div>'
              % (latest["date"][5:] if latest else "—"))
-    p.append('<div class="stat"><div class="n">3</div><div class="l">评分数据源</div></div>')
-    p.append('</div></header>')
-
-    if latest:
-        p.append('<h2>最新一期</h2>')
-        p.append('<div class="hero"><div class="hd">')
-        p.append('<span class="badge-new">最新</span>')
-        p.append('<span class="date">%s</span><span class="wd">%s</span>%s%s'
-                 % (latest["date"], latest["weekday"], ds_tag(latest["meta"]["deepseek"]),
-                    feat_tags(latest["meta"])))
-        p.append('</div>')
-        p.append(render_hl(latest["meta"]))
-        p.append(render_links(latest, hero=True))
-        p.append('</div>')
-
-    if len(days) > 1:
-        p.append('<h2>往期归档</h2>')
-        p.append('<div class="grid">')
-        for rec in days[1:]:
-            p.append('<div class="card"><div class="hd">')
-            p.append('<span class="date">%s</span><span class="wd">%s</span>%s'
-                     % (rec["date"], rec["weekday"], ds_tag(rec["meta"]["deepseek"])))
-            p.append('</div>')
-            p.append(render_hl(rec["meta"]))
-            p.append(render_links(rec))
-            p.append('</div>')
-        p.append('</div>')
-
-    p.append('<h2>关于本站</h2>')
-    p.append('<div class="note">')
-    p.append('<p><strong>内容口径</strong>：每日 15 条精选（AI Coding 8 条 + 具身智能 7 条），'
-             '每条标注信息来源与时效。社区单源未交叉验证的线索单列「社区快讯」，'
-             '标注为待验证 / 低置信度，不计入已确认条目。</p>')
-    p.append('<p><strong>覆盖三维</strong>：技术动态（模型 / 编码 / 具身）+ <strong>AI 社会效益</strong>'
-             '（就业 / 教育 / 医疗 / 治理）+ <strong>AI 经济效益</strong>'
-             '（投融资 / 产业规模 / 企业降本 / GDP 贡献）。一份日报，技术、社会、经济全视角。</p>')
-    p.append('<p><strong>评分数据源</strong>：<code>llm-stats.com</code>（实时价格 / 吞吐）、'
-             '<code>livebench.ai</code>（多维审计分 + 每成功任务成本）、'
-             '<code>artificialanalysis.ai</code>（Intelligence / Agentic Index），每日现场抓取。</p>')
-    p.append('<p><strong>覆盖区间</strong>：%s　|　<strong>本页构建于</strong>：%s</p>' % (span, now))
-    p.append('<p><strong>免责声明</strong>：内容由自动化流程汇总生成，仅供参考，'
-             '不构成投资或商业决策依据。转载请注明原始信源。</p>')
+    p.append('<div class="stat-card"><div class="stat-card__val">3</div><div class="stat-card__label">评分数据源</div></div>')
     p.append('</div>')
 
-    p.append('<footer>AI 日报 · 自动化生成并部署于 Cloudflare Pages'
-             ' · 每日更新<br>构建时间 %s</footer>' % now)
+    if latest:
+        hl = latest["meta"]["highlights"] or []
+        title = hl[0] if hl else "最新一期 AI 日报"
+        summary = " · ".join(hl[:3]) if hl else "AI Coding、具身智能与一手多源核验"
+        p.append('<article class="hero-card" id="latest"><div class="hero-card__content">')
+        p.append('<div class="hero-card__eyebrow tabular"><span class="hero-card__pulse"></span>最新一期 · %s</div>'
+                 % latest["date"])
+        p.append('<h2 class="hero-card__title">%s</h2>' % html.escape(title))
+        p.append('<p class="hero-card__summary">%s</p>' % html.escape(summary))
+        n = latest["meta"]["counts"].get("items", 0)
+        mins = max(6, round(n * 0.8))
+        p.append('<div class="hero-card__meta tabular"><span>第 %d 期</span><span>·</span>'
+                 '<span>%d 条核验</span><span>·</span><span>约 %d 分钟阅读</span>%s</div>'
+                 % (len(days), n, mins, ds_dot(latest["meta"]["deepseek"])))
+        p.append('</div><a class="btn-primary" href="/%s">阅读今日日报 →</a></article>' % latest["date"])
+    p.append('</section>')
+
+    # 往期归档：按年-月分组折叠，默认展开近 2 个月
+    if days:
+        p.append('<section id="archive">')
+        p.append('<h2 class="site-section-label">往期归档</h2>')
+        p.append('<div class="archive-toolbar"><input id="archive-search" class="search-box" '
+                 'type="search" placeholder="搜索日期 / 标题 / 期号…" aria-label="搜索往期"></div>')
+        groups = {}
+        for rec in days:
+            groups.setdefault(rec["date"][:7], []).append(rec)
+        for gi, (ym, recs) in enumerate(sorted(groups.items(), reverse=True)):
+            open_attr = " open" if gi < 2 else ""
+            y, m = ym.split("-")
+            p.append('<details class="month-group"%s><summary class="month-group__summary">'
+                     '<span>%s 年 %s 月</span><span class="month-group__count tabular">%d 期</span>'
+                     '</summary>' % (open_attr, y, m, len(recs)))
+            p.append('<div class="archive-grid">')
+            for rec in recs:
+                hls = rec["meta"]["highlights"] or []
+                ctitle = hls[0] if hls else ("AI 日报 · " + rec["date"])
+                excerpt = " · ".join(hls[:2]) if hls else "AI Coding、具身智能与一手多源核验"
+                n = rec["meta"]["counts"].get("items", 0)
+                mins = max(6, round(n * 0.8))
+                issue_no = len(days) - days.index(rec)
+                p.append('<a class="archive-card" href="/%s">' % rec["date"])
+                p.append('<div class="archive-card__date tabular"><span>%s · 第 %d 期</span>%s</div>'
+                         % (rec["date"], issue_no, ds_dot(rec["meta"]["deepseek"])))
+                p.append('<div class="archive-card__title">%s</div>' % html.escape(ctitle))
+                p.append('<p class="archive-card__excerpt">%s</p>' % html.escape(excerpt))
+                p.append('<div class="archive-card__footer tabular"><span>%d 条 · %d 分钟</span>'
+                         '<span class="archive-card__cta">阅读全文 →</span></div>' % (n, mins))
+                p.append('</a>')
+            p.append('</div></details>')
+        p.append('</section>')
+
+    p.append('</div></main>')
+
+    # 页面最底端 Colophon（非正文、不入目录）
+    p.append('<footer id="site-colophon" class="site-footer"><div class="site-footer__inner tabular">')
+    p.append('<div class="site-colophon__meta">')
+    p.append('<span class="site-colophon__item"><span class="site-colophon__label">生成时间：</span>%s (UTC+8)</span>' % now)
+    p.append('<span class="site-colophon__item"><span class="site-colophon__label">覆盖窗口：</span>每日 05:30 — 次日 05:30 CST（严格 24h）</span>')
+    p.append('<span class="site-colophon__item"><span class="site-colophon__label">本期侧重：</span>AI Coding、具身智能与一手多源核验</span>')
+    p.append('</div>')
+    p.append('<p class="site-colophon__disclaimer">免责条款：本期内容由自动化流程结合公开一手资料汇总核验生成，'
+             '仅供信息参考与技术交流，不构成任何投资、商业或技术选型承诺；字幕由平台自动生成并已按上下文校正同音错字；'
+             '标灰项为窗口内已剔除的旧闻或口径偏差条目，具体细节请以各官方发布页为准。</p>')
+    p.append('<details class="site-colophon__details"><summary class="site-colophon__summary">展开数据源与技术核验明细 ▾</summary>')
+    p.append('<div class="site-colophon__log">')
+    p.append('<div>实时数据源：llm-stats.com / livebench.ai / artificialanalysis.ai / GitHub Trends / B 站 UP 主字幕（按当期视频数与字幕行数计）等。</div>')
+    p.append('<div>核验方法论：一手官方源日期强核验 + 社区 ≥2 独立源交叉印证 + 矛盾自检；官网横幅 / 版权年份 / 无日期摘要不作发布依据。</div>')
+    p.append('<div>覆盖区间：%s　|　构建于 %s　|　全站样式由 scripts/build.py 的 CSS 常量统一提供。</div>' % (span, now))
+    p.append('</div></details>')
+    p.append('<div class="site-footer__bar"><span>AI 日报 · 自动化生成并部署于 Cloudflare Pages · 每日更新</span>'
+             '<span>构建版本 %s</span></div>' % datetime.date.today().isoformat())
+    p.append('</div></footer>')
+
+    # 搜索脚本（纯前端过滤，不干扰折叠）
+    p.append('<script>document.getElementById("archive-search").addEventListener("input",function(e){'
+             'var q=e.target.value.trim().toLowerCase();'
+             'document.querySelectorAll(".archive-card").forEach(function(c){'
+             'c.style.display=c.textContent.toLowerCase().indexOf(q)>-1?"":"none";});'
+             'document.querySelectorAll(".month-group").forEach(function(g){'
+             'var v=0;g.querySelectorAll(".archive-card").forEach(function(c){'
+             'if(c.style.display!=="none")v++;});g.style.display=v?"":"none";});});</script>')
     p.append('</body>\n</html>')
 
     with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
@@ -323,16 +550,14 @@ def git_commit_push():
     try:
         subprocess.run(["git", "add", "-A"], cwd=ROOT, check=True,
                        capture_output=True)
-        # 没有变更就跳过提交
         st = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
                             capture_output=True, text=True)
         if not st.stdout.strip():
             print("  · 无内容变更，跳过 git 提交")
             return True
         subprocess.run(["git", "commit", "-q", "-m",
-                        "每日构建：更新日报归档与索引首页"], cwd=ROOT,
+                        "v2 设计系统重构：首页与全站日报样式统一由 build.py CSS 真源提供"], cwd=ROOT,
                        check=True, capture_output=True)
-        # 推送（无人值守：若需交互凭据则会失败，仅告警）
         push = subprocess.run(["git", "push", "origin", "main"], cwd=ROOT,
                               capture_output=True, text=True, timeout=120)
         if push.returncode == 0:
@@ -366,7 +591,11 @@ def main():
         return 1
 
     for rec in days:
-        shutil.copyfile(rec["html"], os.path.join(PUBLIC, rec["date"] + ".html"))
+        with open(rec["html"], encoding="utf-8") as fh:
+            body = fh.read()
+        out_html = os.path.join(PUBLIC, rec["date"] + ".html")
+        with open(out_html, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(inject_canonical_css(body))
         if rec["md"]:
             shutil.copyfile(rec["md"], os.path.join(MDDIR, rec["date"] + ".md"))
         d = rec["meta"]["deepseek"]
@@ -384,7 +613,7 @@ def main():
                     "highlights": r["meta"]["highlights"]} for r in days],
                   fh, ensure_ascii=False, indent=2)
 
-    print("\n完成：%d 期，索引 public/index.html" % len(days))
+    print("\n完成：%d 期，索引 public/index.html（v2 设计系统）" % len(days))
 
     if args.push:
         print("— 自动发布到 GitHub —")
