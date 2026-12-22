@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-23",
+    "weekday": "周三",
+    "deepseek": true,
+    "items": 33,
+    "highlights": [
+      "Anthropic 发布 Resumable Messages beta：长任务中断后从断点续写，不再重跑整轮",
+      "月之暗面发布首款 Flash 模型 Kimi K3.2 Flash：1M 上下文、¥2/¥8 定价并适配国产芯片",
+      "GitHub Copilot 上线 Claude 5.6 GA 与 GPT-Ada 私有预览：前沿编码模型进入主流 IDE"
+    ]
+  },
+  {
     "date": "2026-12-22",
     "weekday": "周二",
     "deepseek": true,
