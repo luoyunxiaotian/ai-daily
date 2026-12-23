@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-24",
+    "weekday": "周四",
+    "deepseek": true,
+    "items": 32,
+    "highlights": [
+      "OpenAI 发布 Codex CLI rust-v0.180.0：默认 AI 审批审查与命令行精细控制",
+      "Einsia AI 联合 11 所高校开源 ProgramBench Pro：从零重建真实软件",
+      "以太坊基金会发布 EthBench：协议级代码改动 Small 95% / Large 22%"
+    ]
+  },
+  {
     "date": "2026-12-23",
     "weekday": "周三",
     "deepseek": true,
