@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-25",
+    "weekday": "周五",
+    "deepseek": true,
+    "items": 32,
+    "highlights": [
+      "腾讯混元正式发布并开源 Hy4.1 flash：提速 25%、Token 降逾 30%、价格不变",
+      "Kimi K3.2 Flash 上线 OpenCode：1M 上下文与 10 子智能体并行把 3.5 小时压至 1.8 小时",
+      "Charm 发布 Crush v1.2.0：原生 ACP 打通 Zed / JetBrains，服务端外向桥接与工作区隔离"
+    ]
+  },
+  {
     "date": "2026-12-24",
     "weekday": "周四",
     "deepseek": true,
