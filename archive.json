@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-27",
+    "weekday": "周日",
+    "deepseek": true,
+    "items": 33,
+    "highlights": [
+      "Qwen Code v0.32.0 发布：实验性 Swarm 运行时与 Web Shell Agent Team 面板",
+      "蚂蚁百灵开源 Ling-3.3-flash：560B/25B、1M 上下文，AA 指数 30→41",
+      "MCP 官方参考服务 v2.10.0 修复 git 服务器远程凭证泄露漏洞"
+    ]
+  },
+  {
     "date": "2026-12-26",
     "weekday": "周六",
     "deepseek": true,
