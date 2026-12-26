@@ -159,7 +159,7 @@ strong{color:var(--text-primary);font-weight:650}
   background:rgba(9,11,16,.78);backdrop-filter:blur(14px) saturate(1.4);
   -webkit-backdrop-filter:blur(14px) saturate(1.4);
   border-bottom:1px solid var(--border-subtle)}
-.site-header__inner{max-width:1120px;height:100%;margin:0 auto;padding:0 var(--s-3);
+.site-header__inner{max-width:1280px;height:100%;margin:0 auto;padding:0 var(--s-3);
   display:flex;align-items:center;justify-content:space-between;gap:var(--s-2)}
 .site-brand{display:inline-flex;align-items:center;gap:10px;color:var(--text-primary);
   font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.3px}
@@ -173,12 +173,32 @@ strong{color:var(--text-primary);font-weight:650}
 .header-btn:hover{color:var(--text-primary);border-color:var(--border-default);
   text-decoration:none;transform:translateY(-2px)}
 
-/* === 双轨宽度：正文 820 / 宽表 1120 === */
+/* === 双轨宽度：正文 820 / 宽表 1120 + 详情页 1280 双栏 === */
 .page-view{padding:var(--s-5) var(--s-3) var(--s-section)}
 .reading-col{max-width:820px;margin:0 auto}
 .wide-bleed{max-width:1120px;margin:0 auto}
+.issue-layout{max-width:1280px;margin:0 auto;display:grid;
+  grid-template-columns:224px minmax(0,1fr);gap:48px;align-items:start}
+.issue-main{min-width:0}
+#top,section[id],footer[id]{scroll-margin-top:80px}
 .fade-up{animation:fadeUp .5s var(--ease) both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* === 桌面端左侧常驻吸顶目录（ScrollSpy） === */
+.toc-rail{position:sticky;top:80px;padding:var(--s-2) 0;
+  border-right:1px solid var(--border-subtle)}
+.toc-rail__title{font-family:var(--font-display);font-size:11.5px;font-weight:700;
+  letter-spacing:1px;color:var(--text-muted);padding:0 12px;margin-bottom:var(--s-2)}
+.toc-rail__list{list-style:none;margin:0;padding:0}
+.toc-rail__link{display:flex;align-items:baseline;gap:10px;padding:8px 12px;
+  font-size:12.5px;line-height:1.45;color:var(--text-secondary);
+  border-left:2px solid transparent;border-radius:0 var(--r-sm) var(--r-sm) 0;
+  transition:color .16s var(--ease),background .16s var(--ease),border-color .16s var(--ease)}
+.toc-rail__link:hover{color:var(--text-primary);background:var(--bg-hover);text-decoration:none}
+.toc-rail__link.is-active{color:var(--accent);background:rgba(96,165,250,.10);
+  border-left-color:var(--accent);font-weight:600}
+.toc-rail__num{flex:0 0 20px;font-size:11px;color:var(--text-muted)}
+.toc-rail__link.is-active .toc-rail__num{color:var(--accent)}
 
 /* === 首屏聚焦区 === */
 .issue-hero{margin-bottom:var(--s-4)}
@@ -199,8 +219,8 @@ strong{color:var(--text-primary);font-weight:650}
 .tldr-card__num{font-family:var(--font-display);font-weight:700;color:var(--cyan);
   flex:0 0 26px;font-size:13px}
 
-/* === 紧凑横向胶囊目录条 === */
-.toc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+/* === 紧凑横向胶囊目录条（窄屏显示） === */
+.toc-bar{display:none;flex-wrap:wrap;align-items:center;gap:6px;
   padding:12px 0;margin-bottom:var(--s-4);
   border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)}
 .toc-bar__label{font-size:11.5px;color:var(--text-muted);margin-right:6px;letter-spacing:.5px}
@@ -384,6 +404,11 @@ details[open] summary{margin-bottom:var(--s-2);padding-bottom:var(--s-1);border-
 
 @media(prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+@media(max-width:1080px){
+  .issue-layout{display:block;max-width:1120px}
+  .toc-rail{display:none}
+  .toc-bar{display:flex}
+}
 @media(max-width:640px){
   .page-view{padding:var(--s-4) var(--s-2) var(--s-section)}
   .site-header__inner{padding:0 var(--s-2)}

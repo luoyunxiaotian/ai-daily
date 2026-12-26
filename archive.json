@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-26",
+    "weekday": "周六",
+    "deepseek": true,
+    "items": 33,
+    "highlights": [
+      "OpenAI Agents API 公测上线三款预构建工程 Agent：把 PR 审查、安全与 CI 诊断打包成可调用模板",
+      "vLLM v0.36.0 正式发布：1,055 次提交、427 位贡献者，Qwen4 MoE 与 Hopper 原生 FP8-KV 落地",
+      "openJiuwen CUA Memory 以 DeepSeek V4.1 Flash 登顶 OSWorld 2.1：记忆框架让调用费降 91.2%"
+    ]
+  },
+  {
     "date": "2026-12-25",
     "weekday": "周五",
     "deepseek": true,

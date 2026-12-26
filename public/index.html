@@ -38,7 +38,7 @@ strong{color:var(--text-primary);font-weight:650}
   background:rgba(9,11,16,.78);backdrop-filter:blur(14px) saturate(1.4);
   -webkit-backdrop-filter:blur(14px) saturate(1.4);
   border-bottom:1px solid var(--border-subtle)}
-.site-header__inner{max-width:1120px;height:100%;margin:0 auto;padding:0 var(--s-3);
+.site-header__inner{max-width:1280px;height:100%;margin:0 auto;padding:0 var(--s-3);
   display:flex;align-items:center;justify-content:space-between;gap:var(--s-2)}
 .site-brand{display:inline-flex;align-items:center;gap:10px;color:var(--text-primary);
   font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.3px}
@@ -52,12 +52,32 @@ strong{color:var(--text-primary);font-weight:650}
 .header-btn:hover{color:var(--text-primary);border-color:var(--border-default);
   text-decoration:none;transform:translateY(-2px)}
 
-/* === 双轨宽度：正文 820 / 宽表 1120 === */
+/* === 双轨宽度：正文 820 / 宽表 1120 + 详情页 1280 双栏 === */
 .page-view{padding:var(--s-5) var(--s-3) var(--s-section)}
 .reading-col{max-width:820px;margin:0 auto}
 .wide-bleed{max-width:1120px;margin:0 auto}
+.issue-layout{max-width:1280px;margin:0 auto;display:grid;
+  grid-template-columns:224px minmax(0,1fr);gap:48px;align-items:start}
+.issue-main{min-width:0}
+#top,section[id],footer[id]{scroll-margin-top:80px}
 .fade-up{animation:fadeUp .5s var(--ease) both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* === 桌面端左侧常驻吸顶目录（ScrollSpy） === */
+.toc-rail{position:sticky;top:80px;padding:var(--s-2) 0;
+  border-right:1px solid var(--border-subtle)}
+.toc-rail__title{font-family:var(--font-display);font-size:11.5px;font-weight:700;
+  letter-spacing:1px;color:var(--text-muted);padding:0 12px;margin-bottom:var(--s-2)}
+.toc-rail__list{list-style:none;margin:0;padding:0}
+.toc-rail__link{display:flex;align-items:baseline;gap:10px;padding:8px 12px;
+  font-size:12.5px;line-height:1.45;color:var(--text-secondary);
+  border-left:2px solid transparent;border-radius:0 var(--r-sm) var(--r-sm) 0;
+  transition:color .16s var(--ease),background .16s var(--ease),border-color .16s var(--ease)}
+.toc-rail__link:hover{color:var(--text-primary);background:var(--bg-hover);text-decoration:none}
+.toc-rail__link.is-active{color:var(--accent);background:rgba(96,165,250,.10);
+  border-left-color:var(--accent);font-weight:600}
+.toc-rail__num{flex:0 0 20px;font-size:11px;color:var(--text-muted)}
+.toc-rail__link.is-active .toc-rail__num{color:var(--accent)}
 
 /* === 首屏聚焦区 === */
 .issue-hero{margin-bottom:var(--s-4)}
@@ -78,8 +98,8 @@ strong{color:var(--text-primary);font-weight:650}
 .tldr-card__num{font-family:var(--font-display);font-weight:700;color:var(--cyan);
   flex:0 0 26px;font-size:13px}
 
-/* === 紧凑横向胶囊目录条 === */
-.toc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+/* === 紧凑横向胶囊目录条（窄屏显示） === */
+.toc-bar{display:none;flex-wrap:wrap;align-items:center;gap:6px;
   padding:12px 0;margin-bottom:var(--s-4);
   border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)}
 .toc-bar__label{font-size:11.5px;color:var(--text-muted);margin-right:6px;letter-spacing:.5px}
@@ -263,6 +283,11 @@ details[open] summary{margin-bottom:var(--s-2);padding-bottom:var(--s-1);border-
 
 @media(prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+@media(max-width:1080px){
+  .issue-layout{display:block;max-width:1120px}
+  .toc-rail{display:none}
+  .toc-bar{display:flex}
+}
 @media(max-width:640px){
   .page-view{padding:var(--s-4) var(--s-2) var(--s-section)}
   .site-header__inner{padding:0 var(--s-2)}
@@ -285,23 +310,29 @@ details[open] summary{margin-bottom:var(--s-2);padding-bottom:var(--s-1);border-
 <h1 class="home-hero__title">AI 日报</h1>
 <p class="home-hero__desc">每日一手核验的 AI 模型、编码工具链与具身智能动态简报。</p>
 <div class="stats-strip tabular">
-<div class="stat-card"><div class="stat-card__val">119</div><div class="stat-card__label">已发期数</div></div>
-<div class="stat-card"><div class="stat-card__val">2649</div><div class="stat-card__label">累计条目</div></div>
-<div class="stat-card"><div class="stat-card__val">12-25</div><div class="stat-card__label">最新一期</div></div>
+<div class="stat-card"><div class="stat-card__val">120</div><div class="stat-card__label">已发期数</div></div>
+<div class="stat-card"><div class="stat-card__val">2682</div><div class="stat-card__label">累计条目</div></div>
+<div class="stat-card"><div class="stat-card__val">12-26</div><div class="stat-card__label">最新一期</div></div>
 <div class="stat-card"><div class="stat-card__val">3</div><div class="stat-card__label">评分数据源</div></div>
 </div>
 <article class="hero-card" id="latest"><div class="hero-card__content">
-<div class="hero-card__eyebrow tabular"><span class="hero-card__pulse"></span>最新一期 · 2026-12-25</div>
-<h2 class="hero-card__title">腾讯混元正式发布并开源 Hy4.1 flash：提速 25%、Token 降逾 30%、价格不变</h2>
-<p class="hero-card__summary">腾讯混元正式发布并开源 Hy4.1 flash：提速 25%、Token 降逾 30%、价格不变 · Kimi K3.2 Flash 上线 OpenCode：1M 上下文与 10 子智能体并行把 3.5 小时压至 1.8 小时 · Charm 发布 Crush v1.2.0：原生 ACP 打通 Zed / JetBrains，服务端外向桥接与工作区隔离</p>
-<div class="hero-card__meta tabular"><span>第 119 期</span><span>·</span><span>32 条核验</span><span>·</span><span>约 26 分钟阅读</span><span class="archive-dot" title="今日有 D"></span></div>
-</div><a class="btn-primary" href="/2026-12-25">阅读今日日报 →</a></article>
+<div class="hero-card__eyebrow tabular"><span class="hero-card__pulse"></span>最新一期 · 2026-12-26</div>
+<h2 class="hero-card__title">OpenAI Agents API 公测上线三款预构建工程 Agent：把 PR 审查、安全与 CI 诊断打包成可调用模板</h2>
+<p class="hero-card__summary">OpenAI Agents API 公测上线三款预构建工程 Agent：把 PR 审查、安全与 CI 诊断打包成可调用模板 · vLLM v0.36.0 正式发布：1,055 次提交、427 位贡献者，Qwen4 MoE 与 Hopper 原生 FP8-KV 落地 · openJiuwen CUA Memory 以 DeepSeek V4.1 Flash 登顶 OSWorld 2.1：记忆框架让调用费降 91.2%</p>
+<div class="hero-card__meta tabular"><span>第 120 期</span><span>·</span><span>33 条核验</span><span>·</span><span>约 26 分钟阅读</span><span class="archive-dot" title="今日有 D"></span></div>
+</div><a class="btn-primary" href="/2026-12-26">阅读今日日报 →</a></article>
 </section>
 <section id="archive">
 <h2 class="site-section-label">往期归档</h2>
 <div class="archive-toolbar"><input id="archive-search" class="search-box" type="search" placeholder="搜索日期 / 标题 / 期号…" aria-label="搜索往期"></div>
-<details class="month-group" open><summary class="month-group__summary"><span>2026 年 12 月</span><span class="month-group__count tabular">25 期</span></summary>
+<details class="month-group" open><summary class="month-group__summary"><span>2026 年 12 月</span><span class="month-group__count tabular">26 期</span></summary>
 <div class="archive-grid">
+<a class="archive-card" href="/2026-12-26">
+<div class="archive-card__date tabular"><span>2026-12-26 · 第 120 期</span><span class="archive-dot" title="今日有 D"></span></div>
+<div class="archive-card__title">OpenAI Agents API 公测上线三款预构建工程 Agent：把 PR 审查、安全与 CI 诊断打包成可调用模板</div>
+<p class="archive-card__excerpt">OpenAI Agents API 公测上线三款预构建工程 Agent：把 PR 审查、安全与 CI 诊断打包成可调用模板 · vLLM v0.36.0 正式发布：1,055 次提交、427 位贡献者，Qwen4 MoE 与 Hopper 原生 FP8-KV 落地</p>
+<div class="archive-card__footer tabular"><span>33 条 · 26 分钟</span><span class="archive-card__cta">阅读全文 →</span></div>
+</a>
 <a class="archive-card" href="/2026-12-25">
 <div class="archive-card__date tabular"><span>2026-12-25 · 第 119 期</span><span class="archive-dot" title="今日有 D"></span></div>
 <div class="archive-card__title">腾讯混元正式发布并开源 Hy4.1 flash：提速 25%、Token 降逾 30%、价格不变</div>
@@ -1033,7 +1064,7 @@ details[open] summary{margin-bottom:var(--s-2);padding-bottom:var(--s-1);border-
 </div></main>
 <footer id="site-colophon" class="site-footer"><div class="site-footer__inner tabular">
 <div class="site-colophon__meta">
-<span class="site-colophon__item"><span class="site-colophon__label">生成时间：</span>2026-12-25 05:36 (UTC+8)</span>
+<span class="site-colophon__item"><span class="site-colophon__label">生成时间：</span>2026-12-26 09:48 (UTC+8)</span>
 <span class="site-colophon__item"><span class="site-colophon__label">覆盖窗口：</span>每日 05:30 — 次日 05:30 CST（严格 24h）</span>
 <span class="site-colophon__item"><span class="site-colophon__label">本期侧重：</span>AI Coding、具身智能与一手多源核验</span>
 </div>
@@ -1042,9 +1073,9 @@ details[open] summary{margin-bottom:var(--s-2);padding-bottom:var(--s-1);border-
 <div class="site-colophon__log">
 <div>实时数据源：llm-stats.com / livebench.ai / artificialanalysis.ai / GitHub Trends / B 站 UP 主字幕（按当期视频数与字幕行数计）等。</div>
 <div>核验方法论：一手官方源日期强核验 + 社区 ≥2 独立源交叉印证 + 矛盾自检；官网横幅 / 版权年份 / 无日期摘要不作发布依据。</div>
-<div>覆盖区间：2026-08-24 ~ 2026-12-25　|　构建于 2026-12-25 05:36　|　全站样式由 scripts/build.py 的 CSS 常量统一提供。</div>
+<div>覆盖区间：2026-08-24 ~ 2026-12-26　|　构建于 2026-12-26 09:48　|　全站样式由 scripts/build.py 的 CSS 常量统一提供。</div>
 </div></details>
-<div class="site-footer__bar"><span>AI 日报 · 自动化生成并部署于 Cloudflare Pages · 每日更新</span><span>构建版本 2026-12-25</span></div>
+<div class="site-footer__bar"><span>AI 日报 · 自动化生成并部署于 Cloudflare Pages · 每日更新</span><span>构建版本 2026-12-26</span></div>
 </div></footer>
 <script>document.getElementById("archive-search").addEventListener("input",function(e){var q=e.target.value.trim().toLowerCase();document.querySelectorAll(".archive-card").forEach(function(c){c.style.display=c.textContent.toLowerCase().indexOf(q)>-1?"":"none";});document.querySelectorAll(".month-group").forEach(function(g){var v=0;g.querySelectorAll(".archive-card").forEach(function(c){if(c.style.display!=="none")v++;});g.style.display=v?"":"none";});});</script>
 </body>
