@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-28",
+    "weekday": "周一",
+    "deepseek": true,
+    "items": 33,
+    "highlights": [
+      "DeepSeek Harness 发布 0.4.0 首个 RC 版：按任务分派辅助模型、一键导入竞品 MCP",
+      "Google DeepMind 为 Gemini Carbon / Neon 上线密码分析防护，划出模型层红线",
+      "CrewAI 1.15.55 发布：补齐 Excel 语义搜索与 MCP 客户端，修复 SSRF 与凭证泄露"
+    ]
+  },
+  {
     "date": "2026-12-27",
     "weekday": "周日",
     "deepseek": true,
