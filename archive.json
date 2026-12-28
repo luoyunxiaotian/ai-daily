@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-29",
+    "weekday": "周二",
+    "deepseek": true,
+    "items": 32,
+    "highlights": [
+      "Qwen Code v0.33.1 发布：无需 Node 与 Bun 的单文件可执行 CLI",
+      "Claude Desktop「Umber Finch」设备检查争议：官方确认反滥用测试已关，Mac 端同日静默热修",
+      "Perplexity 付费用户免费用 DeepSeek V4.1 Flash 与 Amazon Ergo 1.0 作编排模型"
+    ]
+  },
+  {
     "date": "2026-12-28",
     "weekday": "周一",
     "deepseek": true,
