@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 · 2026-12-30</title>
+<meta name="description" content="AI Coding 与具身智能每日一手核验简报，含 DeepSeek 专项、三口径评分价格与社会经济效益。">
+<style>
+/* === 设计令牌：四级表面 + 极细描边 + 五级文字 + 双信号色 === */
+:root{
+  --bg-canvas:#090b10; --bg-surface:#11151e; --bg-elevated:#171c28; --bg-hover:#1d2332;
+  --border-subtle:rgba(255,255,255,.06); --border-default:rgba(255,255,255,.10);
+  --border-strong:rgba(255,255,255,.18);
+  --text-primary:#eef2f6; --text-body:#c9d1dc; --text-secondary:#8b95a5;
+  --text-muted:#5c6676; --text-footnote:#4a5363;
+  --accent:#60a5fa; --cyan:#22d3ee;
+  --ok:#3fb950; --warn:#d29922; --danger:#f85149;
+  --r-sm:8px; --r-md:12px; --r-lg:16px;
+  --s-1:8px; --s-2:16px; --s-3:24px; --s-4:36px; --s-5:48px; --s-section:64px;
+  --font-display:"Space Grotesk","Segoe UI","Microsoft YaHei",sans-serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+  --ease:cubic-bezier(.2,0,0,1);
+  --shadow-1:0 1px 2px rgba(0,0,0,.4);
+  --shadow-2:0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg-canvas);color:var(--text-body);font-family:var(--font-body);
+  font-size:15.5px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none;transition:color .16s var(--ease)}
+a:hover{color:var(--cyan);text-decoration:underline}
+strong{color:var(--text-primary);font-weight:650}
+.tabular{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* === 导航壳层：56px 磨砂吸顶 === */
+.site-header{position:sticky;top:0;z-index:100;height:56px;
+  background:rgba(9,11,16,.78);backdrop-filter:blur(14px) saturate(1.4);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid var(--border-subtle)}
+.site-header__inner{max-width:1280px;height:100%;margin:0 auto;padding:0 var(--s-3);
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s-2)}
+.site-brand{display:inline-flex;align-items:center;gap:10px;color:var(--text-primary);
+  font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.3px}
+.site-brand:hover{text-decoration:none;color:var(--text-primary)}
+.site-brand__dot{width:8px;height:8px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 3px rgba(96,165,250,.14)}
+.site-header__actions{display:flex;gap:var(--s-1)}
+.header-btn{display:inline-flex;align-items:center;font-size:12.5px;color:var(--text-secondary);
+  padding:6px 12px;border:1px solid var(--border-subtle);border-radius:var(--r-sm);
+  transition:color .16s var(--ease),border-color .16s var(--ease),transform .16s var(--ease)}
+.header-btn:hover{color:var(--text-primary);border-color:var(--border-default);
+  text-decoration:none;transform:translateY(-2px)}
+
+/* === 双轨宽度：正文 820 / 宽表 1120 + 详情页 1280 双栏 === */
+.page-view{padding:var(--s-5) var(--s-3) var(--s-section)}
+.reading-col{max-width:820px;margin:0 auto}
+.wide-bleed{max-width:1120px;margin:0 auto}
+.issue-layout{max-width:1280px;margin:0 auto;display:grid;
+  grid-template-columns:224px minmax(0,1fr);gap:48px;align-items:start}
+.issue-main{min-width:0}
+#top,section[id],footer[id]{scroll-margin-top:80px}
+.fade-up{animation:fadeUp .5s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* === 桌面端左侧常驻吸顶目录（ScrollSpy） === */
+.toc-rail{position:sticky;top:80px;padding:var(--s-2) 0;
+  border-right:1px solid var(--border-subtle)}
+.toc-rail__title{font-family:var(--font-display);font-size:11.5px;font-weight:700;
+  letter-spacing:1px;color:var(--text-muted);padding:0 12px;margin-bottom:var(--s-2)}
+.toc-rail__list{list-style:none;margin:0;padding:0}
+.toc-rail__link{display:flex;align-items:baseline;gap:10px;padding:8px 12px;
+  font-size:12.5px;line-height:1.45;color:var(--text-secondary);
+  border-left:2px solid transparent;border-radius:0 var(--r-sm) var(--r-sm) 0;
+  transition:color .16s var(--ease),background .16s var(--ease),border-color .16s var(--ease)}
+.toc-rail__link:hover{color:var(--text-primary);background:var(--bg-hover);text-decoration:none}
+.toc-rail__link.is-active{color:var(--accent);background:rgba(96,165,250,.10);
+  border-left-color:var(--accent);font-weight:600}
+.toc-rail__num{flex:0 0 20px;font-size:11px;color:var(--text-muted)}
+.toc-rail__link.is-active .toc-rail__num{color:var(--accent)}
+
+/* === 首屏聚焦区 === */
+.issue-hero{margin-bottom:var(--s-4)}
+.issue-hero__kicker{font-size:12.5px;color:var(--text-muted);letter-spacing:.4px}
+.issue-hero__title{font-family:var(--font-display);font-size:clamp(26px,3.4vw,36px);
+  line-height:1.28;color:var(--text-primary);margin:var(--s-2) 0;letter-spacing:.2px}
+.issue-hero__subtitle{font-size:15px;color:var(--text-secondary);max-width:720px}
+
+/* === TL;DR 高亮卡 === */
+.tldr-card{border:1px solid rgba(96,165,250,.28);border-radius:var(--r-lg);
+  background:linear-gradient(135deg,rgba(96,165,250,.09),rgba(34,211,238,.025));
+  padding:var(--s-3) var(--s-3);margin:var(--s-4) 0;box-shadow:var(--shadow-1)}
+.tldr-card__label{font-family:var(--font-display);font-size:12px;font-weight:700;
+  letter-spacing:1px;color:var(--accent);margin-bottom:var(--s-2)}
+.tldr-card__list{list-style:none;margin:0}
+.tldr-card__item{display:flex;gap:14px;align-items:baseline;margin:11px 0;
+  font-size:14px;line-height:1.65;color:var(--text-body)}
+.tldr-card__num{font-family:var(--font-display);font-weight:700;color:var(--cyan);
+  flex:0 0 26px;font-size:13px}
+
+/* === 紧凑横向胶囊目录条（窄屏显示） === */
+.toc-bar{display:none;flex-wrap:wrap;align-items:center;gap:6px;
+  padding:12px 0;margin-bottom:var(--s-4);
+  border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)}
+.toc-bar__label{font-size:11.5px;color:var(--text-muted);margin-right:6px;letter-spacing:.5px}
+.toc-bar__link{font-size:12.5px;color:var(--text-secondary);padding:5px 11px;
+  border:1px solid var(--border-subtle);border-radius:999px;white-space:nowrap;
+  transition:color .16s var(--ease),border-color .16s var(--ease),transform .16s var(--ease)}
+.toc-bar__link:hover{color:var(--accent);border-color:var(--border-default);
+  text-decoration:none;transform:translateY(-2px)}
+
+/* === 章节标题 === */
+.section-block{margin:var(--s-section) 0}
+.section-block:first-of-type{margin-top:var(--s-4)}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;
+  gap:var(--s-2);padding-bottom:var(--s-2);margin-bottom:var(--s-3);
+  border-bottom:1px solid var(--border-subtle)}
+.section-heading__title{font-family:var(--font-display);font-size:clamp(19px,2.4vw,24px);
+  color:var(--text-primary);scroll-margin-top:80px;letter-spacing:.2px}
+.section-heading__meta{font-size:11.5px;color:var(--text-muted);white-space:nowrap}
+
+/* === 正文排版元素 === */
+p{font-size:15px;margin:var(--s-2) 0}
+h3{font-family:var(--font-display);font-size:16px;color:var(--text-primary);
+  margin:var(--s-4) 0 var(--s-2)}
+h4{font-size:14px;color:var(--text-secondary);margin:var(--s-3) 0 var(--s-1)}
+ul,ol{margin:var(--s-1) 0 var(--s-2) 22px;font-size:14px}
+li{margin:6px 0;line-height:1.7}
+hr{border:0;border-top:1px solid var(--border-subtle);margin:var(--s-4) 0}
+blockquote{background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-left:2px solid var(--accent);border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:12px 18px;margin:var(--s-2) 0;color:var(--text-secondary);font-size:13.5px}
+blockquote p{margin:4px 0;font-size:13.5px}
+code,.inline-code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  background:var(--bg-elevated);border:1px solid var(--border-subtle);
+  padding:1px 6px;border-radius:var(--r-sm);font-size:12.5px;color:var(--cyan)}
+
+/* === 状态药丸：12% 底 + 25% 描边 + 亮字 === */
+.pill{display:inline-block;font-size:11px;line-height:1.1;font-weight:650;
+  padding:5px 10px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.pill--confirmed{background:rgba(63,185,80,.12);border:1px solid rgba(63,185,80,.25);color:#7ee787}
+.pill--likely{background:rgba(227,153,49,.12);border:1px solid rgba(227,153,49,.25);color:#e8b862}
+.pill--pending{background:rgba(248,81,73,.12);border:1px solid rgba(248,81,73,.25);color:#ff8a82}
+.pill--muted{background:rgba(139,149,165,.12);border:1px solid rgba(139,149,165,.25);color:#9aa5b4}
+
+/* === 精选三级权重卡片 === */
+.news-list{display:flex;flex-direction:column;gap:var(--s-2)}
+.news-card{background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--r-md);padding:var(--s-3);
+  transition:border-color .16s var(--ease),transform .16s var(--ease),box-shadow .16s var(--ease)}
+.news-card:hover{border-color:var(--border-default);transform:translateY(-2px);box-shadow:var(--shadow-1)}
+.news-card__head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-2);margin-bottom:var(--s-2)}
+.news-card__title{font-family:var(--font-display);font-size:15.5px;color:var(--text-primary);
+  line-height:1.5;font-weight:650}
+.news-card__idx{font-family:var(--font-display);color:var(--accent);font-weight:700;margin-right:8px}
+.news-card__body{font-size:14px;color:var(--text-body);line-height:1.72}
+.news-card__why{margin-top:var(--s-2);font-size:13.5px;color:var(--text-secondary);
+  background:var(--bg-elevated);border:1px solid var(--border-subtle);
+  border-radius:var(--r-sm);padding:10px 14px}
+.news-card__why-label{color:var(--cyan);font-weight:650;margin-right:8px}
+.news-card__meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:var(--s-2);
+  padding-top:var(--s-2);border-top:1px solid var(--border-subtle);
+  font-size:11.5px;color:var(--text-muted)}
+
+/* === 表格：防灾难（左对齐 / 无纵向嵌套滚动 / 短列防折行） === */
+.table-wrap{overflow-x:auto;border:1px solid var(--border-subtle);
+  border-radius:var(--r-md);background:var(--bg-surface);margin:var(--s-2) 0}
+.data-table{width:100%;border-collapse:collapse;font-size:12.8px;text-align:left}
+.data-table th,.data-table td{padding:9px 12px;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--border-subtle)}
+.data-table th{background:var(--bg-elevated);color:var(--text-secondary);
+  font-weight:650;position:sticky;top:0;white-space:nowrap;z-index:1}
+.data-table tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+.data-table tbody tr:hover{background:rgba(96,165,250,.055)}
+.data-table td:nth-child(2){color:var(--text-body)}
+.col-nowrap{white-space:nowrap}
+.col-id{font-family:var(--font-display);font-weight:650;color:var(--accent)}
+.cell-list{list-style:none;margin:0;padding:0}
+.cell-list li{position:relative;padding-left:14px;margin:3px 0;line-height:1.55}
+.cell-list li:before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent)}
+.cell-muted{display:block;margin-top:5px;font-size:11.5px;color:var(--text-muted)}
+
+/* === raw HTML 视觉块（生成器原样透传，仅在此统一着色） === */
+.has-banner{background:linear-gradient(90deg,rgba(63,185,80,.13),rgba(63,185,80,.02));
+  border:1px solid rgba(63,185,80,.28);border-radius:var(--r-md);
+  padding:var(--s-3);margin:var(--s-3) 0;font-size:14px;line-height:1.7}
+.nod-banner{background:linear-gradient(90deg,rgba(139,149,165,.13),rgba(139,149,165,.02));
+  border:1px solid var(--border-default);border-radius:var(--r-md);
+  padding:var(--s-3);margin:var(--s-3) 0;font-size:14px;line-height:1.7}
+.pvp{background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--r-md);padding:var(--s-3);margin:var(--s-3) 0}
+.pvp h3{margin:0 0 var(--s-2)}
+.bar-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:12px}
+.bar-name{flex:0 0 190px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1 1 auto;height:8px;border-radius:999px;background:var(--bg-elevated);overflow:hidden}
+.bar-fill{display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--accent),var(--cyan))}
+.bar-val{flex:0 0 58px;text-align:right;color:var(--text-primary);font-family:var(--font-display)}
+details{background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--r-md);padding:12px 16px;margin:var(--s-2) 0}
+summary{cursor:pointer;color:var(--accent);font-size:13.5px;font-weight:600;outline:none}
+summary:hover{color:var(--cyan)}
+details[open] summary{margin-bottom:var(--s-2);padding-bottom:var(--s-1);border-bottom:1px solid var(--border-subtle)}
+
+/* === 页面最底端：Colophon 声明（降权脚注化） === */
+.site-footer{border-top:1px solid var(--border-subtle);margin-top:var(--s-section);
+  background:var(--bg-surface)}
+.site-footer__inner{max-width:1120px;margin:0 auto;padding:var(--s-4) var(--s-3) var(--s-3);
+  color:var(--text-footnote);font-size:11.5px;line-height:1.7}
+.site-colophon__meta{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:var(--s-2)}
+.site-colophon__label{color:var(--text-muted)}
+.site-colophon__disclaimer{margin:var(--s-2) 0;color:var(--text-footnote)}
+.site-colophon__details{margin:var(--s-2) 0;background:transparent;border:0;padding:6px 0}
+.site-colophon__summary{color:var(--text-muted);font-size:11.5px;font-weight:400}
+.site-colophon__log{color:var(--text-footnote);font-size:11.5px;line-height:1.75;padding-top:6px}
+.site-colophon__log div{margin:3px 0}
+.site-footer__bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;
+  margin-top:var(--s-3);padding-top:var(--s-2);border-top:1px solid var(--border-subtle);
+  color:var(--text-footnote);font-size:11px}
+
+/* === 首页专用 === */
+.home-hero{margin-bottom:var(--s-4)}
+.home-hero__title{font-family:var(--font-display);font-size:clamp(30px,4vw,42px);
+  color:var(--text-primary);letter-spacing:.4px}
+.home-hero__desc{color:var(--text-secondary);font-size:15px;margin-top:var(--s-1);max-width:760px}
+.stats-strip{display:flex;gap:var(--s-2);flex-wrap:wrap;margin:var(--s-3) 0}
+.stat-card{background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:var(--r-md);padding:14px 18px;min-width:104px;flex:1 1 auto}
+.stat-card__val{font-family:var(--font-display);font-size:24px;font-weight:700;
+  color:var(--accent);line-height:1.2}
+.stat-card__label{font-size:11.5px;color:var(--text-muted);margin-top:2px}
+.hero-card{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s-3);
+  border:1px solid rgba(96,165,250,.30);border-radius:var(--r-lg);
+  background:linear-gradient(135deg,rgba(96,165,250,.085),rgba(34,211,238,.02));
+  padding:var(--s-4);box-shadow:0 8px 34px rgba(96,165,250,.10)}
+.hero-card__content{min-width:0}
+.hero-card__eyebrow{font-size:12px;color:var(--cyan);letter-spacing:.5px;
+  display:flex;align-items:center;gap:8px}
+.hero-card__pulse{width:6px;height:6px;border-radius:50%;background:var(--cyan);
+  box-shadow:0 0 0 4px rgba(34,211,238,.12);animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(34,211,238,.12)}50%{box-shadow:0 0 0 7px rgba(34,211,238,.04)}}
+.hero-card__title{font-family:var(--font-display);font-size:clamp(20px,2.6vw,27px);
+  color:var(--text-primary);margin:var(--s-2) 0;line-height:1.35}
+.hero-card__summary{font-size:13.5px;color:var(--text-secondary);max-width:720px}
+.hero-card__meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s-2);
+  font-size:11.5px;color:var(--text-muted)}
+.btn-primary{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;
+  padding:12px 24px;font-size:14px;font-weight:650;color:#04121f;text-decoration:none;
+  border-radius:var(--r-md);background:linear-gradient(135deg,#60a5fa,#22d3ee);
+  transition:transform .16s var(--ease),filter .16s var(--ease)}
+.btn-primary:hover{color:#04121f;text-decoration:none;transform:translateY(-2px);filter:brightness(1.08)}
+.archive-toolbar{margin:var(--s-3) 0 var(--s-2)}
+.search-box{width:100%;max-width:360px;background:var(--bg-surface);
+  border:1px solid var(--border-subtle);border-radius:var(--r-sm);
+  padding:9px 14px;color:var(--text-body);font-size:13px;outline:none}
+.search-box:focus{border-color:var(--accent)}
+.search-box::placeholder{color:var(--text-muted)}
+.month-group{border:1px solid var(--border-subtle);border-radius:var(--r-md);
+  background:var(--bg-surface);margin-bottom:var(--s-2);overflow:hidden}
+.month-group__summary{display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;padding:14px 18px;color:var(--text-primary);font-weight:600;font-size:14px}
+.month-group__summary::-webkit-details-marker{color:var(--accent)}
+.month-group__count{font-size:11.5px;color:var(--text-muted);font-weight:400}
+.archive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:var(--s-2);padding:0 18px 18px}
+.archive-card{display:flex;flex-direction:column;background:var(--bg-elevated);
+  border:1px solid var(--border-subtle);border-radius:var(--r-md);padding:var(--s-2) var(--s-3);
+  text-decoration:none;transition:border-color .16s var(--ease),transform .16s var(--ease)}
+.archive-card:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+.archive-card__date{font-size:11.5px;color:var(--text-muted)}
+.archive-card__title{font-family:var(--font-display);font-size:15px;color:var(--text-primary);
+  margin:6px 0;line-height:1.45}
+.archive-card__excerpt{font-size:12.5px;color:var(--text-secondary);line-height:1.55;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.archive-card__footer{display:flex;align-items:center;justify-content:space-between;
+  gap:8px;margin-top:auto;padding-top:var(--s-2);font-size:11px;color:var(--text-muted)}
+.archive-card__cta{color:var(--accent)}
+.archive-dot{display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:var(--cyan);margin-right:6px;vertical-align:middle}
+.site-section-label{font-family:var(--font-display);font-size:clamp(19px,2.4vw,23px);
+  color:var(--text-primary);margin:var(--s-4) 0 var(--s-2)}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+@media(max-width:1080px){
+  .issue-layout{display:block;max-width:1120px}
+  .toc-rail{display:none}
+  .toc-bar{display:flex}
+}
+@media(max-width:640px){
+  .page-view{padding:var(--s-4) var(--s-2) var(--s-section)}
+  .site-header__inner{padding:0 var(--s-2)}
+  .hero-card{flex-direction:column;align-items:flex-start}
+  .archive-grid{grid-template-columns:1fr;padding:0 12px 12px}
+  .bar-name{flex-basis:120px}
+  .toc-bar{gap:5px}
+}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="site-header__inner">
+<a class="site-brand" href="/"><span class="site-brand__dot"></span>AI 日报</a>
+<div class="site-header__actions">
+<a class="header-btn" href="/">← 全部期数</a>
+<a class="header-btn" href="#top">↑ 回顶部</a>
+</div></div></header>
+<main id="top" class="page-view">
+<div class="issue-layout fade-up">
+<aside class="toc-rail" aria-label="章节目录">
+<div class="toc-rail__title">章节导航</div>
+<ul class="toc-rail__list">
+<li><a class="toc-rail__link is-active" href="#sec-1" data-toc-link="sec-1"><span class="toc-rail__num tabular">01</span><span>一、社区信源与 B 站专项</span></a></li>
+<li><a class="toc-rail__link" href="#sec-2" data-toc-link="sec-2"><span class="toc-rail__num tabular">02</span><span>二、DeepSeek 专项</span></a></li>
+<li><a class="toc-rail__link" href="#sec-3" data-toc-link="sec-3"><span class="toc-rail__num tabular">03</span><span>三、今日 15 条精选</span></a></li>
+<li><a class="toc-rail__link" href="#sec-4" data-toc-link="sec-4"><span class="toc-rail__num tabular">04</span><span>四、社区快讯</span></a></li>
+<li><a class="toc-rail__link" href="#sec-5" data-toc-link="sec-5"><span class="toc-rail__num tabular">05</span><span>五、评分价格与趋势</span></a></li>
+<li><a class="toc-rail__link" href="#sec-6" data-toc-link="sec-6"><span class="toc-rail__num tabular">06</span><span>六、AI 社会效益</span></a></li>
+<li><a class="toc-rail__link" href="#sec-7" data-toc-link="sec-7"><span class="toc-rail__num tabular">07</span><span>七、AI 经济效益</span></a></li>
+<li><a class="toc-rail__link" href="#site-colophon" data-toc-link="site-colophon"><span class="toc-rail__num tabular">↓</span><span>底部声明与数据源</span></a></li>
+</ul></aside>
+<article class="issue-main">
+<header class="issue-hero">
+<div class="issue-hero__kicker tabular">2026-12-30 · 第 124 期 · 15 条增量核验 · 约 15 分钟阅读</div>
+<h1 class="issue-hero__title">编码 Agent 权限重构与 Gemini 代码失窃：具身融资回温，政策锚定 2 万台落地</h1>
+<p class="issue-hero__subtitle">本期以 OpenCode v2.7.0 统一 Code Mode 权限、Qwen Code v0.34.0 双发与 Google 就 Gemini 4 代码失窃提交 SEC 8-K 为主线，追踪蚂蚁灵波 60 亿元 A 轮、智元 NORA 发布与上海「模塑申城」2.0 的 2 万台具身机器人量化目标；覆盖窗口 12-29 05:30 → 12-30 05:30 CST，全部条目经一手来源日期硬核验。</p>
+</header>
+<section class="tldr-card" aria-label="今日核心速览">
+<div class="tldr-card__label">TL;DR · 今日 3 条必读</div>
+<ol class="tldr-card__list">
+<li class="tldr-card__item"><span class="tldr-card__num tabular">01</span><span><strong>DeepSeek 有 D</strong>：判定依据为 12-29 15:25–15:59 官方状态页「网页/API 性能下降」（约 34 分钟，V4 Pro / V4.1 Flash API 与对话服务受影响，恢复约半小时后再现约 22 分钟，12 月累计第 10 次故障）及 GitHub 官方 Release dsh-v0.4.0-rc.2（19:27 CST）、dsh-v0.4.1-alpha.1（21:06 CST）。严格限定：有 D ≠ 新模型 / 官网新闻页条目 / 官方调价；官网新闻页仍最新 2026-09-10、API 更新日志仍最新 2026-12-25，llm-stats 491 条与 AA v5.1.1 40 条均以 1214 为在役最新。</span></li>
+<li class="tldr-card__item"><span class="tldr-card__num tabular">02</span><span><strong>AI Coding 工具链</strong>：OpenCode v2.7.0（16:51 CST）把内部 API 与网页抓取统一进 Code Mode 并令子智能体等待后台作业；Qwen Code 同日 09:00 / 15:47 CST 双发 v0.34.0 与 v0.34.1-preview.0；OpenClaw v2026.12.23（14:20 CST）以 183 项 PR 加固 Codex 沙箱 deny 优先级；Google 12-29 22:00 CST 披露 Gemini 4 Hydrogen/Carbon 代码副本被窃并提交 Form 8-K Item 1.05。</span></li>
+<li class="tldr-card__item"><span class="tldr-card__num tabular">03</span><span><strong>具身与社会经济账本</strong>：蚂蚁灵波 60 亿元 A 轮、智元 NORA（174cm/49kg/103 自由度）、上海「模塑申城」2.0（2028 年 2 万台具身机器人 / 8500 亿元）与元点 M1 5000 台交付同日落地；公安部刑侦局预警 AI 辅助攻击银企直联；12-29 A 股人工智能板块 +1.76%、主力净流入 46.76 亿元，高盛预计 2027 年底美国 AI 年化支出 1.4 万亿美元。</span></li>
+</ol></section>
+<nav class="toc-bar" aria-label="章节快速跳转"><span class="toc-bar__label">章节跳转</span>
+<a class="toc-bar__link" href="#sec-1">一、社区信源与 B 站专项</a>
+<a class="toc-bar__link" href="#sec-2">二、DeepSeek 专项</a>
+<a class="toc-bar__link" href="#sec-3">三、今日 15 条精选</a>
+<a class="toc-bar__link" href="#sec-4">四、社区快讯</a>
+<a class="toc-bar__link" href="#sec-5">五、评分价格与趋势</a>
+<a class="toc-bar__link" href="#sec-6">六、AI 社会效益</a>
+<a class="toc-bar__link" href="#sec-7">七、AI 经济效益</a>
+</nav>
+<section id="sec-1" class="section-block">
+<div class="section-heading"><h2 class="section-heading__title">一、社区信源监控与 B 站 UP 主专项</h2><span class="section-heading__meta tabular">今日一手线索 · 快于媒体</span></div>
+<h3>1.1 社区动态速览（按速度排序 · 交叉印证后定级）</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th class="col-nowrap">编号</th><th>平台 / 账号</th><th>核心线索与核验事实</th><th class="col-nowrap">时效（CST）</th><th class="col-nowrap">状态</th></tr></thead><tbody><tr><td class="col-nowrap">D-01</td><td>X / @elonmusk</td><td>称「Grok 4.8 觉得 Codebench v4 太简单，已建 v5」，14 分钟后澄清仅 SpaceX、Tesla 与受信任伙伴内部 Beta，无公开跑分</td><td class="col-nowrap">12-29 08:25 / 08:39</td><td class="col-nowrap">🔴 待验证（见 S6）</td></tr><tr><td class="col-nowrap">D-02</td><td>Hacker News / X 技术讨论</td><td>质疑 Google 8-K 未明确排除模型权重外泄；官方博客与 SEC 文件均只称「代码副本」</td><td class="col-nowrap">12-29 22:00 后</td><td class="col-nowrap">🔴 待验证（见 S7）</td></tr><tr><td class="col-nowrap">D-03</td><td>GitHub Releases / deepseek-ai</td><td><code class="inline-code">dsh-v0.4.0-rc.2</code>（19:27）与 <code class="inline-code">dsh-v0.4.1-alpha.1</code>（21:06）连发，强化长会话性能检测与工程质量测试</td><td class="col-nowrap">12-29 19:27 / 21:06</td><td class="col-nowrap">✅ 确证</td></tr><tr><td class="col-nowrap">D-04</td><td>X / 中文开发者社区</td><td>据 Harness rc.2 发布规律推测「V4.1 Pro 年内发布」，8 次 rc.2 中 6 次伴随新模型</td><td class="col-nowrap">12-29 下午</td><td class="col-nowrap">🔴 待验证（见 S8）</td></tr><tr><td class="col-nowrap">D-05</td><td>GitHub Trending / 日榜</td><td><code class="inline-code">thisnick/agent-wechat</code> 单日 +1,875★、<code class="inline-code">BitterSecurity/Decepticon</code> +2,514★、<code class="inline-code">0x0funky/agent-sprite-forge</code> +2,028★</td><td class="col-nowrap">12-30 05:31</td><td class="col-nowrap">✅ 确证</td></tr><tr><td class="col-nowrap">D-06</td><td>B 站字幕 / 社区快讯</td><td>本期三位监控 UP 主窗口内均无新视频，社区侧无字幕增量可交叉印证</td><td class="col-nowrap">12-30 05:31</td><td class="col-nowrap"><span class="pill pill--muted">中性背景</span></td></tr></tbody></table></div>
+<h3>1.2 B 站 UP 主专项（仅消费已落盘字幕产物 · 24h 硬核验）</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>UP 主</th><th>视频标题（含 BV 号）</th><th>发布时间（由时间戳换算）</th><th class="col-nowrap">字幕</th><th>时效判定</th><th>字幕提炼要点</th></tr></thead><tbody><tr><td>黑鸦Heya</td><td>过去 24h 无新视频</td><td>—</td><td class="col-nowrap">—</td><td>⚪ 超出窗口</td><td>无窗口内投稿，不复用历史字幕</td></tr><tr><td>Icyの狼</td><td>过去 24h 无新视频</td><td>—</td><td class="col-nowrap">—</td><td>⚪ 超出窗口</td><td>无窗口内投稿</td></tr><tr><td>无机酸-_-</td><td>过去 24h 无新视频</td><td>—</td><td class="col-nowrap">—</td><td>⚪ 超出窗口</td><td>平台侧未解析到投稿卡片，如实披露展示异常</td></tr></tbody></table></div>
+<blockquote><p><strong>社区交叉验证</strong>：本期窗口内 B 站侧 0 个新视频 / 0 行有效字幕，对媒体侧<strong>未补足任何增量</strong>；历史最近带字幕投稿对应 12-28 09:21:38 发布，早于窗口起点 05:30（12-29）之前且上一期已消费，一律不复用、不回填。字幕由平台自动生成，已按上下文校正同音错字；本窗口无校正条目，严格区分新闻内容与个人作品，对外仅标注 UP 主名称。</p></blockquote>
+<blockquote><p><strong>一手实测数据专表与反直觉点</strong>：本期 0 行有效字幕，无一手实测价格 / 速度 / token 账单 / 基准分可入表，量化专表与反直觉点均标「不适用」，不与 §5.4 的 20:1 自算性价比表混算。</p></blockquote>
+</section>
+<section id="sec-2" class="section-block">
+<div class="section-heading"><h2 class="section-heading__title">二、DeepSeek 24 小时专项</h2><span class="section-heading__meta tabular">今日有 D · 多源核验</span></div>
+<div class="has-banner">
+<strong>✅ 今日有 D</strong> — 窗口内可核验动态共 3 组：官方状态页两次性能下降、Harness 两个官方 Release、社区 V4.1 Pro 传闻（降待验证）。严格限定：有 D ≠ 新模型 / 官网新闻页条目 / 官方调价。
+</div>
+<h3>2.1 官方一手核验（年份铁律）</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>核验项</th><th>官方现场结果</th><th>判定</th></tr></thead><tbody><tr><td>官网新闻页</td><td>10 条，最新 <strong>2026-09-10</strong> V4.1 Flash；历史真实日期含 2025-09-22（V3.1 Terminus）、2025-09-29（V3.2-Exp）、2025-12-01（V3.2 正式版 / Speciale）、2026-04-24（V4 预览版）</td><td>⚪ 窗口内无新条目</td></tr><tr><td>页面 <code class="inline-code">now</code> 字段</td><td><code class="inline-code">$D2026-12-28T11:51:13.406Z</code> 为 SSR 渲染时间，非发布日期</td><td>⚪ 不作发布日期依据</td></tr><tr><td>API Change Log</td><td>最新 <strong>2026-12-25</strong>「Search API 支持图片搜索」，上期已计；<code class="inline-code">news/news261229</code> 为 Page Not Found</td><td>⚪ 窗口内无新增</td></tr><tr><td>官方服务状态页</td><td><strong>12-29 15:25–15:59</strong>「网页/API 性能下降」，影响 V4 Pro API、V4.1 Flash API、对话服务，约 34 分钟；随后约半小时二次性能下降约 22 分钟；12 月累计 10 次故障</td><td>✅ 确证（窗口内）</td></tr><tr><td>GitHub Releases</td><td><code class="inline-code">deepseek-ai/DeepSeek-Harness</code>：<strong>12-29 19:27</strong> <code class="inline-code">dsh-v0.4.0-rc.2</code>、<strong>12-29 21:06</strong> <code class="inline-code">dsh-v0.4.1-alpha.1</code></td><td>✅ 确证（窗口内）</td></tr><tr><td>矛盾自检</td><td>llm-stats 491 条、AA v5.1.1 40 条、LiveBench 12-16 快照一致以 <strong>V4.1-Flash-1214</strong> 为在役最新，未收录任何 12-29 新模型</td><td>✅ 与「有 D ≠ 新模型」自洽</td></tr></tbody></table></div>
+<h3>2.2 窗口内逐条核验</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th class="col-nowrap">编号</th><th>窗口内说法</th><th>真实日期与一手来源</th><th class="col-nowrap">置信度</th></tr></thead><tbody><tr><td class="col-nowrap">D-1</td><td>12-29 下午「DeepSeek 崩了」上热搜，网页与 API 性能下降</td><td><strong>12-29 15:25–15:59</strong> 官方状态页；澎湃新闻、IT之家、凤凰网科技、腾讯新闻多源交叉；随后二次下降约 22 分钟，12 月第 10 次故障</td><td class="col-nowrap">✅ 确证</td></tr><tr><td class="col-nowrap">D-2</td><td>Harness 连发 rc.2 与 0.4.1-alpha.1，强化长会话性能检测与统一工程质量测试</td><td><strong>12-29 19:27 / 21:06</strong> GitHub 官方 Release；快科技 12-29 解读</td><td class="col-nowrap">✅ 确证</td></tr><tr><td class="col-nowrap">D-3</td><td>社区由 rc.2 发布规律推测 V4.1 Pro 年内发布</td><td><strong>12-29 下午</strong>快科技 / 社区外推；无官方公告、无模型权重或文档落地</td><td class="col-nowrap">🔴 待验证（S8）</td></tr><tr><td class="col-nowrap">D-4</td><td>官网常驻 V3.2 横幅、版权年份、聚合站 <code class="inline-code">Updated</code> 时间戳</td><td>静态展示 / 渲染时间，非发布日期，一律剔除</td><td class="col-nowrap"><span class="pill pill--muted">已剔除</span></td></tr></tbody></table></div>
+</section>
+<section id="sec-3" class="section-block">
+<div class="section-heading"><h2 class="section-heading__title">三、今日 15 条精选</h2><span class="section-heading__meta tabular">AI Coding 8 · 具身智能 7</span></div>
+<h3>▍AI Coding（8 条）</h3>
+<div class="news-list"><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">1</span>OpenCode v2.7.0 重构 Code Mode：统一内部 API 与 fetch，子智能体与后台作业同步</h3><span class="pill pill--confirmed">确证</span></div><p class="news-card__body">12-29 16:51 CST，Anomaly 在 GitHub 发布 <code class="inline-code">v2.7.0</code>（<code class="inline-code">v2.6.7...v2.7.0</code>）。脚本可通过 <code class="inline-code">fetch("opencode:///api/...")</code> 调用白名单路由并受新 <code class="inline-code">opencode_api</code> 权限（plan 默认拒绝）约束；独立 <code class="inline-code">webfetch</code> 合并进 Code Mode <code class="inline-code">fetch()</code>（带 AbortSignal、Shell 默认 10 分钟超时）；子智能体汇报前等待后台作业完成，<code class="inline-code">persistent: true</code> 保活长驻服务，压缩检查点保留子智能体与活跃作业；<code class="inline-code">subagent_join</code>、<code class="inline-code">litellm_gateways</code> 等 5 项实验特性转正。</p><div class="news-card__why"><span class="news-card__why-label">关注原因</span>把「工具面碎片化 + 孤儿后台作业」这一多智能体编排的两大工程痛点收进单一权限模型，旧自定义 Agent 若禁用 <code class="inline-code">execute</code> 需显式放行才能继续抓取 URL，属升级前必查的破坏性边界。</div><footer class="news-card__meta tabular"><span>来源：<a href="https://github.com/anomalyco/opencode/releases/tag/v2.7.0">anomalyco/opencode Release</a>、AICoder 12-29 报道</span><span>时效：2026-12-29 16:51 CST</span><span>分类：AI Coding</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">2</span>Qwen Code v0.34.0 与 v0.34.1-preview.0 同日双发：Managed Git 引擎与推理强度配置</h3><span class="pill pill--confirmed">确证</span></div><p class="news-card__body">12-29 09:00 CST 发布 <code class="inline-code">v0.34.0</code>（55 项新特性、37 项修复、5 项性能优化，官方标注无已知破坏性变更），含 <code class="inline-code">create_sub_session</code> 指定 reasoning effort、缓存已验证工作区 PR 列表、桌面端任务托盘中心；15:47 CST 再发 <code class="inline-code">v0.34.1-preview.0</code>，补入授权工作区/会话 Git 发现、空闲 worker 释放与首轮 yield gate。</p><div class="news-card__why"><span class="news-card__why-label">关注原因</span>一天内完成「稳定版 + 预发布」双轨推进，把会话级推理预算与托管 Git 缓存前置到 Agent 服务层，直接影响长会话的额度与账单可预测性。</div><footer class="news-card__meta tabular"><span>来源：<a href="https://github.com/QwenLM/qwen-code/releases">QwenLM/qwen-code Releases</a>、DevAgentRadar 12-29 简报</span><span>时效：2026-12-29 09:00 / 15:47 CST</span><span>分类：AI Coding</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">3</span>Google 披露 Gemini 4 代码被窃，Alphabet 向 SEC 提交 Item 1.05 重大网络安全事件报告</h3><span class="pill pill--confirmed">确证</span></div><p class="news-card__body">12-29 22:00 CST，Google 安全工程副总裁 Heather Adkins 与 Google Cloud CISO Chris Betz 发布博客，Alphabet 同日提交 Form 8-K（Item 1.05，事件日 12-24/25）。攻击者利用涉及员工凭证的漏洞侵入独立云端测试环境，复制已公开发布的 Gemini 4 Hydrogen 与 Gemini 4 Carbon 部分版本<strong>代码副本</strong>；官方称未见模型篡改、内鬼、客户/用户/训练数据外泄，亦未见其他含未发布下一代模型被访问，产品运营正常。</p><div class="news-card__why"><span class="news-card__why-label">关注原因</span>这是前沿模型代码成为高价值攻击目标的标志性监管披露；官方博客与 SEC 文件均未说明代码体量及是否含模型权重，权重边界仍是社区争议焦点（见 S7），对模型供应链安全与防蒸馏治理有直接外溢。</div><footer class="news-card__meta tabular"><span>来源：<a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment">Google 安全博客</a>、Alphabet Form 8-K、CNBC/Yahoo Tech 12-29</span><span>时效：2026-12-29 22:00 CST（事件 12-24/25）</span><span>分类：AI Coding</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">4</span>OpenClaw v2026.12.23 稳定版：183 项 PR 加固 Codex 沙箱与 ACP 容错</h3><span class="pill pill--confirmed">确证</span></div><p class="news-card__body">12-29 14:20 CST 发布稳定版（183 项 PR、25 个直接提交、69 位贡献者）。托管 Codex 沙箱严格遵循 deny 拒绝规则（即使其他路径放行仍禁读写，#233647）；检测到 POSIX Shell 隐藏分隔符时按策略审批或阻断（#233602）；插件在会话摘要/重置前读取消息须显式获批 <code class="inline-code">contracts.conversationAccess</code> 权限（#233786）；ACP 增加 48 小时运行容错。</p><div class="news-card__why"><span class="news-card__why-label">关注原因</span>把「沙箱拒绝优先级」和「隐式会话读取权限」写成显式契约，是个人 AI 智能体平台从功能堆叠走向权限治理的关键一步，对自托管 Agent 的安全配置有直接参考价值。</div><footer class="news-card__meta tabular"><span>来源：<a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.23">openclaw/openclaw Release</a>、AICoder 12-29</span><span>时效：2026-12-29 14:20 CST</span><span>分类：AI Coding</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">5</span>Sand.ai 开源 482B 音视频模型 MAGI-2，vLLM-Omni 首日适配降峰值显存 48.4%</h3><span class="pill pill--confirmed">确证</span></div><p class="news-card__body">12-29 10:28 CST，Sand.ai 在 Hugging Face 与 GitHub 以 MAGI Model Community License v1.0 开源 482B 参数（单 token 激活约 26.7B）原生音画扩散模型 MAGI-2 权重与推理代码，10:31 CST 补 SGLang 配方；同日 10:28 CST vLLM-Omni 合入 PR #13235 并发布首日基准：8× B300 生成 10 秒 720p 视频，FlashInfer 路由专家由 BF16 切 NVFP4，单卡峰值 PyTorch 显存由 173.42 GiB 降至 89.41 GiB（-48.4%），耗时 111.58 秒；Sol-Attn 在 8× RTX PRO 6000 上三类提示几何平均提速 1.53 倍。非商用免费、商用需授权。</p><div class="news-card__why"><span class="news-card__why-label">关注原因</span>把 480B 级原生音画模型的推理门槛压到 8 卡 H100/H200 分层卸载可跑，且公开了失败项（H100/H200/B200 混合参考提示变慢），为自托管多模态推理提供了可复核的工程基线。</div><footer class="news-card__meta tabular"><span>来源：<a href="https://www.cnstock.com/commonDetail/849023">上证报 12-29</a>、<a href="https://vllm.ai/blog/2026-12-29-magi2-day0">vLLM 官方博客</a>、AICoder 12-29</span><span>时效：2026-12-29 10:28 / 10:31 CST</span><span>分类：AI Coding</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">6</span>Kimi Code 1.9.0 canary 双端迭代与 npm 2.12.0-canary 同步发布</h3><span class="pill pill--likely">大概率</span></div><p class="news-card__body">12-29 20:00 CST，MoonshotAI/kimi-code 发布桌面端 <code class="inline-code">kimi-code-desktop@1.9.0-canary.20261229114131-0f78be8</code>；同日 10:18 CST 发布 <code class="inline-code">@moonshot-ai/kimi-code@2.12.0-canary.20261229020126-ad911e3</code>。官方 Release 条目以构建来源与发布流水线信息为主，未附完整变更说明。</p><div class="news-card__why"><span class="news-card__why-label">关注原因</span>与 12-29 上线的 Kimi K3.2 Flash 五档推理强度形成客户端侧配套，桌面端与 npm 包同日双轨 canary 说明 1.9.0 正式版临近；因缺少逐项 Release Notes，功能细节不宜外推。</div><footer class="news-card__meta tabular"><span>来源：<a href="https://github.com/MoonshotAI/kimi-code/releases">MoonshotAI/kimi-code Releases</a>、DevAgentRadar 12-29 简报</span><span>时效：2026-12-29 10:18 / 20:00 CST</span><span>分类：AI Coding</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">7</span>Agent WeChat v4.18 为 AI 智能体增加 ClawBot 群聊，单日登 GitHub 日榜 +1,875★</h3><span class="pill pill--likely">大概率</span></div><p class="news-card__body">12-29 14:04 CST 收录的 <code class="inline-code">thisnick/agent-wechat</code> 发布 v4.18，开源桌面微信客户端替代支持 CLI、API 与 AI 智能体接入，新增 ClawBot 群聊能力；12-30 05:31 CST 现场抓取 GitHub 日榜显示该项目单日 +1,875★。</p><div class="news-card__why"><span class="news-card__why-label">关注原因</span>即时通讯入口正成为个人 Agent 的天然任务分发面，日榜高增量反映开发者对「在既有聊天流中派活」的强需求；非官方客户端的合规与账号风险需自行评估。</div><footer class="news-card__meta tabular"><span>来源：<a href="https://github.com/thisnick/agent-wechat">thisnick/agent-wechat</a>、AI/TLDR 12-29、GitHub Trending 日榜</span><span>时效：2026-12-29 14:04 CST / 12-30 05:31 CST</span><span>分类：AI Coding</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">8</span>GitHub 日/周趋势双榜：红队自主渗透与 Agent 技能编排并列主线</h3><span class="pill pill--confirmed">确证</span></div><p class="news-card__body">12-30 05:31 CST 现场抓取，日榜 <code class="inline-code">BitterSecurity/Decepticon</code>（红队自主渗透 Agent）+2,514★、<code class="inline-code">0x0funky/agent-sprite-forge</code> +2,028★、<code class="inline-code">thisnick/agent-wechat</code> +1,875★、<code class="inline-code">Panniantong/Agent-Reach</code> +1,682★；周榜 <code class="inline-code">nextlevelbuilder/ui-ux-pro-max-skill</code> +8,272★、<code class="inline-code">kalil0321/reverse-api-engineer</code> +7,825★、<code class="inline-code">NVIDIA/NOCA</code> +7,304★、<code class="inline-code">Leonxlnx/cinetic</code> +6,968★、<code class="inline-code">Thysrael/Horizon</code> +6,163★。<code class="inline-code">google/GNM</code>（参数化人体模型与感知栈）周榜 +5,340★。</p><div class="news-card__why"><span class="news-card__why-label">关注原因</span>日榜由「安全自动化 + 通讯入口」驱动，周榜由「可复用技能 + 反向 API 工程 + 隔离计算机操作」主导，与 §3 的 OpenCode / OpenClaw 权限收紧形成同一趋势的两面；双窗口增量星不可相加（详见 §5.5）。</div><footer class="news-card__meta tabular"><span>来源：GitHub Trending 日榜 / 周榜（双窗口现场抓取）</span><span>时效：2026-12-30 05:31 CST</span><span>分类：AI Coding</span></footer></article></div>
+<h3>▍具身智能（7 条）</h3>
+<div class="news-list"><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">9</span>蚂蚁灵波完成 60 亿元 A 轮融资，20 余家机构押注「具身原生」基础模型</h3><span class="pill pill--confirmed">确证</span></div><p class="news-card__body">12-29 10:05 CST，蚂蚁灵波科技全员信宣布完成 60 亿元 A 轮融资，20 余家产业与财务机构参投（中国电信人工智能基金、汇川产投、蓝思科技、深创投、君联资本、北京机器人基金、中信证券投资等，蚂蚁集团持续参投），资金用于具身原生基础模型研发与商业化落地。公司已适配宇树、智元、乐聚等 17 家厂商 20 多种构型；LingBot-VLA 2.0 预训练融入 6 万小时真实数据，LingBot 系列开源模型 GitHub Star 超 3.3 万、下载量超 220 万次。</p><div class="news-card__why"><span class="news-card__why-label">关注原因</span>这是 2026 年末具身智能赛道最大单笔融资之一，资本从本体/零部件明确转向「机器人通用大脑」；在 11 月行业单月融资降至 67.2 亿元的降温背景下，头部集中度进一步抬升。</div><footer class="news-card__meta tabular"><span>来源：<a href="https://www.163.com/dy/article/LFALJTSK051180F7.html">蚂蚁灵波全员信（12-29）</a>、<a href="https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&amp;id=SN20261229151810b6324a23">金融时报 12-29</a>、花城+ 12-29</span><span>时效：2026-12-29 10:05 CST</span><span>分类：具身智能</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">10</span>智元发布超拟人机器人 NORA：174cm / 49kg / 103 自由度，概念版商用预计 2027 年</h3><span class="pill pill--confirmed">确证</span></div><p class="news-card__body">12-29 下午，智元（AGIBOT）发布 NORA（诺拉），定位「全球首个具身偶像」。身高 174cm、体重 49kg，含 21 自由度灵巧手共 103 个自由度（行业首个全身自由度破百的超拟人机器人）；MyoDrive 拟人肌腱动力系统单关节峰值推力 8000N（约自身体重 16 倍）、瞬时速度 550mm/s；SlimJoint 超薄一体化关节；29 个头部自由度与 40 余组面部肌群可呈 30 余种微表情，响应 &lt;200ms；20 麦 720° 听觉（中文唤醒率 99.33%、声源方向识别 97.31%）、激光雷达与 720° 六路视觉（最远避障 15m、最低 5mm）；AGILE 全身运控 + WITA-Omni 全模态交互 + GO-3 Preview 作业智能。本次为概念版，商用版预计 2027 年，定价未公布。</p><div class="news-card__why"><span class="news-card__why-label">关注原因</span>把高动态运控、全双工多模态交互与精细操作装进纤细拟人本体，标志具身智能从工厂工位向文娱/零售「面对面服务」延伸；但发布会实机演示以弹钢琴与视频片段为主，量产供应链与定价仍是未解项。</div><footer class="news-card__meta tabular"><span>来源：<a href="https://www.agibot.com/news/newsroom/agibot-unveils-nora-an-advanced-ai-powered-hyper-vb4epx">AGIBOT 官方新闻稿</a>、<a href="https://www.cnstock.com/commonDetail/849016">上证报 12-29</a>、澎湃新闻 12-29</span><span>时效：2026-12-29 下午 CST</span><span>分类：具身智能</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">11</span>上海发布「模塑申城」2.0：2028 年推动 2 万台具身机器人实景应用、产业规模超 8500 亿元</h3><span class="pill pill--confirmed">确证</span></div><p class="news-card__body">12-29 上午，上海市政府新闻通气会介绍《上海市关于深入推进「模塑申城」加快智能经济发展的实施方案》，围绕基础支撑、智能原生新业态、「人工智能+」应用、创新生态提出 16 项重点任务。到 2028 年重点领域智能体应用普及率达 85%、培育标志性智能原生产品与服务 100 个以上、推动 2 万台具身智能机器人实景应用、孵化 AI 相关创新企业 3000 家以上、多款新型智能终端出货超千万台、带动产业规模超 8500 亿元；延续并加大算力券/模型券/语料券，建设面向智能体的词元工厂，攻关十万亿参数级基础模型，延伸至智能原生医院、政务智能体、城市治理与养老托育。</p><div class="news-card__why"><span class="news-card__why-label">关注原因</span>首个把「2 万台具身机器人实景应用」写成省级量化目标的政策，配套词元工厂与 RaaS（结果即服务）商业模式，为具身与智能体从试点走向采购提供了明确的需求侧锚点。</div><footer class="news-card__meta tabular"><span>来源：<a href="https://sh.people.com.cn/n2/2026/1229/c134768-41793266.html">人民网上海 12-29</a>、<a href="https://www.stdaily.com/web/gdxw/2026-12/29/content_638143.html">科技日报 12-29</a></span><span>时效：2026-12-29 上午 CST</span><span>分类：具身智能</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">12</span>云深处科技完成近 5 亿元新一轮融资，加码四足产线与人形/轮足商业化</h3><span class="pill pill--likely">大概率</span></div><p class="news-card__body">12-29 披露，「杭州六小龙」之一云深处科技完成近 5 亿元人民币新一轮融资，达晨财智、国新基金联合领投，北京机器人基金、前海母基金、央视融媒体基金、富浙基金、华映资本、物产中大投资等跟投，老股东钧山资本、方广资本、爱施德智城基金参投；资金用于四足机器人产线扩建、人形与轮足机器人研发及高端人才引进。</p><div class="news-card__why"><span class="news-card__why-label">关注原因</span>四足机器人是当前具身智能中现金流与交付最成熟的形态之一，本轮资金明确指向「量产扩建 + 新品类商业化」，与同日蚂蚁灵波的「大脑」路线形成软硬分层。</div><footer class="news-card__meta tabular"><span>来源：<a href="https://www.aastocks.com/share/news/hk/NOW.1452037/?l=chn&amp;ns=HK6&amp;s=00381">AAStocks 12-29</a>、公司披露</span><span>时效：2026-12-29 14:29（行情数据时间）</span><span>分类：具身智能</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">13</span>元点机器人 M1 完成全球首个 5000 台消费级人形机器人量产交付</h3><span class="pill pill--likely">大概率</span></div><p class="news-card__body">12-29，乐享科技旗下元点机器人在苏州举行 M1 人形机器人 5000 台量产下线交付仪式；M1 于 10 月开启批量交付，已率先部署进入幼儿园、康养机构、家庭等场景。</p><div class="news-card__why"><span class="news-card__why-label">关注原因</span>消费级人形机器人首次出现 5000 台量级交付口径，验证「教育/康养/家庭」轻量场景的供应链能力；但交付量不等于终端活跃使用率，后续复购与售后成本仍需跟踪。</div><footer class="news-card__meta tabular"><span>来源：<a href="https://www.cls.cn/subject/1309">科创板日报 12-29 21:14</a></span><span>时效：2026-12-29 21:14 CST</span><span>分类：具身智能</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">14</span>橡鹿机器人接近完成数亿元新融资，年内累计融资超 1 亿美元</h3><span class="pill pill--likely">大概率</span></div><p class="news-card__body">12-29 09:41 财联社报道，烹饪机器人龙头橡鹿机器人接近完成新一轮数亿元融资，为 7 个月内第二笔，年内融资总计超 1 亿美元。</p><div class="news-card__why"><span class="news-card__why-label">关注原因</span>具身智能在垂直餐饮场景的细分龙头持续获得资本加注，说明投资逻辑正从「通用人形想象空间」转向「单场景可交付 ROI」；「接近完成」为进行中表述，交割状态待核。</div><footer class="news-card__meta tabular"><span>来源：<a href="https://www.cls.cn/subject/1309">财联社 12-29 09:41</a></span><span>时效：2026-12-29 09:41 CST</span><span>分类：具身智能</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">15</span>财联社「具身智能，该对账了」：一级市场估值下修，2027 进入订单分化验证期</h3><span class="pill pill--likely">大概率</span></div><p class="news-card__body">12-29 12:51 财联社刊发《具身智能，该「对账」了｜预见 2027 新动能》，指出 2026 年具身智能一级市场估值下修，机构审视核心转向持续性商业化订单与客户复购；主流人形机器人平均无故障工作时间（MTBF）与成熟工业机械臂仍有差距，产业链存在瓶颈；预计 2027 年行业由「量产预热」转入商业化验证与订单分化阶段。</p><div class="news-card__why"><span class="news-card__why-label">关注原因</span>与同日 60 亿元融资、5000 台交付形成鲜明的「热钱 vs 账本」对照，MTBF 与复购率将是判断 2027 年出清与洗牌的核心指标，可与环境喧闹的一级市场读数交叉阅读。</div><footer class="news-card__meta tabular"><span>来源：<a href="https://www.cls.cn/subject/1309">财联社 12-29 12:51</a></span><span>时效：2026-12-29 12:51 CST</span><span>分类：具身智能</span></footer></article></div>
+</section>
+<section id="sec-4" class="section-block">
+<div class="section-heading"><h2 class="section-heading__title">四、社区快讯（待验证）</h2><span class="section-heading__meta tabular">单源存疑 / 旧闻剔除</span></div>
+<blockquote><p>社区单源爆料一律标「待验证」；窗口内剔除的旧闻、口径纠偏与不适用项统一标「已剔除 / 已纠偏 / 中性」，不计入 15 条精选。</p></blockquote>
+<div class="news-list"><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">S1</span>腾讯混元开源 Hypa 并发布 Hy4-Hypa：五接口复用 Coding Agent Harness</h3><span class="pill pill--muted">已剔除 / 已纠偏</span></div><p class="news-card__body">多家媒体于 12-29 集中报道，但 AIbase、站长之家与腾讯新闻均明示<strong>官方公布日为 12-28</strong>，早于本期窗口起点 12-29 05:30 CST，且上一期已作背景处理；不得按 12-29 新发重复计入 15 条精选。</p><footer class="news-card__meta tabular"><span>来源：AIbase / 站长之家 / 腾讯新闻 12-29（均标注 12-28 首发）</span><span>时效：2026-12-28（窗口外）｜处理：纠偏降级为背景</span><span>分类：社区快讯</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">S2</span>Codex Cloud 新增 iPhone / iPad 应用实时预览</h3><span class="pill pill--muted">已剔除 / 已纠偏</span></div><p class="news-card__body">OpenAI 开发者官方账号 @OpenAIDevs 于 <strong>12-28 18:38 UTC = 12-29 02:38 CST</strong> 宣布，早于窗口起点 2 小时 52 分；12-29 全天为媒体二次发酵，按新发口径剔除。</p><footer class="news-card__meta tabular"><span>来源：@OpenAIDevs、凤凰网科技 / 爱范儿 / 机器之心 12-29</span><span>时效：2026-12-29 02:38 CST（窗口外）</span><span>分类：社区快讯</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">S3</span>FastAPI 0.169.0 内置 MCP 服务器支持（app.mcp()）</h3><span class="pill pill--muted">已剔除 / 已纠偏</span></div><p class="news-card__body">官方 Release 为 <strong>12-27 20:53 CST</strong>（0.169.1 于 12-28 04:43 CST 跟进修复参数校验），均早于本期窗口；12-29 的 AI/TLDR 收录属聚合延迟，不作为当日新发。</p><footer class="news-card__meta tabular"><span>来源：FastAPI 官方 Release / 官方文档、开发者摘要 12-29</span><span>时效：2026-12-27 20:53 CST（窗口外）</span><span>分类：社区快讯</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">S4</span>Kimi K3.2 Flash API 上线 / Pydantic AI v2.85.0 / Kilo Code JetBrains v7.2.1</h3><span class="pill pill--muted">已剔除 / 已纠偏</span></div><p class="news-card__body">Kimi 开放平台于 <strong>12-28 晚</strong>宣布 K3.2 Flash API（五档推理强度、¥2/¥8 每百万 Token、缓存命中 ¥0.04）；Pydantic AI v2.85.0 为 <strong>12-28 17:07 UTC = 12-29 01:07 CST</strong>；Kilo Code JetBrains <code class="inline-code">v7.2.1</code> 为 <strong>12-28 14:39 UTC = 12-28 22:39 CST</strong>。三者均落在上一期窗口，12-29 仅媒体或聚合站复读。</p><footer class="news-card__meta tabular"><span>来源：北京商报 / 环球网 12-29、DevAgentRadar 12-29</span><span>时效：2026-12-28（窗口外）｜处理：旧闻剔除</span><span>分类：社区快讯</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">S5</span>Blood 0.0.26 发布日口径冲突</h3><span class="pill pill--muted">已剔除 / 已纠偏</span></div><p class="news-card__body">AI/TLDR 将 Blood 0.0.26 记为 12-29 15:36 UTC，但第三方榜单按 12-29 10:49 UTC 的「15 小时前」反推约 12-28 19:49 UTC（即 12-29 03:49 CST，早于窗口起点）；发布日口径冲突且缺少单一官方时间戳，按时效硬核验剔除精选。</p><footer class="news-card__meta tabular"><span>来源：blood-lang.org Changelog、AI/TLDR 12-29、bestofgithub.dev 12-29</span><span>时效：2026-12-28/29 口径不一致｜处理：剔除</span><span>分类：社区快讯</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">S6</span>马斯克称 Grok 4.8 让 Codebench v4「太简单」、已建 v5</h3><span class="pill pill--pending">待验证</span></div><p class="news-card__body">12-29 08:25 / 08:39 CST @elonmusk 在 X 连续回复两条帖子，称已建 Codebench v5，14 分钟后澄清「目前仅在 SpaceX、Tesla 及受信任合作伙伴内部 Beta 测试」，<strong>未公布公开日期、跑分数字或评测方法</strong>；缺第三方复现与官方基准报告，不能作为已确认能力事实。</p><footer class="news-card__meta tabular"><span>来源：@elonmusk X 帖（经 AICoder 12-29 收录）</span><span>时效：2026-12-29 08:25 / 08:39 CST｜缺哪一方验证：xAI 官方基准报告与独立评测方</span><span>分类：社区快讯</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">S7</span>Google 8-K 未明确排除模型权重外泄</h3><span class="pill pill--pending">待验证</span></div><p class="news-card__body">Google 官方博客与 Alphabet Form 8-K 均只提「copies of code from versions of two widely available AI models」，未说明代码范围、体量，也未明确排除权重；Hacker News 与 X 上有工程师据此质疑为何触发 Item 1.05 最高级别重大网络安全事件披露。<strong>目前无官方实锤</strong>，不得写成「权重被盗」。</p><footer class="news-card__meta tabular"><span>来源：Hacker News / X 技术讨论 12-29（经新智元、Yahoo Tech 汇总）</span><span>时效：2026-12-29 22:00 后｜缺哪一方验证：Google / Alphabet 对权重范围的正式澄清</span><span>分类：社区快讯</span></footer></article><article class="news-card"><div class="news-card__head"><h3 class="news-card__title"><span class="news-card__idx tabular">S8</span>DeepSeek V4.1 Pro「年内发布」传闻</h3><span class="pill pill--pending">待验证</span></div><p class="news-card__body">快科技 12-29 据 <code class="inline-code">dsh-v0.4.0-rc.2</code> 发布规律（8 次 rc.2 中 6 次伴随新模型）推测未来 24~28 小时或年底前发布 V4.1 Pro，并叠加同日服务中断作「算力调优」信号；<strong>纯规律外推、社区单源</strong>，官网新闻页与 API 更新日志均无对应条目，三口径榜单亦无新模型。</p><footer class="news-card__meta tabular"><span>来源：快科技 / 凤凰网科技 12-29</span><span>时效：2026-12-29 下午｜缺哪一方验证：DeepSeek 官方公告或 Release</span><span>分类：社区快讯</span></footer></article></div>
+</section>
+<section id="sec-5" class="section-block">
+<div class="section-heading"><h2 class="section-heading__title">五、三口径能力评分、价格与 GitHub 趋势</h2><span class="section-heading__meta tabular">左对齐 · 语义状态区分</span></div>
+<blockquote><p>三口径现场直采；榜单「摄入日 / Updated / Last checked」与模型发布日分列，不混算。左对齐、语义状态区分；20:1 混合价为<strong>本报告自算口径</strong>。</p></blockquote>
+<h3>5.1 LiveBench 2.0（本期未刷新 · 沿用 12-16 已核验快照）</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>项目</th><th>现场核验结果</th></tr></thead><tbody><tr><td>主站可达性</td><td><code class="inline-code">livebench.ai/#/</code> 返回 <strong>889 字节</strong> SPA 壳 HTML，逐行数据端点不可用；<strong>本期未刷新</strong>，不伪造逐行新分数</td></tr><tr><td>沿用快照</td><td><strong>Release 2026-12-16 / 7 维度 / 34 行</strong>：榜首 <strong>Gemini 4 Neon 85.7</strong>，<strong>DeepSeek V4.1-Flash-1214 70.2 / 约 $0.161 每任务</strong></td></tr><tr><td>矛盾自检</td><td>12-29 无新模型官方发布，与榜单未刷新一致；llm-stats 491 条与 AA v5.1.1 40 条均与 12-29 持平，一致以 1214 为在役最新</td></tr></tbody></table></div>
+<h3>5.2 Artificial Analysis Intelligence Index v5.1.1（40 条有效评分 · 与 12-29 持平）</h3>
+<blockquote><p>页面版本标识 <strong>v5.1.1</strong>（方法论 12-23 更新），内嵌 9 项评测（AA-Briefcase v1.1、AutomationBench-AA v1.5、Terminal-Bench 4.1、FrontierCode-AA 2.0、AA-Omniscience v1.1、GDP.pdf v1.1、HLE-Diamond 等）；最新评估摄入日仍为 <strong>12-28</strong>，窗口内无新增条目，主榜逐项与上期一致、本期未重算。</p></blockquote>
+<div class="table-wrap"><table class="data-table"><thead><tr><th class="col-nowrap">排名</th><th>模型</th><th>Intelligence Index</th><th>每任务成本 $</th><th>发布日期</th></tr></thead><tbody><tr><td class="col-nowrap">1</td><td><strong>Claude Opus 5.6 (Max, Default Fallback)</strong></td><td><strong>65.23</strong></td><td>$11.54</td><td>2026-12-21</td></tr><tr><td class="col-nowrap">2</td><td>Claude Fable 5.2 (Max, Default Fallback)</td><td>61.89</td><td>$32.67</td><td>2026-11-09</td></tr><tr><td class="col-nowrap">3</td><td>GPT-6.3 Astra (Max)</td><td>61.46</td><td>$8.71</td><td>2026-12-11</td></tr><tr><td class="col-nowrap">4</td><td>Gemini 4 Neon (Xhigh)</td><td>59.39</td><td>$7.54</td><td>2026-11-18</td></tr><tr><td class="col-nowrap">5</td><td>Claude Sonnet 5.6 (Max, Default Fallback)</td><td>59.31</td><td>$7.96</td><td>2026-12-21</td></tr><tr><td class="col-nowrap">6</td><td>Gemini 4 Carbon (High)</td><td>55.32</td><td>$8.75</td><td>2026-10-28</td></tr><tr><td class="col-nowrap">7</td><td>Gemini Helium (Xhigh)</td><td>55.31</td><td>$3.80</td><td>2026-12-18</td></tr><tr><td class="col-nowrap">8</td><td>Claude Opus 5.5 (Max, Default Fallback)</td><td>55.13</td><td>—</td><td>—</td></tr><tr><td class="col-nowrap">9</td><td>GPT-6.2 Sol (Max)</td><td>53.81</td><td>$1.14</td><td>2026-11-17</td></tr><tr><td class="col-nowrap">10</td><td>Claude Sonnet 5.5 (Max, Default Fallback)</td><td>52.20</td><td>—</td><td>—</td></tr><tr><td class="col-nowrap">17</td><td><strong>DeepSeek V4.1 Flash 1214 (Max)</strong></td><td><strong>39.57</strong></td><td><strong>$1.17</strong></td><td>2026-12-14</td></tr><tr><td class="col-nowrap">26</td><td>DeepSeek V4.1 Flash 1017 (Max)</td><td>31.37</td><td>—</td><td>2026-10-17</td></tr></tbody></table></div>
+<blockquote><p><strong>要点</strong>：DeepSeek 1214（39.57）与 1017（31.37）分列，仍以 1214 为最新在役条目；摄入日 ≠ 发布日，不跨版本混算。</p></blockquote>
+<h3>5.3 llm-stats（491 条内嵌评分记录 / 452 个可解析完整对象 · 实时价与综合分）</h3>
+<blockquote><p>现场直采首页与详细榜：内嵌 Next.js 数据流 <code class="inline-code">overall_score</code> 出现 <strong>491 次</strong>，结构化解码得到 <strong>452 个含完整分项与标价的可解析对象</strong>，两者为同一数据源的「原始记录数」与「可解析对象数」两种口径，分列不混算。页面「300+」为营销话术；部分行 Speed 为 <code class="inline-code">—</code>（未观测到吞吐）。<strong>本期分数与 12-29 完全持平</strong>，未见重算。按综合分节选 Top15。</p></blockquote>
+<div class="table-wrap"><table class="data-table"><thead><tr><th class="col-nowrap">排名</th><th>模型</th><th>LLM Stats Score</th><th>价 $/M（20:1 混合）</th><th>发布日期</th></tr></thead><tbody><tr><td class="col-nowrap">1</td><td><strong>Claude Opus 5.6</strong></td><td><strong>60.06</strong></td><td>$4.76</td><td>2026-12-21</td></tr><tr><td class="col-nowrap">2</td><td>Claude Fable 5.2</td><td>58.26</td><td>$9.52</td><td>2026-11-09</td></tr><tr><td class="col-nowrap">3</td><td><strong>GPT-Ada</strong></td><td>57.75</td><td>—</td><td>2026-12-21</td></tr><tr><td class="col-nowrap">4</td><td>Claude Mythos 5.2</td><td>56.92</td><td>$9.52</td><td>2026-11-09</td></tr><tr><td class="col-nowrap">5</td><td>Claude Opus 5.5</td><td>55.84</td><td>$4.76</td><td>2026-09-22</td></tr><tr><td class="col-nowrap">6</td><td>GPT-6.3 Astra</td><td>55.73</td><td>$9.52</td><td>2026-12-11</td></tr><tr><td class="col-nowrap">7</td><td><strong>Claude Sonnet 5.6</strong></td><td>55.68</td><td>$2.38</td><td>2026-12-21</td></tr><tr><td class="col-nowrap">8</td><td>Gemini 4 Neon</td><td>55.46</td><td>$3.57</td><td>2026-11-18</td></tr><tr><td class="col-nowrap">9</td><td>Claude Sonnet 5.5</td><td>55.00</td><td>$2.38</td><td>2026-09-28</td></tr><tr><td class="col-nowrap">10</td><td>GPT-6.2 Astra</td><td>54.40</td><td>$9.52</td><td>2026-11-17</td></tr><tr><td class="col-nowrap">11</td><td>Gemini 4 Carbon</td><td>54.12</td><td>$4.76</td><td>2026-10-28</td></tr><tr><td class="col-nowrap">12</td><td>GPT-6 Astra</td><td>53.74</td><td>$11.90</td><td>2026-09-04</td></tr><tr><td class="col-nowrap">13</td><td>GPT-6.2 Cyber</td><td>52.32</td><td>$47.62</td><td>2026-12-21</td></tr><tr><td class="col-nowrap">14</td><td>Kimi K3.1 Pro</td><td>51.81</td><td>$2.38</td><td>2026-10-23</td></tr><tr><td class="col-nowrap">15</td><td>Claude Mythos Preview</td><td>51.73</td><td>—</td><td>—</td></tr></tbody></table></div>
+<blockquote><p><strong>要点</strong>：Claude Opus 5.6（60.06）稳居第一。<strong>DeepSeek 在役谱系</strong>：1214（<strong>44.58</strong> / $0.30+$1.20，release_date 2026-12-14）、1017（<strong>48.22</strong> / $0.30+$1.20，2026-10-17）、V4.1 Flash（<strong>46.77</strong> / $0.22+$0.66，2026-09-10）、V4-Pro-0813（<strong>46.85</strong> / $1.30+$2.60，2026-08-13），供 §5.4 同口径自算。1214 与 1017 同价但综合分倒挂（44.58 vs 48.22），与 LiveBench 70.2、AA 39.57 vs 31.37 方向相反，故三榜并列呈现、不跨榜混算。窗口内 DeepSeek 无新模型入榜，与「今日有 D ≠ 新模型」判定自洽。</p></blockquote>
+<h3>5.4 Price vs Performance（本报告自算口径 · 20:1）</h3>
+<blockquote><p><strong>口径声明</strong>：两个官方性价比 URL（<code class="inline-code">price-vs-performance</code>、<code class="inline-code">best-ai-for-the-price</code>）<strong>连续第四十八期返回 404 / 不可达</strong>。下表按 llm-stats 详细榜已核验标价自算混合价：<strong>混合价 =（20 × 输入价 + 输出价）/ 21</strong>，即 <strong>20:1</strong> 输入输出配比；「性价比分 = LLM Stats Score ÷ 混合价」。该 20:1 口径经官方标价反推验证：Fable 5.2 输入 $8 / 输出 $40 → (20×8+40)/21 = <strong>9.52</strong>，与首页综合价 <strong>$9.52</strong> 完全吻合。<strong>本报告自算，非官方 blended price</strong>。条形长度按性价比分归一化（最长 = 100%）。</p></blockquote>
+<div class="pvp">
+<h3>Price vs Performance（Score ÷ 混合价，越高越划算）</h3>
+<div class="bar-row"><span class="bar-name">DeepSeek-V4.1-Flash</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-val">194.1</span></div>
+<div class="bar-row"><span class="bar-name">DeepSeek-V4.1-Flash-1017</span><span class="bar-track"><span class="bar-fill" style="width:72%"></span></span><span class="bar-val">140.6</span></div>
+<div class="bar-row"><span class="bar-name">DeepSeek-V4.1-Flash-1214</span><span class="bar-track"><span class="bar-fill" style="width:67%"></span></span><span class="bar-val">130.0</span></div>
+<div class="bar-row"><span class="bar-name">Qwen4-Max</span><span class="bar-track"><span class="bar-fill" style="width:15%"></span></span><span class="bar-val">29.3</span></div>
+<div class="bar-row"><span class="bar-name">Gemini Helium</span><span class="bar-track"><span class="bar-fill" style="width:15%"></span></span><span class="bar-val">28.3</span></div>
+<div class="bar-row"><span class="bar-name">Claude Sonnet 5.6</span><span class="bar-track"><span class="bar-fill" style="width:12%"></span></span><span class="bar-val">23.4</span></div>
+<div class="bar-row"><span class="bar-name">Kimi K3.1 Pro</span><span class="bar-track"><span class="bar-fill" style="width:11%"></span></span><span class="bar-val">21.8</span></div>
+<div class="bar-row"><span class="bar-name">Gemini 4 Neon</span><span class="bar-track"><span class="bar-fill" style="width:8%"></span></span><span class="bar-val">15.5</span></div>
+<div class="bar-row"><span class="bar-name">Claude Opus 5.6</span><span class="bar-track"><span class="bar-fill" style="width:6%"></span></span><span class="bar-val">12.6</span></div>
+<div class="bar-row"><span class="bar-name">Claude Opus 5.5</span><span class="bar-track"><span class="bar-fill" style="width:6%"></span></span><span class="bar-val">11.7</span></div>
+<div class="bar-row"><span class="bar-name">Claude Fable 5.2</span><span class="bar-track"><span class="bar-fill" style="width:3%"></span></span><span class="bar-val">6.1</span></div>
+<div class="bar-row"><span class="bar-name">GPT-6.2 Cyber</span><span class="bar-track"><span class="bar-fill" style="width:1%"></span></span><span class="bar-val">1.1</span></div>
+</div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>模型</th><th>输入 $/M</th><th>输出 $/M</th><th>混合价 $/M</th><th>Score</th><th>性价比分</th></tr></thead><tbody><tr><td>DeepSeek-V4.1-Flash</td><td>$0.22</td><td>$0.66</td><td>$0.241</td><td>46.77</td><td><strong>194.1</strong></td></tr><tr><td>DeepSeek-V4.1-Flash-1017</td><td>$0.30</td><td>$1.20</td><td>$0.343</td><td>48.22</td><td><strong>140.6</strong></td></tr><tr><td>DeepSeek-V4.1-Flash-1214</td><td>$0.30</td><td>$1.20</td><td>$0.343</td><td>44.58</td><td><strong>130.0</strong></td></tr><tr><td>Qwen4-Max</td><td>$1.50</td><td>$4.50</td><td>$1.643</td><td>48.21</td><td>29.3</td></tr><tr><td>Gemini Helium</td><td>$1.50</td><td>$7.50</td><td>$1.786</td><td>50.55</td><td>28.3</td></tr><tr><td>Claude Sonnet 5.6</td><td>$2.00</td><td>$10.00</td><td>$2.381</td><td>55.68</td><td>23.4</td></tr><tr><td>Kimi K3.1 Pro</td><td>$2.00</td><td>$10.00</td><td>$2.381</td><td>51.81</td><td>21.8</td></tr><tr><td>Gemini 4 Neon</td><td>$3.00</td><td>$15.00</td><td>$3.571</td><td>55.46</td><td>15.5</td></tr><tr><td>Claude Opus 5.6</td><td>$4.00</td><td>$20.00</td><td>$4.762</td><td>60.06</td><td>12.6</td></tr><tr><td>Claude Opus 5.5</td><td>$4.00</td><td>$20.00</td><td>$4.762</td><td>55.84</td><td>11.7</td></tr><tr><td>Claude Fable 5.2</td><td>$8.00</td><td>$40.00</td><td>$9.524</td><td>58.26</td><td>6.1</td></tr><tr><td>GPT-6.2 Cyber</td><td>$40.00</td><td>$200.00</td><td>$47.619</td><td>52.32</td><td>1.1</td></tr></tbody></table></div>
+<blockquote><p>注：本期 llm-stats 分数与 12-29 持平，20:1 自算性价比分同步不变。DeepSeek 高峰 $0.30 / $1.20 与 1214 / 1017 标价一致，闲时半价 $0.15 / $0.60 属峰谷口径，不与上表混算。</p><p><strong>反直觉点</strong>：§3 C2 中 Qwen Code v0.34.0 已支持子会话指定 reasoning effort，§7 中 Artificial Analysis 同模脚手架差价实测（GPT-6 Luna max 322 题：Codex $0.19 / 89 轮 vs Grok Build $0.28 / 195 轮，+47%）与 §5.4 的「DeepSeek-V4.1-Flash 194.1 vs 能力第一 Opus 5.6 仅 12.6」的 15 倍落差指向同一结论——<strong>决定账单的不是榜单名次，而是脚手架轮次与模型分派边界</strong>；推理强度与子会话预算正在从提示词技巧变成可配置的成本闸门。</p></blockquote>
+<details>
+<summary>展开：20:1 自算口径的推导与确认过程</summary>
+1. 两个官方性价比端点连续第四十八期返回 404 / 不可达，故本报告改用已核验标价自算混合价。
+2. 混合价 =（20 × 输入价 + 输出价）/ 21，对应「20 份输入 + 1 份输出」的 20:1 配比；性价比分 = LLM Stats Score ÷ 混合价。
+3. 口径验证：Fable 5.2 标价输入 $8 / 输出 $40，(20×8+40)/21 = 9.52，与 llm-stats 首页综合价 $9.52 精确吻合；DeepSeek-V4.1-Flash 标价 $0.22 / $0.66，(20×0.22+0.66)/21 = 0.241，×（Score 46.77）得 194.1；1214 标价 $0.30 / $1.20 → 0.343，×（Score 44.58）得 130.0。
+4. 该口径为本报告自算，非官方「8 input : 1 output」blended price；仅用于同一口径内横向比较，不与厂商或第三方榜单的性价比数字直接对照。
+</details>
+<h3>5.5 GitHub 趋势榜（日榜 + 周榜，双窗口）</h3>
+<blockquote><p>2026-12-30 05:31 CST 现场抓取；日榜统计「今日新增星」，周榜统计「本周新增星」，两窗口不同、不可相加。已剔除成人内容聚合与非技术类项目（不符合本报技术选型导向）。</p></blockquote>
+<div class="table-wrap"><table class="data-table"><thead><tr><th class="col-nowrap">榜单</th><th>项目</th><th>描述</th><th>增量星</th></tr></thead><tbody><tr><td class="col-nowrap">日榜</td><td><code class="inline-code">BitterSecurity/Decepticon</code></td><td>面向红队的自主渗透测试 Agent</td><td><strong>+2,514</strong></td></tr><tr><td class="col-nowrap">日榜</td><td><code class="inline-code">0x0funky/agent-sprite-forge</code></td><td>Agent 技能把需求转成二维游戏素材、角色动作、地图乃至可玩网页游戏</td><td><strong>+2,028</strong></td></tr><tr><td class="col-nowrap">日榜</td><td><code class="inline-code">thisnick/agent-wechat</code></td><td>开源桌面微信客户端替代，支持 CLI、API 与 AI Agent（OpenClaw）</td><td><strong>+1,875</strong></td></tr><tr><td class="col-nowrap">日榜</td><td><code class="inline-code">Panniantong/Agent-Reach</code></td><td>一个 CLI 让 Agent 读取与搜索 14 个平台，零 API 费用</td><td>+1,682</td></tr><tr><td class="col-nowrap">日榜</td><td><code class="inline-code">Thysrael/Horizon</code></td><td>AI 驱动的个人情报雷达，生成双语每日简报</td><td>+1,223</td></tr><tr><td class="col-nowrap">日榜</td><td><code class="inline-code">mattpocock/skills</code></td><td>面向工程实践的可复用 Agent 技能集</td><td>+1,073</td></tr><tr><td class="col-nowrap">日榜</td><td><code class="inline-code">HeyPuter/everything</code></td><td>从零重建并开源世界软件</td><td>+865</td></tr><tr><td class="col-nowrap">日榜</td><td><code class="inline-code">pbakaus/impeccable</code></td><td>编码 Agent 的设计词汇表与审查审计技能</td><td>+528</td></tr><tr><td class="col-nowrap">周榜</td><td><code class="inline-code">nextlevelbuilder/ui-ux-pro-max-skill</code></td><td>跨平台专业 UI/UX 设计智能技能包</td><td><strong>+8,272</strong></td></tr><tr><td class="col-nowrap">周榜</td><td><code class="inline-code">kalil0321/reverse-api-engineer</code></td><td>把任意网站逆向成类型化 API 客户端，兼容 Claude Code / Codex / Cursor / OpenCode</td><td><strong>+7,825</strong></td></tr><tr><td class="col-nowrap">周榜</td><td><code class="inline-code">NVIDIA/NOCA</code></td><td>NVIDIA Open Computer Agent：隔离目标机上的桌面/浏览器/终端计算机操作 Agent 与 CLI</td><td><strong>+7,304</strong></td></tr><tr><td class="col-nowrap">周榜</td><td><code class="inline-code">Leonxlnx/cinetic</code></td><td>由编码 Agent 导演的电影级发布影片与动态设计</td><td>+6,968</td></tr><tr><td class="col-nowrap">周榜</td><td><code class="inline-code">Thysrael/Horizon</code></td><td>AI 驱动的个人情报雷达</td><td>+6,163</td></tr><tr><td class="col-nowrap">周榜</td><td><code class="inline-code">Panniantong/Agent-Reach</code></td><td>无 API 费用多平台 Agent 读取与搜索 CLI</td><td>+5,726</td></tr><tr><td class="col-nowrap">周榜</td><td><code class="inline-code">google/GNM</code></td><td>参数化人体模型与感知栈开放生态（具身相关）</td><td>+5,340</td></tr><tr><td class="col-nowrap">周榜</td><td><code class="inline-code">0x0funky/agent-sprite-forge</code></td><td>Agent 驱动的游戏素材与可玩网页游戏技能</td><td>+3,153</td></tr><tr><td class="col-nowrap">周榜</td><td><code class="inline-code">hacksider/Deep-Live-Cam</code></td><td>单图实时换脸与一键深度伪造</td><td>+2,978</td></tr><tr><td class="col-nowrap">周榜</td><td><code class="inline-code">fastrepl/anarlog</code></td><td>本地优先的私密会议 AI 记事本，SQLite + BYOK</td><td>+2,923</td></tr></tbody></table></div>
+</section>
+<section id="sec-6" class="section-block">
+<div class="section-heading"><h2 class="section-heading__title">六、AI 社会效益</h2><span class="section-heading__meta tabular">就业 · 教育 · 医疗 · 治理</span></div>
+<blockquote><p>优先官方报告、权威媒体与量化指标；时效为事实发生/发布日期，非聚合页更新时间。</p></blockquote>
+<div class="table-wrap"><table class="data-table"><thead><tr><th class="col-nowrap">领域</th><th>事件</th><th class="col-nowrap">时效</th><th>来源</th><th class="col-nowrap">置信度</th></tr></thead><tbody><tr><td class="col-nowrap">就业结构</td><td>中央经济工作会议部署 2027 年经济工作，明确「加强对人工智能就业影响的监测评估和有效应对」，提出构建就业友好型发展方式、实施稳岗扩容提质行动；经济日报刊发国家发改委经济体制与管理研究所研究员署名文章，强调分行业/分岗位/分群体跟踪替代节奏与创造趋势</td><td class="col-nowrap">2026-12-29</td><td><a href="http://paper.ce.cn/pad/content/202612/29/content_344194.html">经济日报 12-29</a></td><td class="col-nowrap">✅ 确证</td></tr><tr><td class="col-nowrap">教育科研</td><td>中国科学院院士梅宏就《「人工智能+教育」行动计划》与两办文件第十条「稳慎推进人工智能应用」受访：2030 年基本形成深度融合格局；主张认知判断能力未成形的中小学生尽量避免使用大语言模型；引美国大学与学院协会对 1000 余名高校教师调查，<strong>九成认为生成式 AI 会削弱学生批判性思维</strong></td><td class="col-nowrap">2026-12-29 05:32</td><td><a href="https://edu.yunnan.cn/system/2026/12/29/034235458.shtml">半月谈 / 云南教育网 12-29</a></td><td class="col-nowrap">✅ 确证</td></tr><tr><td class="col-nowrap">医疗健康 / 数字鸿沟</td><td>《半月谈》年度观察：非侵入式肌电+AI 算法使智能仿生手从稳定记住 4~5 个预设动作扩展至十几个动作，帮助残障艺术家恢复职业创作；视障调律师自研「AI 无障碍助手」以主动提醒补读屏与导航空白，实测「6 元买菜、开启主动提醒 10 分钟用掉 3 元算力」，并发起上百人盲人 AI 社群</td><td class="col-nowrap">2026-12-29 11:09</td><td><a href="https://www.163.com/dy/article/LFAGOGHV051491DT.html">半月谈 / 中国残联 12-29</a></td><td class="col-nowrap">🟡 大概率（个案实证，算力成本为单人单次实测）</td></tr><tr><td class="col-nowrap">政务服务 / 公共安全</td><td><strong>公安部刑侦局发布预警</strong>：黑客借助 AI 批量扫描企业 OA / ERP 系统找漏洞、获取控制权限并伪造付款指令，多家支付机构银企直联端口遭入侵、已有企业账户资金被盗；要求企事业单位立即排查、发现异常断网拔认证工具并报警</td><td class="col-nowrap">2026-12-29 17:09</td><td><a href="https://www.cls.cn/subject/1321">财联社 / 公安部刑侦局 12-29</a></td><td class="col-nowrap">✅ 确证</td></tr><tr><td class="col-nowrap">风险治理</td><td>Google 就独立测试环境遭入侵向 SEC 提交 Item 1.05 重大网络安全事件报告；同日 DeepSeek 官方状态页记录两次网页/API 性能下降（34 分钟 + 约 22 分钟），12 月累计 10 次故障，把模型供应链与运维韧性同时推上台面</td><td class="col-nowrap">2026-12-29</td><td>Google 官方博客、Alphabet 8-K、DeepSeek 状态页 / 澎湃新闻</td><td class="col-nowrap">✅ 确证</td></tr><tr><td class="col-nowrap">数字鸿沟 / 普惠</td><td>央视年度盘点披露：重点行业人工智能整体渗透率<strong>突破 80%</strong>，生成式人工智能用户规模<strong>超 7 亿人</strong>；前 10 个月可穿戴智能设备零售额增速<strong>超过 70%</strong>，智能产品随以旧换新加速进入家庭</td><td class="col-nowrap">2026-12-29 21:25</td><td><a href="https://news.yunnan.cn/system/2026/12/29/034236264.shtml">央视新闻客户端 12-29</a></td><td class="col-nowrap">✅ 确证</td></tr><tr><td class="col-nowrap">治理 / 公共服务</td><td>上海「模塑申城」2.0 明确将 AI 延伸至智能原生医院、政务智能体、城市治理与养老托育，并要求建立以「群众是否用得上、用得起、用得好」为导向的应用评价机制（《光明日报》12-28 时评配套阐述）</td><td class="col-nowrap">2026-12-29</td><td><a href="https://www.stdaily.com/web/gdxw/2026-12/29/content_638143.html">科技日报 12-29</a>、<a href="https://news.gmw.cn/2026-12/28/content_39177210.htm">光明日报</a></td><td class="col-nowrap">✅ 确证</td></tr></tbody></table></div>
+<p><strong>关键洞察</strong>：12-29 的社会效益账本呈现明显的「普惠扩张与安全补课同步」特征。一边是 80% 重点行业渗透率、7 亿生成式 AI 用户、肌电仿生手与视障主动提醒这类真实可及性增量；另一边是公安部刑侦局对 AI 辅助攻击银企直联的正式预警、Google 触发 Item 1.05、DeepSeek 月内第 10 次服务降级。教育侧的「稳慎推进」与就业侧的「监测评估」共同指向同一治理转向：政策不再只问「能不能用」，而是开始追问「认知能力是否被外包、岗位转换是否有缓冲、关键基础设施能否扛住 AI 驱动的攻击」。</p>
+<p><strong>待观察线索</strong>：① 公安部预警后各支付机构与企业的实际排查覆盖率、资金拦截追缴比例，以及三家国有大行 2027 年网安预算 +10%~15% 的落地节奏；② 「人工智能+教育」分层素养目标下，中小学生受限使用大语言模型的具体实施细则与评估周期；③ 智能仿生手与视障 AI 助手的算力成本能否降至长期可负担区间（当前单人实测 10 分钟约 3 元）；④ Google 8-K 后续是否补充权重范围与攻击者身份。</p>
+</section>
+<section id="sec-7" class="section-block">
+<div class="section-heading"><h2 class="section-heading__title">七、AI 经济效益</h2><span class="section-heading__meta tabular">投融资 · 产业 · 资本市场</span></div>
+<blockquote><p>优先官方统计、上市公司披露与权威研报；量化数据均注明口径与时效。</p></blockquote>
+<div class="table-wrap"><table class="data-table"><thead><tr><th class="col-nowrap">维度</th><th>事件或数据</th><th class="col-nowrap">时效</th><th>来源</th><th class="col-nowrap">置信度</th></tr></thead><tbody><tr><td class="col-nowrap">投融资</td><td>蚂蚁灵波完成 <strong>60 亿元 A 轮</strong>（20 余家机构）；云深处科技完成<strong>近 5 亿元</strong>新一轮；橡鹿机器人接近完成数亿元新融资、年内累计<strong>超 1 亿美元</strong>；灵童机器人完成近亿元 Pre-A（年内两轮亿元级）</td><td class="col-nowrap">2026-12-29</td><td>蚂蚁灵波全员信、AAStocks、财联社、腾讯新闻</td><td class="col-nowrap">✅ / 🟡（橡鹿为「接近完成」）</td></tr><tr><td class="col-nowrap">投融资趋势</td><td>IT 桔子口径：具身智能融资自 6 月峰值逐月走弱，9 月 60 起 / 110.28 亿元、10 月 33 起 / 101.05 亿元、11 月仅 <strong>67.2 亿元</strong>；10—11 月月均融资额较三季度<strong>下滑 57.3%</strong>，单笔均值回落至 1.36 亿元</td><td class="col-nowrap">2026-12-29 引述</td><td><a href="https://huacheng.gz-cmc.com/pages/2026/12/29/34d69c52425148b8a8de1a47a89edea2.html">花城+ 12-29</a></td><td class="col-nowrap">🟡 大概率（第三方数据库口径）</td></tr><tr><td class="col-nowrap">产业规模 / 区域</td><td>上海「模塑申城」2.0：到 2028 年带动 AI 产业规模<strong>超 8500 亿元</strong>、重点领域智能体普及率 85%、具身机器人实景应用 2 万台、孵化 AI 企业 3000 家以上；徐汇核心产业规模突破 <strong>1200 亿元</strong>、人才超 10.5 万人；浦东前三季度 <strong>1717 亿元</strong>（同比 +20.9%）、智能算力 13.7 万 P、AI 基金 21 支近 400 亿元</td><td class="col-nowrap">2026-12-29</td><td><a href="https://sh.people.com.cn/n2/2026/1229/c134768-41793266.html">人民网上海 12-29</a>、<a href="https://www.163.com/dy/article/LFAORS8K0534A4SC.html">界面新闻 12-29</a></td><td class="col-nowrap">✅ 确证</td></tr><tr><td class="col-nowrap">企业降本增效</td><td>Artificial Analysis Coding Agent Index 同模脚手架实测：同一 GPT-6 Luna (max) 跑完 322 题，Codex 花 <strong>$0.19 / 89 轮</strong>，Grok Build 达 <strong>$0.28 / 195 轮</strong>（+47%）；AA 同步开源本地预算熔断网关 Tokedex</td><td class="col-nowrap">2026-12-27 至 12-29 周报</td><td><a href="https://aitoolcn.com/news">AI 工具变化日志 12-29</a></td><td class="col-nowrap">🟡 大概率（聚合周报，待逐项复核原题集）</td></tr><tr><td class="col-nowrap">资本市场 / 支出</td><td>高盛最新研报：预计到 <strong>2027 年底美国 AI 年化支出达 1.4 万亿美元</strong>，较今年再增 5000 亿美元；股票分析师估算六大超大规模云厂商未来几年合计需约 <strong>3500 亿美元年度 AI 收入</strong>才能覆盖折旧与运营费用，2028 年将迎股东回报拷问</td><td class="col-nowrap">2026-12-29</td><td><a href="https://www.163.com/dy/article/LFAO9QJS05198CJN.html">财联社 12-29</a></td><td class="col-nowrap">🟡 大概率（卖方预测，非已实现支出）</td></tr><tr><td class="col-nowrap">资本市场 / A 股</td><td>12-29 收盘：上证指数 +0.25% 报 3562.50，科创50 +0.38%，两市成交约 1.16~1.17 万亿元；人工智能板块（02003800）<strong>+1.76% 报 3424.99、主力净流入 46.76 亿元</strong>；网络安全指数劲升超 6%，中证云计算与大数据主题指数 +2.5%，国证机器人产业指数 +0.7%、机器人 ETF 单日获 3.63 亿份净申购</td><td class="col-nowrap">2026-12-29 收盘</td><td><a href="https://www.stcn.com/article/detail/4399749.html">证券时报 12-29</a>、<a href="https://www.cls.cn/subject/1349">财联社 12-29</a>、东方财富行情</td><td class="col-nowrap">✅ 确证</td></tr><tr><td class="col-nowrap">算力 / 需求侧</td><td>国家数据局：截至 2026 年 11 月底我国<strong>日均词元调用量超 1200 万亿</strong>，较今年 6 月增长逾一倍；直接带动云计算与算力基础设施需求，12-29 云计算板块领涨</td><td class="col-nowrap">2026-12-25 披露 / 12-29 市场反应</td><td><a href="https://www.cls.cn/subject/1349">财联社 12-29</a>、<a href="https://cbgc.scol.com.cn/news/8264931">四川经济日报 12-29 汇编</a></td><td class="col-nowrap">✅ 确证（原始披露早于窗口，作背景锚点）</td></tr></tbody></table></div>
+<p><strong>关键洞察</strong>：12-29 的经济账本给出一组耐人寻味的背离——<strong>一级市场融资降速，二级市场与财政端却在加码</strong>。IT 桔子显示具身智能 11 月融资额已不足 6 月峰值两成、10—11 月月均较三季度下滑 57.3%，但同日仍落地 60 亿元 A 轮单笔巨额融资，且上海以 8500 亿元产业目标、2 万台具身机器人实景应用与词元工厂把需求侧直接写进政策；二级市场人工智能板块 +1.76%、主力净流入 46.76 亿元，资金集中流向网安、云计算与算力互联。高盛的 1.4 万亿美元支出预测与 3500 亿美元收入门槛则把「2028 年回报大考」提前摆上桌面：资本不再只为参数与 Demo 付费，而是开始为<strong>可核验的订单、复购与单位任务成本</strong>定价。</p>
+<p><strong>待观察线索</strong>：① 橡鹿机器人「接近完成」融资的最终交割公告；② 上海「模塑申城」2.0 配套算力券/模型券/语料券的具体额度与 2 万台具身机器人采购主体清单；③ 高盛 2027 年 1.4 万亿美元支出预测与 3500 亿美元收入门槛之间的缺口能否由企业级 Agent 付费填平；④ 公安部预警后银行 2027 年网络安全预算追加是否能转化为可核验的采购订单；⑤ 12-29 A 股人工智能板块 46.76 亿元主力净流入的持续性。</p>
+</section>
+</article></div></main>
+<footer id="site-colophon" class="site-footer"><div class="site-footer__inner tabular">
+<div class="site-colophon__meta">
+<span class="site-colophon__item"><span class="site-colophon__label">生成时间：</span>2026-12-30 05:35 (UTC+8)</span>
+<span class="site-colophon__item"><span class="site-colophon__label">覆盖窗口：</span>2026-12-29 05:30 — 2026-12-30 05:30 CST</span>
+<span class="site-colophon__item"><span class="site-colophon__label">本期侧重：</span>AI Coding、具身智能与一手多源核验</span>
+</div>
+<p class="site-colophon__disclaimer">免责条款：本期内容由自动化流程结合公开一手资料汇总核验生成，仅供信息参考与技术交流，不构成任何投资、商业或技术选型承诺；字幕由平台自动生成并已按上下文校正同音错字；标灰项为窗口内已剔除的旧闻或口径偏差条目，具体细节请以各官方发布页为准。</p>
+<details class="site-colophon__details"><summary class="site-colophon__summary">展开数据源与技术核验明细 ▾</summary>
+<div class="site-colophon__log">
+<div>实时数据源（本期现场抓取明细）：</div>
+<div><code class="inline-code">deepseek.com/news</code> — ✅ <strong>本期现场核验</strong>：官方新闻页共 10 条，最新条目仍为 <strong>2026-09-10「DeepSeek V4.1 Flash：更强、更快、更普惠」</strong>；页面内嵌 <code class="inline-code">now</code>=$D2026-12-28T11:51:13.406Z 为服务端渲染时间，不作发布日期。窗口内官网无新模型、无新公告。</div><div><code class="inline-code">api-docs.deepseek.com/updates</code> — ✅ <strong>本期现场核验</strong>：Change Log 最新仍为 <strong>2026-12-25「Search API 支持图片搜索」</strong>（上一期已计），其后无新增条目；<code class="inline-code">news/news261229</code> 返回 Page Not Found。</div><div><code class="inline-code">status.deepseek.com</code> / 权威媒体 — ✅ <strong>窗口内一手事件</strong>：12-29 15:25–15:59 官方状态页记录「网页/API 性能下降」，V4 Pro API、V4.1 Flash API 与对话服务受影响，持续约 34 分钟；恢复约半小时后再次出现性能下降（约 22 分钟），12 月累计第 10 次故障。</div><div>GitHub Releases（官方）— ✅ <strong>窗口内核验</strong>：<code class="inline-code">deepseek-ai/DeepSeek-Harness</code> 于 12-29 19:27 CST 发布 <code class="inline-code">dsh-v0.4.0-rc.2</code>、21:06 CST 发布 <code class="inline-code">dsh-v0.4.1-alpha.1</code>；<code class="inline-code">anomalyco/opencode</code> 12-29 16:51 CST 发布 <code class="inline-code">v2.7.0</code>；<code class="inline-code">QwenLM/qwen-code</code> 09:00 CST 发布 <code class="inline-code">v0.34.0</code>、15:47 CST 发布 <code class="inline-code">v0.34.1-preview.0</code>；<code class="inline-code">openclaw/openclaw</code> 14:20 CST 发布 <code class="inline-code">v2026.12.23</code>。</div><div><code class="inline-code">llm-stats.com</code> — ✅ <strong>本期抓取正常</strong>：评分记录 <strong>491 条</strong>、结构化解码 <strong>452 个完整对象</strong>，与 12-29 持平；首位 Claude Opus 5.6（60.06 / $4.76），DeepSeek 在役 1214 为 44.58 / $0.30+$1.20。</div><div><code class="inline-code">artificialanalysis.ai</code> — ✅ <strong>本期现场解析</strong>：Intelligence Index <strong>v5.1.1</strong>（方法论 12-23 更新），内嵌 40 条有效评分与 12-29 持平，最新评估摄入仍为 12-28，无 12-29 新模型入榜。</div><div><code class="inline-code">livebench.ai/#/</code> — ⚪ <strong>本期未刷新</strong>：返回 889 字节 SPA 壳 HTML，逐行数据端点不可用，沿用 12-16 已核验快照并显式标注，不伪造逐行新分数。</div><div><code class="inline-code">llm-stats.com/price-vs-performance</code> — ⚪ 连续第四十八期返回 <strong>404 / 不可达</strong>，§5.4 沿用 (20×输入+输出)/21 自算口径并声明。</div><div>GitHub Trending（日榜/周榜）— ✅ <strong>2026-12-30 05:31 CST 现场抓取</strong>：日榜 11 个项目、周榜 18 个项目，双窗口增量星不可相加。</div><div>B 站 UP 主字幕产物 — ✅ <strong>已读取并按 24h 硬核验</strong>：窗口内 0 个新视频 / 0 行有效字幕；三位监控 UP 主均标注「过去 24h 无新视频」。</div>
+<div>核验方法论、信源分级、时效硬核验记录与免责声明：</div>
+<div>10.1 信源分级与验证规则</div><div>社区单源爆料 → 标「待验证」，单列「社区快讯（待验证）」并说明存疑点与缺失验证方，不写入已确认条目。</div><div>≥2 个独立社区源（或 1 社区源 + 1 官方/权威媒体）交叉印证 → 标「大概率」。</div><div>官方公告 / Release Notes / 监管申报 / 官方状态页 → 标「确证」。</div><div>窗口内剔除的旧闻、口径纠偏、未开启/不适用项 → 统一标「已剔除 / 已纠偏 / 中性」，严禁标为红色「待验证」。</div><div>10.2 时效硬核验记录</div><div>严格 24h 窗口（第 124 期）：2026-12-29 05:30 — 2026-12-30 05:30 CST。所有「今日精选 / 已确认 / 今日有 D」条目均对照官方一手来源核验「年-月-日」及 UTC→CST 换算。</div><div>年份铁律：DeepSeek 官网新闻页真实日期为 V3.1 Terminus 2025-09-22、V3.2-Exp 2025-09-29、V3.2 正式版/Speciale 2025-12-01、V4 预览版 2026-04-24、V4.1 Flash 2026-09-10；在役 API 版本 V4-Pro-0813 为 2026-08-13、V4.1-Flash-1017 为 2026-10-17、V4.1-Flash-1214 为 2026-12-14；页面 <code class="inline-code">now</code> 字段与首页常驻横幅、版权年份、聚合站 <code class="inline-code">Updated</code> 均不作发布日期依据。</div><div>本期剔除的跨窗口旧闻：腾讯混元 Hypa（12-28 首发）、Codex Cloud iOS 实时预览（12-28 18:38 UTC）、FastAPI 0.169.0（12-27 20:53 CST）、Kimi K3.2 Flash API（12-28 晚）、Pydantic AI v2.85.0（12-28 17:07 UTC）、Kilo Code JetBrains v7.2.1（12-28 14:39 UTC）、Blood 0.0.26（发布日口径冲突）、xAI Grok 5h13m 故障（美东 12-28），均不重复计为新发。</div><div>矛盾自检：llm-stats 491 条、AA v5.1.1 40 条、LiveBench 12-16 快照一致以 V4.1-Flash-1214 为在役最新，未收录任何 12-29 新 DeepSeek 模型，与「今日有 D 严格限定服务状态与 Harness Release」判定自洽。</div><div>检索渠道：多引擎网络检索、GitHub 趋势与官方 Releases、官方新闻页/状态页/监管申报、主流 AI 榜单现场直采；当期挂载的四项扩展检索接口未启用，已用等价一手直采完成核验。</div><div>10.3 B 站 UP 主字幕口径与免责</div><div>逐位核对黑鸦Heya、Icyの狼、无机酸-_- 三位 UP 主；本期窗口内 0 个新视频 / 0 行有效字幕，三位均标注「过去 24h 无新视频」，无机酸-_- 平台侧展示异常如实披露，历史字幕早于窗口起点一律不复用。</div><div>字幕由平台自动生成并已按上下文校正同音错字；本窗口无校正条目；严格区分可独立验证的行业新闻与作者个人作品；对外仅标注 UP 主名称、标题与 BV 号，不含任何获取与实现细节。</div><div>免责条款：本期内容由自动化流程结合公开一手资料汇总核验生成，仅供信息参考与技术交流，不构成任何投资、商业或技术选型承诺；标灰项为窗口内已剔除的旧闻或口径偏差条目，具体细节请以各官方发布页为准。署名：AI 日报 · 自动化生成。</div>
+<div>B 站 UP 主字幕口径：本期窗口内 0 个新视频 / 0 行有效字幕；黑鸦Heya、Icyの狼、无机酸-_- 均已标注「过去 24h 无新视频」（无机酸-_- 平台侧未解析到投稿卡片，如实披露展示异常），历史字幕早于窗口起点一律不复用；字幕由平台自动生成并已按上下文校正同音错字，本窗口无校正条目，严格区分新闻内容与个人作品；对外仅标注 UP 主名称。</div>
+<div>全站样式由统一设计令牌与样式真源提供；本期 7 个正文锚点 sec-1..sec-7 与目录条逐一对应。</div>
+</div></details>
+<div class="site-footer__bar"><span>AI 日报 · 自动化生成并部署于 Cloudflare Pages · 每日更新</span><span>构建版本 2026-12-30</span></div>
+</div></footer>
+<script>(function(){var links=Array.prototype.slice.call(document.querySelectorAll("[data-toc-link]"));if(!links.length)return;var targets=links.map(function(a){return document.getElementById(a.getAttribute("data-toc-link"));});function sync(){var y=window.scrollY+120,cur=0;for(var i=0;i<targets.length;i++){if(targets[i]&&targets[i].offsetTop<=y)cur=i;}links.forEach(function(a,j){a.classList.toggle("is-active",j===cur);});}window.addEventListener("scroll",sync,{passive:true});window.addEventListener("resize",sync);sync();})();</script>
+</body>
+</html>

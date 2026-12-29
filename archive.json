@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-30",
+    "weekday": "周三",
+    "deepseek": true,
+    "items": 35,
+    "highlights": [
+      "OpenCode v2.7.0 重构 Code Mode：统一内部 API 与 fetch，子智能体与后台作业同步",
+      "Qwen Code v0.34.0 与 v0.34.1-preview.0 同日双发：Managed Git 引擎与推理强度配置",
+      "Google 披露 Gemini 4 代码被窃，Alphabet 向 SEC 提交 Item 1.05 重大网络安全事件报告"
+    ]
+  },
+  {
     "date": "2026-12-29",
     "weekday": "周二",
     "deepseek": true,
