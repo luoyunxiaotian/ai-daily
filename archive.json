@@ -1,5 +1,16 @@
 [
   {
+    "date": "2027-01-01",
+    "weekday": "周五",
+    "deepseek": true,
+    "items": 35,
+    "highlights": [
+      "Qwen Code v0.35.1 发布：跨工作区单轮委托与 Swarm 热上下文分叉",
+      "OpenClaw v2026.12.25：189 次提交加固沙箱防覆盖与断连交付持久性",
+      "llama.cpp v1.3.0 与 ggml v1.4.0：磁盘 MoE 缓存与持久化提示词缓存"
+    ]
+  },
+  {
     "date": "2026-12-31",
     "weekday": "周四",
     "deepseek": true,
