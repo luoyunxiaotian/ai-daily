@@ -1,5 +1,16 @@
 [
   {
+    "date": "2027-01-02",
+    "weekday": "周六",
+    "deepseek": true,
+    "items": 35,
+    "highlights": [
+      "Qwen Code v0.36.0 发布：托管会话推理强度调节、Swarm 离线 Dream 记忆与 1.x 双引擎切换",
+      "DeepSeek Harness 发布 dsh-v0.4.1-alpha.2：多模态搜图与插件写入前拦截",
+      "OpenClaw v2027.1.1-beta.1：断网自动续传、iPhone 离线队列与共享历史 V2 分叉"
+    ]
+  },
+  {
     "date": "2027-01-01",
     "weekday": "周五",
     "deepseek": true,
